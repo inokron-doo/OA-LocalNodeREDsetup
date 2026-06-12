@@ -1,0 +1,3751 @@
+[
+  {
+    "id": "96e7d7ac08beabfe",
+    "type": "tab",
+    "label": "Data ingestion",
+    "disabled": false,
+    "info": "",
+    "env": []
+  },
+  {
+    "id": "f49bea20d6043a60",
+    "type": "tab",
+    "label": "UI",
+    "disabled": false,
+    "info": "",
+    "env": []
+  },
+  {
+    "id": "7d02b5732337b943",
+    "type": "tab",
+    "label": "Data forwarding",
+    "disabled": false,
+    "info": "",
+    "env": []
+  },
+  {
+    "id": "1050546068cbb984",
+    "type": "tab",
+    "label": "Alert detection",
+    "disabled": false,
+    "info": "",
+    "env": []
+  },
+  {
+    "id": "df972e3ad308926d",
+    "type": "tab",
+    "label": "Alert transport",
+    "disabled": false,
+    "info": "",
+    "env": []
+  },
+  {
+    "id": "68ec54e977992312",
+    "type": "group",
+    "z": "f49bea20d6043a60",
+    "name": "Dashboard",
+    "style": {
+      "label": true
+    },
+    "nodes": [
+      "c56a94d21c27f5a7",
+      "3411945489db3e80",
+      "561557f55777d356",
+      "2ffe24e0ef86ac21",
+      "0dd0dded14e5a324",
+      "94badbfdd0973fdc",
+      "63ccbba04cd17f95",
+      "5703c1fa9a6388c7",
+      "13df5da63bb3bf9c",
+      "a762d315d1db6f10",
+      "dc7fdc205d9c3480",
+      "6849b3c5be643758",
+      "f6ff033b0ba77a6f",
+      "e1152a97d4227ad1",
+      "543011a1f4d4d518",
+      "get-barns-query",
+      "query-barns-sqlite",
+      "format-barn-options",
+      "barn-selector-dynamic",
+      "format-temp-dynamic",
+      "store-barn-filter-dynamic",
+      "format-humidity-dynamic",
+      "8862e9be3bb2024e",
+      "ce83929d266af0ed",
+      "7039cbdaa3a69b57",
+      "f106790c7c981661",
+      "4bbe21347c6e7956",
+      "5bc51c3413615516",
+      "4e8ff201f0b77418",
+      "3eca44010bce8c94"
+    ],
+    "x": 34,
+    "y": 39,
+    "w": 2492,
+    "h": 522
+  },
+  {
+    "id": "c20ca3cf2710bf43",
+    "type": "group",
+    "z": "f49bea20d6043a60",
+    "name": "Sensor setup and logging",
+    "style": {
+      "label": true
+    },
+    "nodes": [
+      "0cb7eb99b824e0cd",
+      "fba27026dd9d58ab",
+      "db01c743541f5bba",
+      "f0ad9f7187d9812f",
+      "e73864b5d4649967",
+      "83dba2d05fe26d2d",
+      "8504805b8ca4b423",
+      "cbf52015c77e14cf",
+      "a70e03091d42c326",
+      "a8af70c4204828f9",
+      "7ed1c73d4582552a",
+      "3277e031662fd3fa",
+      "09a9994a770b02b6",
+      "958c1bda0543b16f",
+      "126e2c9ad4544804",
+      "bdd69e2e4f24d8d6",
+      "ad95301c07aa57c7",
+      "collapsible-active-improved",
+      "collapsible-live-improved",
+      "f9d4154ead25f094",
+      "e102b8d8056d60ed"
+    ],
+    "x": 34,
+    "y": 599,
+    "w": 1732,
+    "h": 442
+  },
+  {
+    "id": "4e881b72f71f2e1e",
+    "type": "group",
+    "z": "f49bea20d6043a60",
+    "name": "Alert setup",
+    "style": {
+      "label": true
+    },
+    "nodes": [
+      "7ad4c219334a8e0a",
+      "942072629deb0fe9",
+      "19e8b4252779a455",
+      "ee18903f08e65416",
+      "1c16c71059857079",
+      "046870fcb2507b63",
+      "420bed7a18479452",
+      "28b1b079f998fa2c",
+      "1830e796934016a1",
+      "b83d03d999604d1a",
+      "ce8bee7775f01926"
+    ],
+    "x": 34,
+    "y": 1079,
+    "w": 1392,
+    "h": 242
+  },
+  {
+    "id": "526e9955119e67fd",
+    "type": "group",
+    "z": "7d02b5732337b943",
+    "name": "Sync data to IoT hub",
+    "style": {
+      "label": true
+    },
+    "nodes": [
+      "2659fb69347fba9a",
+      "aef701b5512308b4",
+      "1c1cf56636e1b0c8",
+      "e24002484a5e5784",
+      "cc53f4f98cc253e3",
+      "226fdef06896046d",
+      "fdfb39cfc2c1c3d5",
+      "d2039a639535a9e3",
+      "f68518dc64e7abbf"
+    ],
+    "x": 54,
+    "y": 79,
+    "w": 1612,
+    "h": 142
+  },
+  {
+    "id": "aa9cba082b1da489",
+    "type": "group",
+    "z": "7d02b5732337b943",
+    "name": "Backup values",
+    "style": {
+      "label": true
+    },
+    "nodes": [
+      "e09dec20d236ba23",
+      "f07c8779ab3c63ec",
+      "89843aadc4e9ac95",
+      "c0830323caed6444",
+      "4541345d40359348",
+      "4bbec93c1f3808e2",
+      "5b7aeab7563abdf1",
+      "5a3dee356ab92823",
+      "6303f7505a2e8c06",
+      "3e153a66b5b98a9a",
+      "b046f39517b8883d",
+      "2c565e41ef1126eb",
+      "8b98013b5af7644b",
+      "a9f087bae38cde0f",
+      "fe33ada09e4d6d51",
+      "b85ddd03afd3bb2f",
+      "bafb858ad3fbd5c0",
+      "ee2e5f57dc5b34bc",
+      "b227b053e09f0a01"
+    ],
+    "x": 54,
+    "y": 259,
+    "w": 1212,
+    "h": 322
+  },
+  {
+    "id": "faea0abdd619453d",
+    "type": "group",
+    "z": "1050546068cbb984",
+    "name": "Alert detection",
+    "style": {
+      "label": true
+    },
+    "nodes": [
+      "fab5c53919a0c4e2",
+      "53c76399dde612cc",
+      "bfa6f31f09db913b",
+      "40705185c8072292",
+      "06b2dc2347a44c7e",
+      "0ad69fb521d52119",
+      "2c0155eaef2fe859",
+      "c0b30eeb0cc7e894"
+    ],
+    "x": 54,
+    "y": 59,
+    "w": 1232,
+    "h": 142
+  },
+  {
+    "id": "0175803b08e1661a",
+    "type": "group",
+    "z": "1050546068cbb984",
+    "name": "Sync tresholds from cloud",
+    "style": {
+      "label": true
+    },
+    "nodes": [
+      "059131058d9ce4f0",
+      "aebe361d1d0e554f",
+      "7da4dda25abbd36b",
+      "465ef5bb2e5f7b2a",
+      "f13641f9b26d82ea",
+      "9e9cd649fce3c90e",
+      "00b995e90cca02f5"
+    ],
+    "x": 54,
+    "y": 239,
+    "w": 1152,
+    "h": 82
+  },
+  {
+    "id": "5a9502a60df0293b",
+    "type": "serial-port",
+    "name": "",
+    "serialport": "$(SFS_SERIAL_PORT)",
+    "serialbaud": "9600",
+    "databits": 8,
+    "parity": "none",
+    "stopbits": 1,
+    "waitfor": "",
+    "dtr": "none",
+    "rts": "none",
+    "cts": "none",
+    "dsr": "none",
+    "newline": "\\n",
+    "bin": "false",
+    "out": "char",
+    "addchar": "",
+    "responsetimeout": 10000
+  },
+  {
+    "id": "60caa110e30d304a",
+    "type": "sqlitedb",
+    "db": "$(SFS_DB_PATH)",
+    "mode": "RWC"
+  },
+  {
+    "id": "bc04b1fd5c0a3263",
+    "type": "ui-base",
+    "name": "My Dashboard",
+    "path": "/dashboard",
+    "appIcon": "",
+    "includeClientData": true,
+    "acceptsClientConfig": [
+      "ui-notification",
+      "ui-control"
+    ],
+    "showPathInSidebar": false,
+    "headerContent": "page",
+    "navigationStyle": "default",
+    "titleBarStyle": "default",
+    "showReconnectNotification": true,
+    "notificationDisplayTime": 1,
+    "showDisconnectNotification": true,
+    "allowInstall": false
+  },
+  {
+    "id": "7dd84f73f06f306e",
+    "type": "ui-theme",
+    "name": "Default Theme",
+    "colors": {
+      "surface": "#ffffff",
+      "primary": "#276c47",
+      "bgPage": "#f4f7f5",
+      "groupBg": "#ffffff",
+      "groupOutline": "#ffffff"
+    },
+    "sizes": {
+      "density": "comfortable",
+      "pagePadding": "8px",
+      "groupGap": "16px",
+      "groupBorderRadius": "8px",
+      "widgetGap": "8px"
+    }
+  },
+  {
+    "id": "408af020eef9cc84",
+    "type": "ui-page",
+    "name": "Barn monitor",
+    "ui": "bc04b1fd5c0a3263",
+    "path": "/barn_monitor",
+    "icon": "home",
+    "layout": "grid",
+    "theme": "7dd84f73f06f306e",
+    "breakpoints": [
+      {
+        "name": "Default",
+        "px": "0",
+        "cols": "3"
+      },
+      {
+        "name": "Tablet",
+        "px": "576",
+        "cols": "6"
+      },
+      {
+        "name": "Small Desktop",
+        "px": "768",
+        "cols": "12"
+      },
+      {
+        "name": "Desktop",
+        "px": "1024",
+        "cols": "12"
+      }
+    ],
+    "order": 1,
+    "className": "",
+    "visible": "true",
+    "disabled": "false"
+  },
+  {
+    "id": "f60d9b43012186f5",
+    "type": "ui-group",
+    "name": "Current status",
+    "page": "408af020eef9cc84",
+    "width": "6",
+    "height": "2",
+    "order": 1,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default"
+  },
+  {
+    "id": "fb7040a6223c2cac",
+    "type": "ui-group",
+    "name": "Historical data",
+    "page": "408af020eef9cc84",
+    "width": "6",
+    "height": "1",
+    "order": 4,
+    "showTitle": false,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default"
+  },
+  {
+    "id": "90c03f37e4eeda33",
+    "type": "ui-page",
+    "name": "Sensor configuration",
+    "ui": "bc04b1fd5c0a3263",
+    "path": "/sensor_config",
+    "icon": "cog",
+    "layout": "grid",
+    "theme": "7dd84f73f06f306e",
+    "breakpoints": [
+      {
+        "name": "Default",
+        "px": "0",
+        "cols": "3"
+      },
+      {
+        "name": "Tablet",
+        "px": "576",
+        "cols": "6"
+      },
+      {
+        "name": "Small Desktop",
+        "px": "768",
+        "cols": "9"
+      },
+      {
+        "name": "Desktop",
+        "px": "1024",
+        "cols": "12"
+      }
+    ],
+    "order": 2,
+    "className": "",
+    "visible": "true",
+    "disabled": "false"
+  },
+  {
+    "id": "d14a88e7096e651c",
+    "type": "ui-group",
+    "name": "Sensor mappings",
+    "page": "90c03f37e4eeda33",
+    "width": "6",
+    "height": 1,
+    "order": 1,
+    "showTitle": false,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default"
+  },
+  {
+    "id": "cd6f327e7bce50a2",
+    "type": "ui-group",
+    "name": "Active averaging buffers",
+    "page": "90c03f37e4eeda33",
+    "width": "12",
+    "height": 1,
+    "order": 3,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default"
+  },
+  {
+    "id": "e24aa3cf67183ee3",
+    "type": "ui-group",
+    "name": "Alerts",
+    "page": "408af020eef9cc84",
+    "width": 6,
+    "height": 1,
+    "order": 2,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default"
+  },
+  {
+    "id": "bfe994a54db005fb",
+    "type": "ui-group",
+    "name": "Edit sensors",
+    "page": "90c03f37e4eeda33",
+    "width": "6",
+    "height": 1,
+    "order": 2,
+    "showTitle": false,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default"
+  },
+  {
+    "id": "50a1aa6fcdafbc39",
+    "type": "ui-group",
+    "name": "Live serial feed",
+    "page": "90c03f37e4eeda33",
+    "width": "12",
+    "height": 1,
+    "order": 4,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default"
+  },
+  {
+    "id": "df5f749d140ecd7d",
+    "type": "ui-group",
+    "name": "Feed level charts",
+    "page": "408af020eef9cc84",
+    "width": "6",
+    "height": 1,
+    "order": 3,
+    "showTitle": false,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default"
+  },
+  {
+    "id": "75446f7bab905d89",
+    "type": "global-config",
+    "env": [],
+    "modules": {
+      "node-red-node-serialport": "2.0.3",
+      "node-red-node-sqlite": "1.1.1",
+      "@flowfuse/node-red-dashboard": "1.30.2",
+      "node-red-contrib-azure-iot-device": "0.2.6",
+      "node-red-contrib-azure-iot-hub": "0.4.0"
+    }
+  },
+  {
+    "id": "f43ec92baab0dcbe",
+    "type": "ui-page",
+    "name": "Alert configuration",
+    "ui": "bc04b1fd5c0a3263",
+    "path": "/alerts",
+    "icon": "login",
+    "layout": "grid",
+    "theme": "7dd84f73f06f306e",
+    "breakpoints": [
+      {
+        "name": "Default",
+        "px": "0",
+        "cols": "3"
+      },
+      {
+        "name": "Tablet",
+        "px": "576",
+        "cols": "6"
+      },
+      {
+        "name": "Small Desktop",
+        "px": "768",
+        "cols": "9"
+      },
+      {
+        "name": "Desktop",
+        "px": "1024",
+        "cols": "12"
+      }
+    ],
+    "order": 3,
+    "className": "",
+    "visible": "true",
+    "disabled": "false"
+  },
+  {
+    "id": "3033ead9d69cd76c",
+    "type": "ui-group",
+    "name": "Phone number setup",
+    "page": "f43ec92baab0dcbe",
+    "width": "6",
+    "height": 1,
+    "order": 1,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default"
+  },
+  {
+    "id": "cd23c7317767b639",
+    "type": "ui-group",
+    "name": "Alert treshold",
+    "page": "f43ec92baab0dcbe",
+    "width": "12",
+    "height": 1,
+    "order": 3,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default"
+  },
+  {
+    "id": "aba378c4f69f0997",
+    "type": "ui-group",
+    "name": "Cloud status",
+    "page": "f43ec92baab0dcbe",
+    "width": 6,
+    "height": 1,
+    "order": 2,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default"
+  },
+  {
+    "id": "7a70fc0811f9b187",
+    "type": "serial in",
+    "z": "96e7d7ac08beabfe",
+    "name": "Concentrator serial",
+    "serial": "5a9502a60df0293b",
+    "x": 190,
+    "y": 260,
+    "wires": [
+      [
+        "5d3ffebb0635fbf6"
+      ]
+    ]
+  },
+  {
+    "id": "9e0bf6ab23b15bdb",
+    "type": "inject",
+    "z": "96e7d7ac08beabfe",
+    "name": "Startup",
+    "props": [],
+    "repeat": "",
+    "crontab": "",
+    "once": true,
+    "onceDelay": 0.1,
+    "topic": "",
+    "x": 180,
+    "y": 180,
+    "wires": [
+      [
+        "ceef49e72655bf87"
+      ]
+    ]
+  },
+  {
+    "id": "ceef49e72655bf87",
+    "type": "function",
+    "z": "96e7d7ac08beabfe",
+    "name": "Initialize sensor lookup",
+    "func": "// Check if lookup table already exists\nlet sensorLookup = global.get(\"sensorLookup\");\n\n// Only initialize if it doesn't exist (prevents overwriting on restart)\nif (!sensorLookup) {\n    sensorLookup = {\n        1: {\n            barn_id: \"barn_0\",\n            feeding_location_id: \"feeding_0\",\n            distance_sensor_full_mm: 6000,\n            distance_sensor_empty_mm: 7000\n        },\n    };\n    \n    global.set(\"sensorLookup\", sensorLookup);\n    node.warn(\"Sensor lookup table initialized\");\n} else {\n    node.warn(\"Sensor lookup table already exists\");\n}\n\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 380,
+    "y": 180,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "5d3ffebb0635fbf6",
+    "type": "function",
+    "z": "96e7d7ac08beabfe",
+    "name": "Parse sensor data",
+    "func": "// Get the lookup table\nconst sensorLookup = global.get(\"sensorLookup\") || {};\n\n// Parse the incoming message\n// Format: \"SensorID: 1 DISTANCE=6016 [mm]\"\nconst message = msg.payload;\n\n// Extract sensor ID and measurement\nconst sensorMatch = message.match(/SensorID:\\s*(\\d+)\\s+(\\w+)=([\\d.]+)\\s*\\[([^\\]]+)\\]/);\n\nif (!sensorMatch) {\n    node.warn(\"Could not parse message: \" + message);\n    return null;\n}\n\nconst sensorId = parseInt(sensorMatch[1]);\nconst measurementType = sensorMatch[2]; // DISTANCE, TEMPERATURE, HUMIDITY\nconst value = parseFloat(sensorMatch[3]);\nconst unit = sensorMatch[4];\n\n// Look up sensor info\nconst sensorInfo = sensorLookup[sensorId];\n\nif (!sensorInfo) {\n    node.warn(`Unknown sensor ID: ${sensorId}`);\n    return null;\n}\n\nconst span = sensorInfo.distance_sensor_empty_mm - sensorInfo.distance_sensor_full_mm;\nconst margin = span * 0.20;\nconst lowerLimit = sensorInfo.distance_sensor_full_mm - margin;\nconst upperLimit = sensorInfo.distance_sensor_empty_mm + margin;\n\n\n\n// Out-of-bounds check [Cow distance]\nif (measurementType === \"DISTANCE\") {\n    if (value < lowerLimit || value > upperLimit) {\n        node.warn(`Discarding extreme outlier: ${value}mm is outside range [${lowerLimit} - ${upperLimit}]`);\n        return null; // Stop the flow for this message\n    }\n} \n\nif (measurementType === \"TEMPERATURE\") {\n    if (value < -40 || value > 50) { return null; }\n}\nif (measurementType === \"HUMIDITY\") {\n    if (value < 0 || value > 100) { return null; }\n}\n\n// Build output message\nmsg.payload = {\n    sensor_id: sensorId,\n    measurement_type: measurementType.toLowerCase(),\n    value: value,\n    unit: unit,\n    barn_id: sensorInfo.barn_id,\n    distance_sensor_full_mm: sensorInfo.distance_sensor_full_mm,\n    distance_sensor_empty_mm: sensorInfo.distance_sensor_empty_mm,\n    timestamp: new Date().toISOString()\n};\n\n// Add feeding_location only for distance measurements and if it exists\nif (measurementType === \"DISTANCE\" && sensorInfo.feeding_location_id && sensorInfo.feeding_location_id !== \"none\") {\n    msg.payload.feeding_location_id = sensorInfo.feeding_location_id;\n}\n\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 410,
+    "y": 260,
+    "wires": [
+      [
+        "8b5c1bad659e54d7",
+        "5a9089e522cd49dd",
+        "be05d28185991fac"
+      ]
+    ]
+  },
+  {
+    "id": "0846b0aae20211b3",
+    "type": "inject",
+    "z": "96e7d7ac08beabfe",
+    "name": "Flush timer",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "300",
+    "crontab": "",
+    "once": true,
+    "onceDelay": "5",
+    "topic": "",
+    "payload": "",
+    "payloadType": "date",
+    "x": 190,
+    "y": 380,
+    "wires": [
+      [
+        "ec679364f5f459b1"
+      ]
+    ]
+  },
+  {
+    "id": "ea2992ee50e1a256",
+    "type": "split",
+    "z": "96e7d7ac08beabfe",
+    "name": "",
+    "splt": "\\n",
+    "spltType": "str",
+    "arraySplt": 1,
+    "arraySpltType": "len",
+    "stream": false,
+    "addname": "",
+    "property": "payload",
+    "x": 650,
+    "y": 380,
+    "wires": [
+      [
+        "a07675597903b151"
+      ]
+    ]
+  },
+  {
+    "id": "5f385ddb9de3c75e",
+    "type": "sqlite",
+    "z": "96e7d7ac08beabfe",
+    "mydb": "60caa110e30d304a",
+    "sqlquery": "msg.topic",
+    "sql": "",
+    "name": "Store to DB",
+    "x": 1390,
+    "y": 400,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "a07675597903b151",
+    "type": "switch",
+    "z": "96e7d7ac08beabfe",
+    "name": "",
+    "property": "payload.reading_type",
+    "propertyType": "msg",
+    "rules": [
+      {
+        "t": "cont",
+        "v": "feed_level",
+        "vt": "str"
+      },
+      {
+        "t": "else"
+      }
+    ],
+    "checkall": "true",
+    "repair": false,
+    "outputs": 2,
+    "x": 770,
+    "y": 380,
+    "wires": [
+      [
+        "b4d4acf8dd390bae"
+      ],
+      [
+        "8050c7269898cd63"
+      ]
+    ]
+  },
+  {
+    "id": "8050c7269898cd63",
+    "type": "function",
+    "z": "96e7d7ac08beabfe",
+    "name": "Transform climate",
+    "func": "/**\n * Node-RED function to add THI (Temperature-Humidity Index) to a single climate reading.\n * * * This node expects to receive a single message object from the upstream Split node,\n * with msg.payload containing a single climate reading:\n * { reading_type: \"climate\", value: { temperature: T_celsius, humidity: RH_percent }, ... }\n * * * THI Formula (based on Celsius):\n * THI = T - ((0.55 - 0.0055 * RH) * (T - 14.5))\n */\n\n// Get the single reading object from the payload\nconst reading = msg.payload;\n\n// Since the upstream Switch node should only send 'climate' readings here, \n// we assume the reading type is correct and proceed with calculation.\n\n// Extract temperature (T) and humidity (RH) from the nested 'value' object\nconst { temperature: T, humidity: RH } = reading.value;\n\n// Ensure both values exist before calculating THI\nif (T != null && RH != null) {\n    // Calculate the Temperature-Humidity Index (THI)\n    const THI = (1.8 * T + 32) - (0.55 - 0.0055 * RH) * (1.8 * T - 26);\n\n    // Round THI to one decimal place for cleanliness\n    const THI_rounded = Math.round(THI * 10) / 10;\n\n    // Add the calculated THI directly to the existing 'value' object in the payload\n    msg.payload.value.THI = THI_rounded;\n\n} else {\n    // Log a warning if data is incomplete\n    node.warn(`Skipping THI calculation for ${reading.barn_id}, missing temperature or humidity`);\n}\n\n// Return the modified message\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 930,
+    "y": 400,
+    "wires": [
+      [
+        "d38b2a075397d3e4"
+      ]
+    ]
+  },
+  {
+    "id": "d38b2a075397d3e4",
+    "type": "function",
+    "z": "96e7d7ac08beabfe",
+    "name": "Prepare INSERT climate",
+    "func": "const data = msg.payload;\n\n// 1. Check if the reading is of type 'climate'\nif (data.reading_type !== 'climate') {\n    node.warn(\"Skipping non-climate message.\");\n    return null; \n}\n\n// 2. Extract necessary values for insertion\nconst T = data.value.temperature;\nconst H = data.value.humidity;\nconst THI = data.value.THI;\nconst barnId = data.barn_id;\nconst timestamp = data.timestamp;\nconst sampleCountT = data.sample_count.temperature;\nconst sampleCountH = data.sample_count.humidity;\n\n// 3. Build the Fields and Values arrays\nconst fields = [];\nconst values = [];\n\n// Standard Fields\nfields.push('reading_type', 'barn_id', 'timestamp', 'synced_to_cloud');\nvalues.push(`'${data.reading_type}'`, `'${barnId}'`, `'${timestamp}'`, 0); // 0 = Not synced yet\n\n// Climate Specific Fields and Values\n// We store the primary metrics in their own columns\nif (T !== undefined) {\n    fields.push('temperature', 'temp_unit', 'temp_sample_count');\n    values.push(T, `'${data.unit.temperature}'`, sampleCountT);\n}\n\nif (H !== undefined) {\n    fields.push('humidity', 'hum_unit', 'hum_sample_count');\n    values.push(H, `'${data.unit.humidity}'`, sampleCountH);\n}\n\nif (THI !== undefined) {\n    fields.push('thi');\n    values.push(THI);\n}\n\n\n// 4. Construct the final SQL query\nmsg.topic = `INSERT INTO measurements (${fields.join(', ')}) VALUES (${values.join(', ')})`;\n\n// node.warn(`Generated SQL: ${msg.topic}`); \n\n// 5. Return the message containing the query in msg.topic\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 1170,
+    "y": 400,
+    "wires": [
+      [
+        "5f385ddb9de3c75e"
+      ]
+    ]
+  },
+  {
+    "id": "50ab540f9afc05cd",
+    "type": "function",
+    "z": "96e7d7ac08beabfe",
+    "name": "Prepare INSERT feed_level",
+    "func": "/**\n * Node-RED function to generate an SQL INSERT query for a 'feed_level_percentage' reading.\n * Maps the percentage to the core 'value' and 'unit' columns.\n * Leaves multi-value climate columns NULL, fitting the flexible schema.\n */\n\nconst data = msg.payload;\n\n// 1. Ensure this is a distance-derived reading\nif (data.reading_type !== 'feed_level_percentage') {\n    node.warn(`Skipping non-distance message type: ${data.reading_type}`);\n    return null; \n}\n\n// 2. Build Fields and Values arrays\nconst fields = [];\nconst values = [];\n\n// CORE FIELDS\nfields.push('reading_type', 'barn_id', 'timestamp', 'synced_to_cloud');\nvalues.push(`'${data.reading_type}'`, `'${data.barn_id}'`, `'${data.timestamp}'`, 0);\n\n// SINGLE-VALUE FIELDS (Used for feed level)\nif (data.value !== undefined) {\n    fields.push('value');\n    values.push(data.value);\n}\n\nif (data.unit !== undefined) {\n    fields.push('unit');\n    values.push(`'${data.unit}'`);\n}\n\nif (data.sample_count !== undefined) {\n    fields.push('sample_count');\n    values.push(data.sample_count);\n}\n\n// LOCATION FIELD (Specific to feed/distance)\nif (data.feeding_location_id) {\n    fields.push('feeding_location_id');\n    values.push(`'${data.feeding_location_id}'`);\n}\n\n// Note: We deliberately omit the climate fields (temperature, humidity, thi).\n// Due to the optimized schema, these columns will automatically be set to NULL.\n\n// 3. Construct the final SQL query\nmsg.topic = `INSERT INTO measurements (${fields.join(', ')}) VALUES (${values.join(', ')})`;\n\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 1180,
+    "y": 360,
+    "wires": [
+      [
+        "46382b678a33a998"
+      ]
+    ]
+  },
+  {
+    "id": "46382b678a33a998",
+    "type": "sqlite",
+    "z": "96e7d7ac08beabfe",
+    "mydb": "60caa110e30d304a",
+    "sqlquery": "msg.topic",
+    "sql": "",
+    "name": "Store to DB",
+    "x": 1390,
+    "y": 360,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "8b5c1bad659e54d7",
+    "type": "link out",
+    "z": "96e7d7ac08beabfe",
+    "name": "Send serial to UI",
+    "mode": "link",
+    "links": [
+      "8504805b8ca4b423"
+    ],
+    "x": 635,
+    "y": 300,
+    "wires": []
+  },
+  {
+    "id": "5a9089e522cd49dd",
+    "type": "function",
+    "z": "96e7d7ac08beabfe",
+    "name": "Format for file",
+    "func": "const dataDir = env.get(\"SFS_DATA_DIR\") || \"/home/inokron\";\nconst d = new Date().toISOString();\nconst p = msg.payload;\n\nmsg.filename = `${dataDir}/raw_data.csv`;\nmsg.payload  = `${d},${p.barn_id},${p.measurement_type},${p.value}\\n`;\n\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 700,
+    "y": 220,
+    "wires": [
+      [
+        "4091f79c55e8ee93"
+      ]
+    ]
+  },
+  {
+    "id": "4091f79c55e8ee93",
+    "type": "file",
+    "z": "96e7d7ac08beabfe",
+    "name": "",
+    "filename": "filename",
+    "filenameType": "msg",
+    "appendNewline": false,
+    "createDir": false,
+    "overwriteFile": "false",
+    "encoding": "none",
+    "x": 860,
+    "y": 220,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "be05d28185991fac",
+    "type": "function",
+    "z": "96e7d7ac08beabfe",
+    "name": "Fill measurement buffers 2",
+    "func": "// Get or initialize the accumulation buffers\nlet buffers = global.get(\"measurementBuffers\") || {};\n\nconst data = msg.payload;\nconst measurementType = data.measurement_type;\nconst value = data.value;\nconst barnId = data.barn_id;\nconst feedingLocationId = data.feeding_location_id;\n\n// Create buffer key\nlet bufferKey;\n\nif (measurementType === \"distance\" && feedingLocationId) {\n    bufferKey = `${feedingLocationId}.distance`;\n} else if (measurementType === \"temperature\") {\n    bufferKey = `${barnId}.temperature`;\n} else if (measurementType === \"humidity\") {\n    bufferKey = `${barnId}.humidity`;\n} else {\n    return null;\n}\n\n// Initialize buffer for this key if it doesn't exist\nif (!buffers[bufferKey]) {\n    buffers[bufferKey] = {\n        values: [],\n        unit: data.unit,\n        barn_id: barnId,\n        feeding_location_id: feedingLocationId,\n        measurement_type: measurementType,\n    };\n}\n\n// Distance: normalize to empty fraction [0.0 = full, 1.0 = empty]\n// using THIS sensor's own calibration constants before buffering.\n// This allows sensors with different mounting heights on the same\n// feeding location to be correctly averaged together.\nif (measurementType === \"distance\") {\n    const full  = data.distance_sensor_full_mm;\n    const empty = data.distance_sensor_empty_mm;\n    const range = empty - full;\n\n    if (!full || !empty || range <= 0) {\n        node.warn(`Invalid calibration for sensor: full=${full}, empty=${empty}`);\n        return null;\n    }\n\n    const emptyFraction = (value - full) / range;\n    buffers[bufferKey].values.push(Math.max(0, Math.min(1, emptyFraction)));\n} else {\n    buffers[bufferKey].values.push(value);\n}\n\nglobal.set(\"measurementBuffers\", buffers);\nreturn null;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 740,
+    "y": 260,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "ec679364f5f459b1",
+    "type": "function",
+    "z": "96e7d7ac08beabfe",
+    "name": "Flush and average buffers",
+    "func": "// SFS SmartFeed \u2014 buffer flush stub\n// Replace this node with your outlier-rejection and averaging implementation.\n//\n// INPUT (global context):\n//   measurementBuffers: {\n//     \"<feedingLocationId>.distance\": {\n//       values: [float, ...],   // normalised empty fractions [0.0=full, 1.0=empty]\n//       unit: \"mm\",\n//       barn_id: string,\n//       feeding_location_id: string,\n//       measurement_type: \"distance\"\n//     },\n//     \"<barnId>.temperature\": { values: [float, ...], unit: \"C\", barn_id, measurement_type: \"temperature\" },\n//     \"<barnId>.humidity\":    { values: [float, ...], unit: \"%\", barn_id, measurement_type: \"humidity\" }\n//   }\n//\n// OUTPUT (msg.payload): array of reading objects:\n//   feed_level:  { reading_type, barn_id, feeding_location_id, value: 0.0-1.0, unit: \"fraction\", sample_count, timestamp }\n//   climate:     { reading_type, barn_id, value: {temperature, humidity}, unit: {temperature, humidity}, sample_count: {temperature, humidity}, timestamp }\n\nlet buffers = global.get(\"measurementBuffers\") || {};\nconst output = [];\n\nconst barns = {};\nfor (const key in buffers) {\n    const buf = buffers[key];\n    const barnId = buf.barn_id;\n    if (!barns[barnId]) barns[barnId] = { distance: [], temperature: [], humidity: [] };\n    if (buf.measurement_type === \"distance\")    barns[barnId].distance.push(buf);\n    if (buf.measurement_type === \"temperature\") barns[barnId].temperature.push(buf);\n    if (buf.measurement_type === \"humidity\")    barns[barnId].humidity.push(buf);\n}\n\n// --- Simple mean (replace with your algorithm) ---\nfunction average(values) {\n    if (!values.length) return null;\n    return values.reduce((a, b) => a + b, 0) / values.length;\n}\n\nfor (const barnId in barns) {\n    const barn = barns[barnId];\n\n    for (const distBuf of barn.distance) {\n        if (!distBuf.values.length) continue;\n        const avg = average(distBuf.values);\n        output.push({\n            reading_type: \"feed_level\",\n            barn_id: barnId,\n            feeding_location_id: distBuf.feeding_location_id && distBuf.feeding_location_id !== \"none\"\n                                 ? distBuf.feeding_location_id : undefined,\n            value: Math.round(avg * 10000) / 10000,\n            unit: \"fraction\",\n            sample_count: distBuf.values.length,\n            timestamp: new Date().toISOString()\n        });\n    }\n\n    const tempBuf = barn.temperature[0];\n    const humBuf  = barn.humidity[0];\n    if (tempBuf?.values.length && humBuf?.values.length) {\n        const avgTemp = average(tempBuf.values);\n        const avgHum  = average(humBuf.values);\n        output.push({\n            reading_type: \"climate\",\n            barn_id: barnId,\n            value: {\n                temperature: Math.round(avgTemp * 100) / 100,\n                humidity:    Math.round(avgHum  * 100) / 100\n            },\n            unit: { temperature: tempBuf.unit, humidity: humBuf.unit },\n            sample_count: { temperature: tempBuf.values.length, humidity: humBuf.values.length },\n            timestamp: new Date().toISOString()\n        });\n    } else {\n        node.warn(`Skipping climate reading for ${barnId}, missing temperature or humidity samples`);\n    }\n}\n\nnode.warn(`Flushing ${output.length} averaged readings`);\nglobal.set(\"measurementBuffers\", {});\nreturn output.length > 0 ? { payload: output } : null;\n",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 430,
+    "y": 380,
+    "wires": [
+      [
+        "ea2992ee50e1a256"
+      ]
+    ]
+  },
+  {
+    "id": "b4d4acf8dd390bae",
+    "type": "function",
+    "z": "96e7d7ac08beabfe",
+    "name": "Transform distance",
+    "func": "// SFS SmartFeed \u2014 distance-to-feed-level transform stub\n// Replace this node with your volume curve and smoothing implementation.\n//\n// INPUT:  { reading_type: \"feed_level\", value: 0.0\u20131.0, unit: \"fraction\",\n//           barn_id, feeding_location_id, sample_count, timestamp }\n//   value is the normalised empty fraction: 0.0 = trough full, 1.0 = trough empty\n//\n// OUTPUT: { reading_type: \"feed_level_percentage\", value: 0\u2013100, unit: \"%\",\n//           source_fraction: <original fraction>, ...rest unchanged }\n\nif (msg.payload.reading_type !== \"feed_level\") {\n    node.warn(\"Skipping non-feed_level message.\");\n    return msg;\n}\n\n// Linear mapping (replace with your non-linear volume curve + smoothing)\nconst depthFraction  = 1 - msg.payload.value;   // flip: 0=empty, 1=full\nconst currentPercent = Math.round(depthFraction * 100 * 100) / 100;\n\nconst sourceFraction = msg.payload.value;\n\nmsg.payload.reading_type    = \"feed_level_percentage\";\nmsg.payload.value           = currentPercent;\nmsg.payload.unit            = \"%\";\nmsg.payload.source_fraction = sourceFraction;\n\nreturn msg;\n",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 930,
+    "y": 360,
+    "wires": [
+      [
+        "50ab540f9afc05cd"
+      ]
+    ]
+  },
+  {
+    "id": "c56a94d21c27f5a7",
+    "type": "function",
+    "z": "f49bea20d6043a60",
+    "g": "68ec54e977992312",
+    "name": "Reading query",
+    "func": "// Query to get the most recent reading for each barn/location and type\n// Uses a subquery to reliably find the row with the maximum created_at timestamp.\nmsg.topic = `\nSELECT \n    m.* FROM measurements m\nINNER JOIN (\n    SELECT \n        barn_id,\n        COALESCE(feeding_location_id, 'NONE') as location_key, -- Use COALESCE for reliable grouping of NULLs\n        reading_type,\n        MAX(created_at) as latest_created_at\n    FROM measurements\n    GROUP BY \n        barn_id, \n        COALESCE(feeding_location_id, 'NONE'), \n        reading_type\n) AS latest_readings \nON m.barn_id = latest_readings.barn_id \nAND COALESCE(m.feeding_location_id, 'NONE') = latest_readings.location_key\nAND m.reading_type = latest_readings.reading_type\nAND m.created_at = latest_readings.latest_created_at\nORDER BY m.barn_id, m.feeding_location_id, m.reading_type;\n`;\n\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 340,
+    "y": 80,
+    "wires": [
+      [
+        "3411945489db3e80"
+      ]
+    ]
+  },
+  {
+    "id": "3411945489db3e80",
+    "type": "sqlite",
+    "z": "f49bea20d6043a60",
+    "g": "68ec54e977992312",
+    "mydb": "60caa110e30d304a",
+    "sqlquery": "msg.topic",
+    "sql": "",
+    "name": "Get latest reading",
+    "x": 630,
+    "y": 80,
+    "wires": [
+      [
+        "f6ff033b0ba77a6f"
+      ]
+    ]
+  },
+  {
+    "id": "561557f55777d356",
+    "type": "function",
+    "z": "f49bea20d6043a60",
+    "g": "68ec54e977992312",
+    "name": "Query temp history",
+    "func": "// Clean any previous topic that could leak to the chart\ndelete msg.topic;\n\n// Build the SQL query\nmsg.topic = `\nSELECT \n    barn_id,\n    temperature AS value,  -- <<< CHANGE 1: Select temperature from the dedicated column\n    temp_unit AS unit,     -- <<< CHANGE 2: Select the unit for the temperature column\n    timestamp\nFROM measurements\nWHERE reading_type = 'climate'  -- <<< CHANGE 3: Filter for the 'climate' reading type\n    AND temperature IS NOT NULL -- <<< ADDED: Ensure we only get records where temperature was recorded\n    AND datetime(timestamp) >= datetime('now', 'start of day', '-1 day')\n    AND datetime(timestamp) < datetime('now', 'start of day', '+1 day')\nORDER BY timestamp ASC\n`;\n\nreturn msg;\n",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 1630,
+    "y": 300,
+    "wires": [
+      [
+        "2ffe24e0ef86ac21"
+      ]
+    ]
+  },
+  {
+    "id": "2ffe24e0ef86ac21",
+    "type": "sqlite",
+    "z": "f49bea20d6043a60",
+    "g": "68ec54e977992312",
+    "mydb": "60caa110e30d304a",
+    "sqlquery": "msg.topic",
+    "sql": "",
+    "name": "Query temp data",
+    "x": 1870,
+    "y": 300,
+    "wires": [
+      [
+        "format-temp-dynamic"
+      ]
+    ]
+  },
+  {
+    "id": "0dd0dded14e5a324",
+    "type": "ui-chart",
+    "z": "f49bea20d6043a60",
+    "g": "68ec54e977992312",
+    "group": "fb7040a6223c2cac",
+    "name": "",
+    "label": "Temperature history",
+    "order": 2,
+    "chartType": "line",
+    "category": "series",
+    "categoryType": "property",
+    "xAxisLabel": "",
+    "xAxisProperty": "x",
+    "xAxisPropertyType": "property",
+    "xAxisType": "time",
+    "xAxisFormat": "",
+    "xAxisFormatType": "auto",
+    "xmin": "",
+    "xmax": "",
+    "yAxisLabel": "",
+    "yAxisProperty": "y",
+    "yAxisPropertyType": "property",
+    "ymin": "",
+    "ymax": "",
+    "bins": 10,
+    "action": "replace",
+    "stackSeries": false,
+    "pointShape": "cross",
+    "pointRadius": 4,
+    "showLegend": false,
+    "removeOlder": 1,
+    "removeOlderUnit": "86400",
+    "removeOlderPoints": "",
+    "colors": [
+      "#ef7750",
+      "#5598cf",
+      "#366538",
+      "#2ca02c",
+      "#a347e1",
+      "#d62728",
+      "#ff9896",
+      "#9467bd",
+      "#c5b0d5"
+    ],
+    "textColor": [
+      "#666666"
+    ],
+    "textColorDefault": true,
+    "gridColor": [
+      "#e5e5e5"
+    ],
+    "gridColorDefault": true,
+    "width": "6",
+    "height": "5",
+    "className": "",
+    "interpolation": "smooth",
+    "x": 2360,
+    "y": 300,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "94badbfdd0973fdc",
+    "type": "function",
+    "z": "f49bea20d6043a60",
+    "g": "68ec54e977992312",
+    "name": "Query humidity history",
+    "func": "// Clean any previous topic that could leak to the chart\ndelete msg.topic;\n\n// Build the SQL query\nmsg.topic = `\nSELECT \n    barn_id,\n    humidity AS value,      -- <<< CHANGE 1: Select humidity from the dedicated column\n    hum_unit AS unit,       -- <<< CHANGE 2: Select the unit for the humidity column\n    timestamp\nFROM measurements\nWHERE reading_type = 'climate'  -- <<< CHANGE 3: Filter for the 'climate' reading type\n    AND humidity IS NOT NULL    -- <<< ADDED: Ensure we only get records where humidity was recorded\n    AND datetime(timestamp) >= datetime('now', 'start of day', '-1 day')\n    AND datetime(timestamp) < datetime('now', 'start of day', '+1 day')\nORDER BY timestamp ASC\n`;\n\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 1640,
+    "y": 380,
+    "wires": [
+      [
+        "63ccbba04cd17f95"
+      ]
+    ]
+  },
+  {
+    "id": "63ccbba04cd17f95",
+    "type": "sqlite",
+    "z": "f49bea20d6043a60",
+    "g": "68ec54e977992312",
+    "mydb": "60caa110e30d304a",
+    "sqlquery": "msg.topic",
+    "sql": "",
+    "name": "Query humidity data",
+    "x": 1880,
+    "y": 380,
+    "wires": [
+      [
+        "format-humidity-dynamic"
+      ]
+    ]
+  },
+  {
+    "id": "5703c1fa9a6388c7",
+    "type": "ui-chart",
+    "z": "f49bea20d6043a60",
+    "g": "68ec54e977992312",
+    "group": "fb7040a6223c2cac",
+    "name": "",
+    "label": "Humidity history",
+    "order": 3,
+    "chartType": "line",
+    "category": "series",
+    "categoryType": "property",
+    "xAxisLabel": "",
+    "xAxisProperty": "x",
+    "xAxisPropertyType": "property",
+    "xAxisType": "time",
+    "xAxisFormat": "",
+    "xAxisFormatType": "auto",
+    "xmin": "",
+    "xmax": "",
+    "yAxisLabel": "",
+    "yAxisProperty": "y",
+    "yAxisPropertyType": "property",
+    "ymin": "",
+    "ymax": "",
+    "bins": 10,
+    "action": "replace",
+    "stackSeries": false,
+    "pointShape": "circle",
+    "pointRadius": 4,
+    "showLegend": false,
+    "removeOlder": 1,
+    "removeOlderUnit": "86400",
+    "removeOlderPoints": "",
+    "colors": [
+      "#5598cf",
+      "#ef7750",
+      "#366538",
+      "#2ca02c",
+      "#a347e1",
+      "#d62728",
+      "#ff9896",
+      "#9467bd",
+      "#c5b0d5"
+    ],
+    "textColor": [
+      "#666666"
+    ],
+    "textColorDefault": true,
+    "gridColor": [
+      "#e5e5e5"
+    ],
+    "gridColorDefault": true,
+    "width": "6",
+    "height": "5",
+    "className": "",
+    "interpolation": "smooth",
+    "x": 2420,
+    "y": 380,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "13df5da63bb3bf9c",
+    "type": "function",
+    "z": "f49bea20d6043a60",
+    "g": "68ec54e977992312",
+    "name": "Query feed level history",
+    "func": "// Clean any previous topic that could leak to the chart\ndelete msg.topic;\n\n// Build the SQL query\nmsg.topic = `\nSELECT \n    feeding_location_id,\n    value,     -- <<< CHANGE 1: 'value' now contains the final percentage (0-100)\n    unit,      -- <<< ADDED: To confirm the unit is '%'\n    timestamp\nFROM measurements\nWHERE reading_type = 'feed_level_percentage'  -- <<< CHANGE 2: Filter for the processed type\n  AND feeding_location_id IS NOT NULL\n  AND datetime(timestamp) >= datetime('now', 'start of day', '-1 day')\n  AND datetime(timestamp) < datetime('now', 'start of day', '+1 day')\nORDER BY timestamp ASC\n`;\n\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 1650,
+    "y": 460,
+    "wires": [
+      [
+        "a762d315d1db6f10"
+      ]
+    ]
+  },
+  {
+    "id": "a762d315d1db6f10",
+    "type": "sqlite",
+    "z": "f49bea20d6043a60",
+    "g": "68ec54e977992312",
+    "mydb": "60caa110e30d304a",
+    "sqlquery": "msg.topic",
+    "sql": "",
+    "name": "Query feed level data",
+    "x": 1900,
+    "y": 460,
+    "wires": [
+      [
+        "e1152a97d4227ad1"
+      ]
+    ]
+  },
+  {
+    "id": "dc7fdc205d9c3480",
+    "type": "ui-chart",
+    "z": "f49bea20d6043a60",
+    "g": "68ec54e977992312",
+    "group": "df5f749d140ecd7d",
+    "name": "",
+    "label": "Feed level history",
+    "order": 2,
+    "chartType": "line",
+    "category": "series",
+    "categoryType": "property",
+    "xAxisLabel": "",
+    "xAxisProperty": "x",
+    "xAxisPropertyType": "property",
+    "xAxisType": "time",
+    "xAxisFormat": "",
+    "xAxisFormatType": "auto",
+    "xmin": "",
+    "xmax": "",
+    "yAxisLabel": "",
+    "yAxisProperty": "y",
+    "yAxisPropertyType": "property",
+    "ymin": "0",
+    "ymax": "100",
+    "bins": 10,
+    "action": "replace",
+    "stackSeries": false,
+    "pointShape": "circle",
+    "pointRadius": 4,
+    "showLegend": false,
+    "removeOlder": 1,
+    "removeOlderUnit": "86400",
+    "removeOlderPoints": "",
+    "colors": [
+      "#366538",
+      "#5598cf",
+      "#ef7750",
+      "#2ca02c",
+      "#a347e1",
+      "#d62728",
+      "#ff9896",
+      "#9467bd",
+      "#c5b0d5"
+    ],
+    "textColor": [
+      "#666666"
+    ],
+    "textColorDefault": true,
+    "gridColor": [
+      "#e5e5e5"
+    ],
+    "gridColorDefault": true,
+    "width": "6",
+    "height": "6",
+    "className": "",
+    "interpolation": "smooth",
+    "x": 2330,
+    "y": 460,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "0cb7eb99b824e0cd",
+    "type": "inject",
+    "z": "f49bea20d6043a60",
+    "g": "c20ca3cf2710bf43",
+    "name": "Page open",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": true,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "",
+    "payloadType": "date",
+    "x": 190,
+    "y": 640,
+    "wires": [
+      [
+        "fba27026dd9d58ab"
+      ]
+    ]
+  },
+  {
+    "id": "fba27026dd9d58ab",
+    "type": "function",
+    "z": "f49bea20d6043a60",
+    "g": "c20ca3cf2710bf43",
+    "name": "Get current mappings",
+    "func": "const sensorLookup = global.get(\"sensorLookup\") || {};\n\nconst mappings = Object.entries(sensorLookup).map(([id, data]) => ({\n    sensor_id: Number(id),\n    barn_id: data.barn_id || \"N/A\",\n    feeding_location_id: data.feeding_location_id || \"N/A\",\n    distance_sensor_full_mm: data.distance_sensor_full_mm || \"N/A\",\n    distance_sensor_empty_mm: data.distance_sensor_empty_mm || \"N/A\"\n}));\n\n// Sort by sensor_id\nmappings.sort((a, b) => a.sensor_id - b.sensor_id);\n\nmsg.payload = mappings;\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 620,
+    "y": 640,
+    "wires": [
+      [
+        "83dba2d05fe26d2d"
+      ]
+    ]
+  },
+  {
+    "id": "db01c743541f5bba",
+    "type": "function",
+    "z": "f49bea20d6043a60",
+    "g": "c20ca3cf2710bf43",
+    "name": "Update sensor mapping",
+    "func": "let sensorLookup = global.get(\"sensorLookup\") || {};\n\nconst sensorId = msg.payload.sensor_id;\nconst barnId = msg.payload.barn_id;\nconst feeding_location_id = msg.payload.feeding_location_id;\n\nconst full = Number(msg.payload.distance_sensor_full_mm);\nconst empty = Number(msg.payload.distance_sensor_empty_mm);\n\n// validation\nif (!sensorId ) {\n    node.warn(\"Sensor ID missing\");\n    return null;\n}\n\nif (empty <= full) {\n    node.warn(\"Invalid calibration: empty must be larger than full\");\n    return null;\n}\n\n// update lookup\nsensorLookup[sensorId] = {\n    barn_id: barnId,\n    feeding_location_id: feeding_location_id,\n    distance_sensor_full_mm: full,\n    distance_sensor_empty_mm: empty\n};\n\nglobal.set(\"sensorLookup\", sensorLookup);\n\nmsg.payload = \"Sensor saved\";\n\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 1430,
+    "y": 640,
+    "wires": [
+      [
+        "f0ad9f7187d9812f",
+        "fba27026dd9d58ab"
+      ]
+    ]
+  },
+  {
+    "id": "f0ad9f7187d9812f",
+    "type": "ui-notification",
+    "z": "f49bea20d6043a60",
+    "g": "c20ca3cf2710bf43",
+    "ui": "bc04b1fd5c0a3263",
+    "position": "top right",
+    "colorDefault": true,
+    "color": "#000000",
+    "displayTime": "1",
+    "showCountdown": true,
+    "outputs": 1,
+    "allowDismiss": true,
+    "dismissText": "Close",
+    "allowConfirm": false,
+    "confirmText": "Confirm",
+    "raw": false,
+    "className": "",
+    "name": "Confirmation",
+    "x": 1670,
+    "y": 640,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "e73864b5d4649967",
+    "type": "ui-form",
+    "z": "f49bea20d6043a60",
+    "g": "c20ca3cf2710bf43",
+    "name": "",
+    "group": "bfe994a54db005fb",
+    "label": "",
+    "order": 2,
+    "width": "0",
+    "height": "0",
+    "options": [
+      {
+        "label": "Sensor ID",
+        "key": "sensor_id",
+        "type": "number",
+        "required": true,
+        "rows": null
+      },
+      {
+        "label": "Barn ID",
+        "key": "barn_id",
+        "type": "text",
+        "required": false,
+        "rows": null
+      },
+      {
+        "label": "Feeding Location ID",
+        "key": "feeding_location_id",
+        "type": "text",
+        "required": false,
+        "rows": null
+      },
+      {
+        "label": "Feed full distance [mm]",
+        "key": "distance_sensor_full_mm",
+        "type": "number",
+        "required": false,
+        "rows": null
+      },
+      {
+        "label": "Feed empty distance [mm]",
+        "key": "distance_sensor_empty_mm",
+        "type": "number",
+        "required": false,
+        "rows": null
+      }
+    ],
+    "formValue": {
+      "sensor_id": "",
+      "barn_id": "",
+      "feeding_location_id": "",
+      "distance_sensor_full_mm": "",
+      "distance_sensor_empty_mm": ""
+    },
+    "payload": "",
+    "submit": "Save",
+    "cancel": "Clear",
+    "resetOnSubmit": true,
+    "topic": "topic",
+    "topicType": "msg",
+    "splitLayout": true,
+    "className": "",
+    "passthru": false,
+    "dropdownOptions": [
+      {
+        "dropdown": "",
+        "value": "add",
+        "label": "add"
+      },
+      {
+        "dropdown": "",
+        "value": "delete",
+        "label": "delete"
+      }
+    ],
+    "x": 1250,
+    "y": 640,
+    "wires": [
+      [
+        "db01c743541f5bba"
+      ]
+    ]
+  },
+  {
+    "id": "83dba2d05fe26d2d",
+    "type": "ui-table",
+    "z": "f49bea20d6043a60",
+    "g": "c20ca3cf2710bf43",
+    "group": "d14a88e7096e651c",
+    "name": "Current sensor mappings",
+    "label": "",
+    "order": 1,
+    "width": "0",
+    "height": "0",
+    "maxrows": "0",
+    "passthru": false,
+    "autocols": false,
+    "showSearch": false,
+    "deselect": true,
+    "selectionType": "click",
+    "columns": [
+      {
+        "title": "Barn ID",
+        "key": "barn_id",
+        "keyType": "key",
+        "type": "text",
+        "width": "",
+        "align": "start"
+      },
+      {
+        "title": "Sensor ID",
+        "key": "sensor_id",
+        "keyType": "key",
+        "type": "text",
+        "width": "",
+        "align": "start"
+      },
+      {
+        "title": "Feeding location ID",
+        "key": "feeding_location_id",
+        "keyType": "key",
+        "type": "text",
+        "width": "",
+        "align": "start"
+      },
+      {
+        "title": "Feed full distance [mm]",
+        "key": "distance_sensor_full_mm",
+        "keyType": "key",
+        "type": "text",
+        "width": "",
+        "align": "start"
+      },
+      {
+        "title": "Feed empty distance [mm]",
+        "key": "distance_sensor_empty_mm",
+        "keyType": "key",
+        "type": "text",
+        "width": "",
+        "align": "start"
+      }
+    ],
+    "mobileBreakpoint": "sm",
+    "mobileBreakpointType": "defaults",
+    "action": "replace",
+    "className": "",
+    "x": 850,
+    "y": 640,
+    "wires": [
+      [
+        "958c1bda0543b16f"
+      ]
+    ]
+  },
+  {
+    "id": "6849b3c5be643758",
+    "type": "inject",
+    "z": "f49bea20d6043a60",
+    "g": "68ec54e977992312",
+    "name": "30s reload",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "30",
+    "crontab": "",
+    "once": true,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "",
+    "payloadType": "date",
+    "x": 150,
+    "y": 420,
+    "wires": [
+      [
+        "c56a94d21c27f5a7",
+        "561557f55777d356",
+        "94badbfdd0973fdc",
+        "13df5da63bb3bf9c",
+        "543011a1f4d4d518",
+        "get-barns-query",
+        "8862e9be3bb2024e"
+      ]
+    ]
+  },
+  {
+    "id": "f6ff033b0ba77a6f",
+    "type": "function",
+    "z": "f49bea20d6043a60",
+    "g": "68ec54e977992312",
+    "name": "Format barn status",
+    "func": "/**\n * REVISED Node-RED function to group the latest readings (from SQLite query).\n * It preserves the exact nested shape for climate data required by the template node.\n * * Input: Array of records from the 'latest readings' SQL query.\n * Output: { barns: [ { id, temperature: {value, unit}, ... } ], feedingLocations: [...] }\n */\n\nconst readings = msg.payload;\n\n// Initialize grouping objects\nconst barns = {};\nconst feedingLocations = {};\n\nreadings.forEach(r => {\n    // --- 1. HANDLE CLIMATE DATA (The new combined reading) ---\n    if (r.reading_type === 'climate') {\n        \n        // Ensure the barn structure exists\n        if (!barns[r.barn_id]) {\n            barns[r.barn_id] = {\n                id: r.barn_id,\n                // Initialize nested objects to prevent template errors if data is NULL\n                temperature: null, \n                humidity: null,\n                thi: null\n            };\n        }\n        \n        // Map the new column-based data back into the old nested structure\n        if (r.temperature !== null) {\n            barns[r.barn_id].temperature = {\n                value: r.temperature,\n                unit: r.temp_unit\n            };\n        }\n        \n        if (r.humidity !== null) {\n            barns[r.barn_id].humidity = {\n                value: r.humidity,\n                unit: r.hum_unit\n            };\n        }\n\n        if (r.thi !== null) {\n            barns[r.barn_id].thi = {\n                value: r.thi,\n                unit: 'THI'\n            };\n        }\n        \n\n    } \n    // --- 2. HANDLE FEED LEVEL DATA (The new transformed reading) ---\n    else if (r.reading_type === 'feed_level_percentage' && r.feeding_location_id) {\n        \n        feedingLocations[r.feeding_location_id] = {\n            id: r.feeding_location_id,\n            // Uses the primary 'value' and 'unit' columns\n            value: r.value,        // The percentage value\n            unit: r.unit,          // The unit, '%'\n            barn_id: r.barn_id\n            // Note: If you need timestamp, add it here: timestamp: r.timestamp\n        };\n    }\n    // You can safely ignore the old 'temperature', 'humidity', and 'distance' \n    // types as they should no longer exist in your final database readings.\n});\n\n// Convert to arrays for easier template iteration (Output shape preserved)\nmsg.payload = {\n    barns: Object.values(barns),\n    feedingLocations: Object.values(feedingLocations)\n};\n\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 850,
+    "y": 80,
+    "wires": [
+      [
+        "5bc51c3413615516"
+      ]
+    ]
+  },
+  {
+    "id": "e1152a97d4227ad1",
+    "type": "function",
+    "z": "f49bea20d6043a60",
+    "g": "68ec54e977992312",
+    "name": "Format feed level",
+    "func": "/**\n * Function to format, group, and smooth feed level percentage data for charting.\n * Note: The smoothData helper function is included for completeness.\n */\n\nfunction smoothData(dataPoints, windowSize = 3) {\n    if (dataPoints.length < windowSize) return dataPoints;\n    \n    const smoothed = [];\n    for (let i = 0; i < dataPoints.length; i++) {\n        // Calculate the window slice indices\n        const start = Math.max(0, i - Math.floor(windowSize / 2));\n        const end = Math.min(dataPoints.length, i + Math.ceil(windowSize / 2));\n        \n        // Slice the window and calculate the moving average\n        const window = dataPoints.slice(start, end);\n        // Use p.y || 0 for safety in reduce, although data should be clean here\n        const avg = window.reduce((sum, p) => sum + (p.y || 0), 0) / window.length; \n        \n        smoothed.push({ x: dataPoints[i].x, y: avg });\n    }\n    return smoothed;\n}\n\nconst selected = flow.get('selectedFeedLocs') || [];\nconst rows = msg.payload || [];\n\nif (selected.length === 0) {\n    msg.payload = [];\n    return msg;\n}\n\nif (!rows || rows.length === 0) {\n    node.warn(\"No feed level data found\");\n    return null;\n}\n\n// 1. Create flat array with series, x, y (Data transformation from SQL row)\nconst chartData = [];\n\nrows.forEach(row => {\n    // Ensure value is numeric before pushing\n    if (typeof row.value === 'number' && row.timestamp) { \n        chartData.push({\n            series: row.feeding_location_id.replace('_', ' ').toUpperCase(),\n            x: new Date(row.timestamp).getTime(),\n            y: row.value\n        });\n    }\n});\n\n// 2. Apply smoothing per series\nconst feedData = {};\nchartData.forEach(point => {\n    if (!feedData[point.series]) {\n        feedData[point.series] = [];\n    }\n    feedData[point.series].push(point);\n});\n\n// 3. Flatten smoothed data\nconst smoothedData = [];\nconst SMOOTHING_WINDOW_SIZE = 1; // \n\nfor (const series in feedData) {\n    // Apply smoothing using the correct window size\n    const smoothed = smoothData(\n        feedData[series].map(p => ({ x: p.x, y: p.y })),\n        SMOOTHING_WINDOW_SIZE // Use the defined window size\n    ); \n    \n    // Reformat for Node-RED Chart Node\n    smoothed.forEach(point => {\n        smoothedData.push({\n            series: series,\n            x: point.x,\n            y: point.y\n        });\n    });\n}\n\nnode.warn(`Sending ${Object.keys(feedData).length} feeding location series with ${smoothedData.length} total points`);\n\nmsg.payload = smoothedData;\n\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 2130,
+    "y": 460,
+    "wires": [
+      [
+        "dc7fdc205d9c3480"
+      ]
+    ]
+  },
+  {
+    "id": "8504805b8ca4b423",
+    "type": "link in",
+    "z": "f49bea20d6043a60",
+    "g": "c20ca3cf2710bf43",
+    "name": "Get serial data",
+    "links": [
+      "8b5c1bad659e54d7"
+    ],
+    "x": 195,
+    "y": 860,
+    "wires": [
+      [
+        "cbf52015c77e14cf"
+      ]
+    ]
+  },
+  {
+    "id": "cbf52015c77e14cf",
+    "type": "function",
+    "z": "f49bea20d6043a60",
+    "g": "c20ca3cf2710bf43",
+    "name": "Capture serial data",
+    "func": "// Store the last 20 parsed sensor messages for debugging\nlet rawHistory = flow.get(\"rawSerialHistory\") || [];\n\n// Format timestamp nicely\nconst now = new Date();\nconst timeString = now.toLocaleTimeString('en-GB', { \n    hour: '2-digit', \n    minute: '2-digit', \n    second: '2-digit' \n});\n\n// Create a readable summary of the parsed data\nconst summary = {\n    time: timeString,\n    sensor_id: msg.payload.sensor_id,\n    type: msg.payload.measurement_type,\n    value: msg.payload.value + \" \" + msg.payload.unit,\n    barn: msg.payload.barn_id,\n    location: msg.payload.feeding_location_id || \"N/A\"\n};\n\n// Add to the beginning\nrawHistory.unshift(summary);\n\n// Keep only last 20 messages\nif (rawHistory.length > 20) {\n    rawHistory = rawHistory.slice(0, 20);\n}\n\nflow.set(\"rawSerialHistory\", rawHistory);\n\n// Don't pass through\nreturn null;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 350,
+    "y": 860,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "a70e03091d42c326",
+    "type": "inject",
+    "z": "f49bea20d6043a60",
+    "g": "c20ca3cf2710bf43",
+    "name": "",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "3",
+    "crontab": "",
+    "once": true,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "",
+    "payloadType": "date",
+    "x": 170,
+    "y": 940,
+    "wires": [
+      [
+        "a8af70c4204828f9",
+        "09a9994a770b02b6"
+      ]
+    ]
+  },
+  {
+    "id": "a8af70c4204828f9",
+    "type": "function",
+    "z": "f49bea20d6043a60",
+    "g": "c20ca3cf2710bf43",
+    "name": "Get serial history",
+    "func": "// Retrieve the stored raw serial history\nlet rawHistory = flow.get(\"rawSerialHistory\") || [];\n\nif (rawHistory.length === 0) {\n    msg.payload = [{\n        raw: \"No data yet...\",\n        received_at: new Date().toISOString()\n    }];\n} else {\n    msg.payload = rawHistory;\n}\n\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 350,
+    "y": 940,
+    "wires": [
+      [
+        "7ed1c73d4582552a"
+      ]
+    ]
+  },
+  {
+    "id": "7ed1c73d4582552a",
+    "type": "ui-table",
+    "z": "f49bea20d6043a60",
+    "g": "c20ca3cf2710bf43",
+    "group": "50a1aa6fcdafbc39",
+    "name": "",
+    "label": "",
+    "order": 2,
+    "width": 0,
+    "height": 0,
+    "maxrows": "20",
+    "passthru": false,
+    "autocols": true,
+    "showSearch": false,
+    "deselect": true,
+    "selectionType": "none",
+    "columns": [],
+    "mobileBreakpoint": "sm",
+    "mobileBreakpointType": "defaults",
+    "action": "replace",
+    "className": "",
+    "x": 550,
+    "y": 940,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "3277e031662fd3fa",
+    "type": "ui-table",
+    "z": "f49bea20d6043a60",
+    "g": "c20ca3cf2710bf43",
+    "group": "cd6f327e7bce50a2",
+    "name": "",
+    "label": "",
+    "order": 2,
+    "width": 0,
+    "height": 0,
+    "maxrows": "20",
+    "passthru": false,
+    "autocols": true,
+    "showSearch": false,
+    "deselect": true,
+    "selectionType": "none",
+    "columns": [],
+    "mobileBreakpoint": "sm",
+    "mobileBreakpointType": "defaults",
+    "action": "replace",
+    "className": "",
+    "x": 550,
+    "y": 1000,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "09a9994a770b02b6",
+    "type": "function",
+    "z": "f49bea20d6043a60",
+    "g": "c20ca3cf2710bf43",
+    "name": "Get buffer status",
+    "func": "// Get the current measurement buffers\nlet buffers = global.get(\"measurementBuffers\") || {};\n\n// --- Helpers (mirrored from \"Flush and average buffers\") ---\n\nfunction adaptiveTrimmedMean(values) {\n    if (values.length === 0) return null;\n    if (values.length < 4) return values.reduce((a, b) => a + b, 0) / values.length;\n\n    const sorted = [...values].sort((a, b) => a - b);\n\n    // Use median as level prior \u2014 robust without needing external EMA state\n    // emptyFraction: 0.0 = full, 1.0 = empty\n    const mid = Math.floor(sorted.length / 2);\n    const level = sorted.length % 2 !== 0\n        ? sorted[mid]\n        : (sorted[mid - 1] + sorted[mid]) / 2;\n\n    // Full tank (level~0): holes read HIGH (too empty) \u2192 trim more from top\n    // Empty tank (level~1): bumps read LOW (too full) \u2192 trim more from bottom\n    const MIN_TRIM = 0.22;\n    const MAX_TRIM = 0.45;\n\n    const trimTop = MIN_TRIM + (MAX_TRIM - MIN_TRIM) * (1 - level);\n    const trimBottom = MIN_TRIM + (MAX_TRIM - MIN_TRIM) * level;\n\n    const cutLow = Math.floor(sorted.length * trimBottom);\n    const cutHigh = Math.floor(sorted.length * trimTop);\n\n    const trimmed = sorted.slice(cutLow, sorted.length - cutHigh);\n\n    if (trimmed.length === 0) return level; // fallback to median estimate\n    return trimmed.reduce((a, b) => a + b, 0) / trimmed.length;\n}\n\nfunction simpleAverage(values) {\n    if (values.length === 0) return null;\n    return values.reduce((a, b) => a + b, 0) / values.length;\n}\n\n// --- Build display rows ---\nconst bufferStatus = [];\n\nfor (const key in buffers) {\n    const buffer = buffers[key];\n    const values = buffer.values;\n\n    let currentMean = null;\n    let method = \"\";\n\n    if (buffer.measurement_type === \"distance\") {\n        currentMean = adaptiveTrimmedMean(values);\n        method = \"Trimmed mean\";\n    } else {\n        currentMean = simpleAverage(values);\n        method = \"Average\";\n    }\n\n    // Min/max for quick sanity check\n    const min = values.length ? Math.min(...values) : null;\n    const max = values.length ? Math.max(...values) : null;\n\n    bufferStatus.push({\n        buffer_key: key,\n        type: buffer.measurement_type,\n        barn: buffer.barn_id,\n        location: buffer.feeding_location_id || \"N/A\",\n        samples: values.length,\n        current_mean: currentMean !== null\n            ? Math.round(currentMean * 100) / 100 + \" \" + buffer.unit\n            : \"N/A\",\n        method: method,\n        min: min !== null ? Math.round(min * 100) / 100 : \"N/A\",\n        max: max !== null ? Math.round(max * 100) / 100 : \"N/A\",\n    });\n}\n\nif (bufferStatus.length === 0) {\n    msg.payload = [{\n        buffer_key: \"No active buffers\",\n        type: \"-\",\n        barn: \"-\",\n        location: \"-\",\n        samples: 0,\n        current_mean: \"-\",\n        method: \"-\",\n        min: \"-\",\n        max: \"-\",\n    }];\n} else {\n    msg.payload = bufferStatus;\n}\n\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 340,
+    "y": 1000,
+    "wires": [
+      [
+        "3277e031662fd3fa"
+      ]
+    ]
+  },
+  {
+    "id": "543011a1f4d4d518",
+    "type": "function",
+    "z": "f49bea20d6043a60",
+    "g": "68ec54e977992312",
+    "name": "Get alerts",
+    "func": "// Function: \"Fetch Alert History\"\nmsg.payload = global.get(\"guiAlertHistory\") || [];\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 340,
+    "y": 520,
+    "wires": [
+      [
+        "4e8ff201f0b77418"
+      ]
+    ]
+  },
+  {
+    "id": "958c1bda0543b16f",
+    "type": "function",
+    "z": "f49bea20d6043a60",
+    "g": "c20ca3cf2710bf43",
+    "name": "Raw to form Mapper",
+    "func": "const row = msg.payload;\n\nflow.set(\"selectedSensorId\", row.sensor_id);\n\nmsg.payload = {\n    sensor_id: row.sensor_id,\n    barn_id: row.barn_id,\n    feeding_location_id: row.feeding_location_id,\n    distance_sensor_full_mm: row.distance_sensor_full_mm,\n    distance_sensor_empty_mm: row.distance_sensor_empty_mm\n};\n\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 1080,
+    "y": 640,
+    "wires": [
+      [
+        "e73864b5d4649967"
+      ]
+    ]
+  },
+  {
+    "id": "126e2c9ad4544804",
+    "type": "function",
+    "z": "f49bea20d6043a60",
+    "g": "c20ca3cf2710bf43",
+    "name": "Create sensor",
+    "func": "let sensorLookup = global.get(\"sensorLookup\") || {};\n\n// get existing IDs\nconst ids = Object.keys(sensorLookup).map(Number);\n\n// generate new ID\nconst newId = ids.length ? Math.max(...ids) + 1 : 1;\n\n// create minimal entry immediately\nsensorLookup[newId] = {\n    barn_id: \"\",\n    feeding_location_id: \"\",\n    distance_sensor_full_mm: \"\",\n    distance_sensor_empty_mm: \"\"\n};\n\nglobal.set(\"sensorLookup\", sensorLookup);\n\n// update table\nmsg.payload = \"Sensor created\";\n\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 340,
+    "y": 780,
+    "wires": [
+      [
+        "fba27026dd9d58ab"
+      ]
+    ]
+  },
+  {
+    "id": "bdd69e2e4f24d8d6",
+    "type": "function",
+    "z": "f49bea20d6043a60",
+    "g": "c20ca3cf2710bf43",
+    "name": "Delete sensor",
+    "func": "let sensorLookup = global.get(\"sensorLookup\") || {};\n\nconst sensorId = flow.get(\"selectedSensorId\");\n\nif (!sensorId) {\n    node.warn(\"No sensor selected\");\n    return null;\n}\n\ndelete sensorLookup[sensorId];\n\nglobal.set(\"sensorLookup\", sensorLookup);\n\n// clear selection\nflow.set(\"selectedSensorId\", null);\n\nmsg.payload = \"Sensor deleted\";\n\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 340,
+    "y": 720,
+    "wires": [
+      [
+        "fba27026dd9d58ab"
+      ]
+    ]
+  },
+  {
+    "id": "ad95301c07aa57c7",
+    "type": "ui-text",
+    "z": "f49bea20d6043a60",
+    "g": "c20ca3cf2710bf43",
+    "group": "bfe994a54db005fb",
+    "order": 1,
+    "width": 0,
+    "height": 0,
+    "name": "",
+    "label": "Click on any sensor to edit it",
+    "format": "{{msg.payload}}",
+    "layout": "row-center",
+    "style": true,
+    "font": "",
+    "fontSize": "12",
+    "color": "#717171",
+    "wrapText": false,
+    "className": "",
+    "value": "payloads",
+    "valueType": "msg",
+    "x": 640,
+    "y": 720,
+    "wires": []
+  },
+  {
+    "id": "collapsible-active-improved",
+    "type": "ui-template",
+    "z": "f49bea20d6043a60",
+    "g": "c20ca3cf2710bf43",
+    "group": "cd6f327e7bce50a2",
+    "page": "",
+    "ui": "",
+    "name": "Collapsible - Active Buffers",
+    "order": 1,
+    "width": 0,
+    "height": 0,
+    "head": "",
+    "format": "<template>\n  <Teleport v-if=\"mounted\" :to=\"target\">\n    <div class=\"collapsible-chevron\" @click=\"toggle\">\n      <v-icon>{{ icon }}</v-icon>\n    </div>\n  </Teleport>\n</template>\n\n<script>\nexport default {\n  data() {\n    return {\n      mounted: false,\n      target: '',\n      icon: 'mdi-menu-down',\n      collapsed: true\n    }\n  },\n  mounted() {\n    this.target = `#nrdb-ui-group-${this.props.group} .v-card-item`\n    this.mounted = true\n    this.initState()\n  },\n  methods: {\n    initState() {\n      const card = document.querySelector(`#nrdb-ui-group-${this.props.group} .v-card`)\n      if (card) card.classList.toggle('collapsed', this.collapsed)\n    },\n    toggle() {\n      const card = document.querySelector(`#nrdb-ui-group-${this.props.group} .v-card`)\n      if (!card) return\n      this.collapsed = !this.collapsed\n      this.icon = this.collapsed ? 'mdi-menu-down' : 'mdi-menu-up'\n      card.classList.toggle('collapsed', this.collapsed)\n    }\n  }\n}\n</script>\n\n<style>\n.collapsed .v-card-text,\n.collapsed .nr-dashboard-ui-table {\n  display: none !important;\n}\n.collapsible-chevron {\n  cursor: pointer;\n  margin-left: auto;\n  padding-right: 12px;\n}\n.v-card-item { user-select: none; }\n</style>",
+    "storeOutMessages": true,
+    "passthru": true,
+    "resendOnRefresh": true,
+    "templateScope": "local",
+    "className": "",
+    "x": 900,
+    "y": 720,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "collapsible-live-improved",
+    "type": "ui-template",
+    "z": "f49bea20d6043a60",
+    "g": "c20ca3cf2710bf43",
+    "group": "50a1aa6fcdafbc39",
+    "page": "",
+    "ui": "",
+    "name": "Collapsible - Live Serial Feed",
+    "order": 1,
+    "width": 0,
+    "height": 0,
+    "head": "",
+    "format": "<template>\n  <Teleport v-if=\"mounted\" :to=\"target\">\n    <div class=\"collapsible-chevron\" @click=\"toggle\">\n      <v-icon>{{ icon }}</v-icon>\n    </div>\n  </Teleport>\n</template>\n\n<script>\nexport default {\n  data() {\n    return {\n      mounted: false,\n      target: '',\n      icon: 'mdi-menu-down',\n      collapsed: true\n    }\n  },\n  mounted() {\n    this.target = `#nrdb-ui-group-${this.props.group} .v-card-item`\n    this.mounted = true\n    this.initState()\n  },\n  methods: {\n    initState() {\n      const card = document.querySelector(`#nrdb-ui-group-${this.props.group} .v-card`)\n      if (card) card.classList.toggle('collapsed', this.collapsed)\n    },\n    toggle() {\n      const card = document.querySelector(`#nrdb-ui-group-${this.props.group} .v-card`)\n      if (!card) return\n      this.collapsed = !this.collapsed\n      this.icon = this.collapsed ? 'mdi-menu-down' : 'mdi-menu-up'\n      card.classList.toggle('collapsed', this.collapsed)\n    }\n  }\n}\n</script>\n\n<style>\n.collapsed .v-card-text,\n.collapsed .nr-dashboard-ui-table {\n  display: none !important;\n}\n.collapsible-chevron {\n  cursor: pointer;\n  margin-left: auto;\n  padding-right: 12px;\n}\n.v-card-item { user-select: none; }\n</style>",
+    "storeOutMessages": true,
+    "passthru": true,
+    "resendOnRefresh": true,
+    "templateScope": "local",
+    "className": "",
+    "x": 1160,
+    "y": 720,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "f9d4154ead25f094",
+    "type": "ui-button",
+    "z": "f49bea20d6043a60",
+    "g": "c20ca3cf2710bf43",
+    "group": "d14a88e7096e651c",
+    "name": "Add new sensor",
+    "label": "Add",
+    "order": 2,
+    "width": "1",
+    "height": "1",
+    "emulateClick": false,
+    "tooltip": "",
+    "color": "",
+    "bgcolor": "",
+    "className": "",
+    "icon": "mdi-plus",
+    "iconPosition": "left",
+    "payload": "",
+    "payloadType": "str",
+    "topic": "create_sensor",
+    "topicType": "str",
+    "buttonColor": "#4CAF50",
+    "textColor": "",
+    "iconColor": "",
+    "enableClick": true,
+    "enablePointerdown": false,
+    "pointerdownPayload": "",
+    "pointerdownPayloadType": "str",
+    "enablePointerup": false,
+    "pointerupPayload": "",
+    "pointerupPayloadType": "str",
+    "x": 140,
+    "y": 780,
+    "wires": [
+      [
+        "126e2c9ad4544804"
+      ]
+    ]
+  },
+  {
+    "id": "e102b8d8056d60ed",
+    "type": "ui-button",
+    "z": "f49bea20d6043a60",
+    "g": "c20ca3cf2710bf43",
+    "group": "d14a88e7096e651c",
+    "name": "Delete",
+    "label": "Remove",
+    "order": 3,
+    "width": "1",
+    "height": "1",
+    "emulateClick": false,
+    "tooltip": "",
+    "color": "",
+    "bgcolor": "",
+    "className": "",
+    "icon": "mdi-delete",
+    "iconPosition": "left",
+    "payload": "",
+    "payloadType": "str",
+    "topic": "topic",
+    "topicType": "str",
+    "buttonColor": "#ba3c3c",
+    "textColor": "",
+    "iconColor": "",
+    "enableClick": true,
+    "enablePointerdown": false,
+    "pointerdownPayload": "",
+    "pointerdownPayloadType": "str",
+    "enablePointerup": false,
+    "pointerupPayload": "",
+    "pointerupPayloadType": "str",
+    "x": 170,
+    "y": 720,
+    "wires": [
+      [
+        "bdd69e2e4f24d8d6"
+      ]
+    ]
+  },
+  {
+    "id": "get-barns-query",
+    "type": "function",
+    "z": "f49bea20d6043a60",
+    "g": "68ec54e977992312",
+    "name": "Get Available Barns Query",
+    "func": "msg.topic = `SELECT DISTINCT barn_id FROM measurements WHERE barn_id IS NOT NULL ORDER BY barn_id`;\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 380,
+    "y": 160,
+    "wires": [
+      [
+        "query-barns-sqlite"
+      ]
+    ]
+  },
+  {
+    "id": "query-barns-sqlite",
+    "type": "sqlite",
+    "z": "f49bea20d6043a60",
+    "g": "68ec54e977992312",
+    "mydb": "60caa110e30d304a",
+    "sqlquery": "msg.topic",
+    "sql": "",
+    "name": "Query unique barns",
+    "x": 630,
+    "y": 160,
+    "wires": [
+      [
+        "format-barn-options"
+      ]
+    ]
+  },
+  {
+    "id": "format-barn-options",
+    "type": "function",
+    "z": "f49bea20d6043a60",
+    "g": "68ec54e977992312",
+    "name": "Format Barn Options",
+    "func": "const rows = msg.payload || [];\nconst options = rows.map(r => ({\n    label: r.barn_id.replace('_',' ').toUpperCase(),\n    value: r.barn_id\n}));\n\nmsg.options = options;\n\n// Logic: If flow is empty, grab the first barn ID available\nlet currentSelection = flow.get('selectedBarns');\nif (!currentSelection || currentSelection.length === 0) {\n    currentSelection = options[0] ? [options[0].value] : [];\n    flow.set('selectedBarns', currentSelection);\n}\n\n// Send the current selection as the payload so the dropdown visually updates\nmsg.payload = currentSelection; \n\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 860,
+    "y": 160,
+    "wires": [
+      [
+        "barn-selector-dynamic"
+      ]
+    ]
+  },
+  {
+    "id": "barn-selector-dynamic",
+    "type": "ui-dropdown",
+    "z": "f49bea20d6043a60",
+    "g": "68ec54e977992312",
+    "group": "fb7040a6223c2cac",
+    "name": "Select Barn(s)",
+    "label": "Select Barn(s)",
+    "tooltip": "",
+    "order": 1,
+    "width": "6",
+    "height": "1",
+    "passthru": true,
+    "multiple": false,
+    "chips": false,
+    "clearable": false,
+    "options": [],
+    "payload": "",
+    "topic": "barn_selection",
+    "topicType": "str",
+    "className": "",
+    "typeIsComboBox": false,
+    "msgTrigger": "onChange",
+    "x": 1100,
+    "y": 160,
+    "wires": [
+      [
+        "store-barn-filter-dynamic"
+      ]
+    ]
+  },
+  {
+    "id": "format-temp-dynamic",
+    "type": "function",
+    "z": "f49bea20d6043a60",
+    "g": "68ec54e977992312",
+    "name": "Format temp (DYNAMIC)",
+    "func": "function smoothData(dataPoints, windowSize = 3) {\n  if (dataPoints.length < windowSize) return dataPoints;\n  const smoothed = [];\n  for (let i = 0; i < dataPoints.length; i++) {\n    const start = Math.max(0, i - Math.floor(windowSize / 2));\n    const end = Math.min(dataPoints.length, i + Math.ceil(windowSize / 2));\n    const window = dataPoints.slice(start, end);\n    const avg = window.reduce((sum, p) => sum + p.y, 0) / window.length;\n    smoothed.push({ x: dataPoints[i].x, y: avg });\n  }\n  return smoothed;\n}\n\nconst rows = msg.payload || [];\nlet selected = flow.get('selectedBarns') || [];\n\nif (selected.length === 0) {\n    msg.payload = []; // This clears the chart\n    return msg;\n}\n\nconst filtered = rows.filter(r => selected.includes(r.barn_id));\n\nif (!filtered.length) {\n  msg.payload = [];\n  return msg;\n}\n\nconst chartData = filtered.map(r => ({\n  series: r.barn_id.replace('_',' ').toUpperCase(),\n  x: new Date(r.timestamp).getTime(),\n  y: r.value\n}));\n\nconst barnData = {};\nchartData.forEach(p => {\n  if (!barnData[p.series]) barnData[p.series] = [];\n  barnData[p.series].push(p);\n});\n\nconst smoothedData = [];\nfor (const series in barnData) {\n  const smoothed = smoothData(barnData[series].map(p => ({x: p.x, y: p.y})), 3);\n  smoothed.forEach(pt => smoothedData.push({series, x: pt.x, y: pt.y}));\n}\n\nmsg.payload = smoothedData;\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 2110,
+    "y": 300,
+    "wires": [
+      [
+        "0dd0dded14e5a324"
+      ]
+    ]
+  },
+  {
+    "id": "store-barn-filter-dynamic",
+    "type": "function",
+    "z": "f49bea20d6043a60",
+    "g": "68ec54e977992312",
+    "name": "Store & Refresh Barn Filter",
+    "func": "let selected = Array.isArray(msg.payload) ? msg.payload : [];\nflow.set('selectedBarns', selected);\n\n// Trigger BOTH charts instantly\nreturn [msg, msg]; // first output = temp, second = humidity",
+    "outputs": 2,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 1340,
+    "y": 160,
+    "wires": [
+      [
+        "561557f55777d356"
+      ],
+      [
+        "94badbfdd0973fdc"
+      ]
+    ]
+  },
+  {
+    "id": "format-humidity-dynamic",
+    "type": "function",
+    "z": "f49bea20d6043a60",
+    "g": "68ec54e977992312",
+    "name": "Format humidity (DYNAMIC)",
+    "func": "function smoothData(dataPoints, windowSize = 3) {\n  if (dataPoints.length < windowSize) return dataPoints;\n  const smoothed = [];\n  for (let i = 0; i < dataPoints.length; i++) {\n    const start = Math.max(0, i - Math.floor(windowSize / 2));\n    const end = Math.min(dataPoints.length, i + Math.ceil(windowSize / 2));\n    const window = dataPoints.slice(start, end);\n    const avg = window.reduce((sum, p) => sum + p.y, 0) / window.length;\n    smoothed.push({ x: dataPoints[i].x, y: avg });\n  }\n  return smoothed;\n}\n\nconst rows = msg.payload || [];\nlet selected = flow.get('selectedBarns') || [];\n\nif (selected.length === 0) {\n    msg.payload = []; // This clears the chart\n    return msg;\n}\n\nconst filtered = rows.filter(r => selected.includes(r.barn_id));\n\nif (!filtered.length) {\n  msg.payload = [];\n  return msg;\n}\n\nconst chartData = filtered.map(r => ({\n  series: r.barn_id.replace('_',' ').toUpperCase(),\n  x: new Date(r.timestamp).getTime(),\n  y: r.value\n}));\n\nconst barnData = {};\nchartData.forEach(p => {\n  if (!barnData[p.series]) barnData[p.series] = [];\n  barnData[p.series].push(p);\n});\n\nconst smoothedData = [];\nfor (const series in barnData) {\n  const smoothed = smoothData(barnData[series].map(p => ({x: p.x, y: p.y})), 3);\n  smoothed.forEach(pt => smoothedData.push({series, x: pt.x, y: pt.y}));\n}\n\nmsg.payload = smoothedData;\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 2160,
+    "y": 380,
+    "wires": [
+      [
+        "5703c1fa9a6388c7"
+      ]
+    ]
+  },
+  {
+    "id": "8862e9be3bb2024e",
+    "type": "function",
+    "z": "f49bea20d6043a60",
+    "g": "68ec54e977992312",
+    "name": "Get Available Locations Query",
+    "func": "msg.topic = `SELECT DISTINCT feeding_location_id FROM measurements WHERE feeding_location_id IS NOT NULL ORDER BY feeding_location_id`;\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 390,
+    "y": 240,
+    "wires": [
+      [
+        "ce83929d266af0ed"
+      ]
+    ]
+  },
+  {
+    "id": "ce83929d266af0ed",
+    "type": "sqlite",
+    "z": "f49bea20d6043a60",
+    "g": "68ec54e977992312",
+    "mydb": "60caa110e30d304a",
+    "sqlquery": "msg.topic",
+    "sql": "",
+    "name": "Query unique barns",
+    "x": 630,
+    "y": 240,
+    "wires": [
+      [
+        "7039cbdaa3a69b57"
+      ]
+    ]
+  },
+  {
+    "id": "7039cbdaa3a69b57",
+    "type": "function",
+    "z": "f49bea20d6043a60",
+    "g": "68ec54e977992312",
+    "name": "Format Location Options",
+    "func": "const rows = msg.payload || [];\nconst options = rows.map(r => ({\n    label: r.feeding_location_id.replace('_',' ').toUpperCase(),\n    value: r.feeding_location_id\n}));\n\nmsg.options = options;\n\nlet currentSelection = flow.get('selectedFeedLocs');\nif (!currentSelection || currentSelection.length === 0) {\n    currentSelection = options.map(o => o.value); // Default to ALL for feed levels\n    flow.set('selectedFeedLocs', currentSelection);\n}\n\nmsg.payload = currentSelection;\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 870,
+    "y": 240,
+    "wires": [
+      [
+        "f106790c7c981661"
+      ]
+    ]
+  },
+  {
+    "id": "f106790c7c981661",
+    "type": "ui-dropdown",
+    "z": "f49bea20d6043a60",
+    "g": "68ec54e977992312",
+    "group": "df5f749d140ecd7d",
+    "name": "Select Location",
+    "label": "Select Location(s)",
+    "tooltip": "",
+    "order": 1,
+    "width": "6",
+    "height": "1",
+    "passthru": true,
+    "multiple": false,
+    "chips": false,
+    "clearable": false,
+    "options": [],
+    "payload": "",
+    "topic": "barn_selection",
+    "topicType": "str",
+    "className": "",
+    "typeIsComboBox": false,
+    "msgTrigger": "onChange",
+    "x": 1100,
+    "y": 240,
+    "wires": [
+      [
+        "4bbe21347c6e7956"
+      ]
+    ]
+  },
+  {
+    "id": "4bbe21347c6e7956",
+    "type": "function",
+    "z": "f49bea20d6043a60",
+    "g": "68ec54e977992312",
+    "name": "Store & Refresh Barn Filter",
+    "func": "let selected = Array.isArray(msg.payload) ? msg.payload : [];\nflow.set('selectedFeedLocs', selected);\n\n// Trigger BOTH charts instantly\nreturn msg; // first output = temp, second = humidity",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 1340,
+    "y": 240,
+    "wires": [
+      [
+        "13df5da63bb3bf9c"
+      ]
+    ]
+  },
+  {
+    "id": "5bc51c3413615516",
+    "type": "ui-template",
+    "z": "f49bea20d6043a60",
+    "g": "68ec54e977992312",
+    "group": "f60d9b43012186f5",
+    "page": "",
+    "ui": "",
+    "name": "",
+    "order": 2,
+    "width": 0,
+    "height": 0,
+    "head": "",
+    "format": "<template>\n    <div v-if=\"msg.payload && (msg.payload.barns || msg.payload.feedingLocations)\" class=\"status-grid\">\n        \n        <div v-for=\"barn in msg.payload.barns\" :key=\"barn.id\" class=\"mini-tile\">\n            <div class=\"tile-header\">\n                <span class=\"label\">{{ formatName(barn.id) }}</span>\n            </div>\n            <div class=\"tile-body\">\n                <div class=\"stat\">\n                    <span class=\"value\">{{ barn.temperature?.value || '--' }}</span>\n                    <span class=\"unit\">\u00b0C</span>\n                </div>\n                <div class=\"divider\"></div>\n                <div class=\"stat\">\n                    <span class=\"small-value\">{{ barn.humidity?.value || '--' }}%</span>\n                    <span class=\"unit\">RH</span>\n                </div>\n                <div class=\"divider\"></div>\n                <div class=\"stat\">\n                    <span :class=\"['thi-badge', getTHIClass(barn.thi?.value)]\">\n                    THI {{ barn.thi?.value || '--' }}\n                    </span>\n                </div>\n                \n            </div>\n        </div>\n\n        <div v-for=\"loc in msg.payload.feedingLocations\" :key=\"loc.id\" class=\"mini-tile\">\n            <div class=\"tile-header\">\n                <span class=\"label\">{{ formatName(loc.id) }}</span>\n            </div>\n            <div class=\"tile-body flex-row\">\n                <div class=\"stat\">\n                    <span :class=\"['value', loc.value < 20 ? 'alert' : '']\">{{ Math.ceil(loc.value) }}%</span>\n                </div>\n                <v-progress-circular\n                    :model-value=\"loc.value\"\n                    :color=\"loc.value < 20 ? '#EF5350' : '#2E7D32'\"\n                    size=\"30\"\n                    width=\"4\"\n                    class=\"ml-auto\"\n                ></v-progress-circular>\n            </div>\n        </div>\n    </div>\n    <div v-else class=\"pa-4 text-grey\">Waiting for sensor data...</div>\n</template>\n\n<script>\nexport default {\n    methods: {\n        formatName(id) { return id ? id.replace('_', ' ').toUpperCase() : 'N/A'; },\n        getTHIClass(val) {\n            if (!val) return 'none';\n            if (val > 72) return 'danger';\n            if (val > 68) return 'warning';\n            return 'safe';\n        }\n    }\n}\n</script>\n\n<style scoped>\n.status-grid { display: flex; flex-wrap: wrap; gap: 8px; width: 100%; }\n.mini-tile {\n    background: #fff;\n    border: 1px solid #e0e0e0;\n    border-radius: 6px;\n    padding: 8px 12px;\n    min-width: 160px;\n    flex: 1;\n    box-shadow: 0 1px 3px rgba(0,0,0,0.05);\n}\n.tile-header { display: flex; justify-space-between; align-center; margin-bottom: 4px; }\n.label { font-size: 13px; font-weight: 800; color: #757575; text-transform: uppercase; letter-spacing: 0.5px; }\n.tile-body { display: flex; align-items: baseline; }\n.flex-row { align-items: center; justify-content: space-between; }\n.stat { display: flex; align-items: baseline; gap: 2px; }\n.value { font-size: 24px; font-weight: 900; line-height: 1; color: #212121; }\n.alert { color: #EF5350 !important; }\n.small-value { font-size: 18px; font-weight: 900; color: #616161; }\n.unit { font-size: 10px; color: #4e4e4e; font-weight: bold; }\n.divider { width: 1px; height: 20px; background: #eee; margin: 0 12px; }\n.thi-badge { font-size: 13px; font-weight: 700; padding: 3px 3px; border-radius: 3px; }\n.safe { background: #E8F5E9; color: #2E7D32; }\n.warning { background: #FFF3E0; color: #E65100; }\n.danger { background: #FFEBEE; color: #C62828; }\n</style>",
+    "storeOutMessages": true,
+    "passthru": true,
+    "resendOnRefresh": true,
+    "templateScope": "local",
+    "className": "",
+    "x": 1080,
+    "y": 80,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "4e8ff201f0b77418",
+    "type": "ui-template",
+    "z": "f49bea20d6043a60",
+    "g": "68ec54e977992312",
+    "group": "e24aa3cf67183ee3",
+    "page": "",
+    "ui": "",
+    "name": "Alert list",
+    "order": 1,
+    "width": 0,
+    "height": 0,
+    "head": "",
+    "format": "<template>\n  <div class=\"alert-list\">\n    <div v-if=\"!msg.payload || msg.payload.length === 0\" class=\"no-alerts\">\n      No active alerts\n    </div>\n    <div v-else>\n      <div class=\"list-header\">\n        <span class=\"alert-count\">{{ msg.payload.length }} alert{{ msg.payload.length > 1 ? 's' : '' }}</span>\n        <button class=\"clear-all-btn\" @click=\"clearAll\">Clear all</button>\n      </div>\n      <div\n        v-for=\"(alert, i) in msg.payload\"\n        :key=\"i\"\n        :class=\"['alert-row', alert.Level === 'HIGH' ? 'high' : 'low']\"\n      >\n        <span class=\"badge\" :class=\"alert.Level === 'HIGH' ? 'badge-high' : 'badge-low'\">\n          {{ alert.Level }}\n        </span>\n        <span class=\"alert-time\">{{ alert.Time }}</span>\n        <span class=\"alert-msg\">{{ alert.Message }}</span>\n        <button class=\"dismiss-btn\" @click=\"dismiss(i)\">\u2715</button>\n      </div>\n    </div>\n  </div>\n</template>\n\n<script>\nexport default {\n  methods: {\n    dismiss(index) {\n      this.send({ payload: { action: 'dismiss', index: index } });\n    },\n    clearAll() {\n      this.send({ payload: { action: 'clear_all' } });\n    }\n  }\n}\n</script>\n\n<style scoped>\n.alert-list {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  padding: 6px;\n}\n.no-alerts {\n  color: #9e9e9e;\n  font-weight: 500;\n  padding: 16px 8px;\n  font-size: 15px;\n  text-align: center;\n  width: 100%;\n}\n.list-header {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  padding: 0 2px 8px 2px;\n}\n.alert-count {\n  font-size: 13px;\n  color: #9e9e9e;\n}\n.clear-all-btn {\n  background: none;\n  border: none;\n  color: #9e9e9e;\n  font-size: 13px;\n  cursor: pointer;\n  padding: 0;\n  text-decoration: underline;\n}\n.clear-all-btn:hover { color: #c62828; }\n.alert-row {\n  display: flex;\n  align-items: center;\n  gap: 12px;\n  padding: 10px 12px;\n  border-radius: 6px;\n  font-size: 14px;\n}\n.high { background: #ffebee; border-left: 4px solid #c62828; }\n.low  { background: #fff8e1; border-left: 4px solid #f9a825; }\n.badge {\n  font-size: 12px;\n  font-weight: 700;\n  padding: 3px 7px;\n  border-radius: 4px;\n  white-space: nowrap;\n}\n.badge-high { background: #c62828; color: white; }\n.badge-low  { background: #f9a825; color: white; }\n.alert-time { color: #757575; white-space: nowrap; font-size: 13px; }\n.alert-msg  { color: #212121; flex: 1; }\n.dismiss-btn {\n  background: none;\n  border: none;\n  color: #9e9e9e;\n  cursor: pointer;\n  font-size: 16px;\n  padding: 0 4px;\n  line-height: 1;\n}\n.dismiss-btn:hover { color: #c62828; }\n</style>",
+    "storeOutMessages": true,
+    "passthru": false,
+    "resendOnRefresh": true,
+    "templateScope": "local",
+    "className": "",
+    "x": 500,
+    "y": 520,
+    "wires": [
+      [
+        "3eca44010bce8c94"
+      ]
+    ]
+  },
+  {
+    "id": "3eca44010bce8c94",
+    "type": "function",
+    "z": "f49bea20d6043a60",
+    "g": "68ec54e977992312",
+    "name": "Dismiss alerts",
+    "func": "if (!msg.payload?.action) return null;\n\nlet history = global.get(\"guiAlertHistory\") || [];\n\nif (msg.payload.action === 'dismiss') {\n    history.splice(msg.payload.index, 1);\n} else if (msg.payload.action === 'clear_all') {\n    history = [];\n}\n\nglobal.set(\"guiAlertHistory\", history);\nmsg.payload = history;\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 700,
+    "y": 520,
+    "wires": [
+      [
+        "543011a1f4d4d518"
+      ]
+    ]
+  },
+  {
+    "id": "7ad4c219334a8e0a",
+    "type": "inject",
+    "z": "f49bea20d6043a60",
+    "g": "4e881b72f71f2e1e",
+    "name": "Page open",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": true,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "",
+    "payloadType": "date",
+    "x": 150,
+    "y": 1120,
+    "wires": [
+      [
+        "942072629deb0fe9",
+        "19e8b4252779a455",
+        "28b1b079f998fa2c"
+      ]
+    ]
+  },
+  {
+    "id": "942072629deb0fe9",
+    "type": "function",
+    "z": "f49bea20d6043a60",
+    "g": "4e881b72f71f2e1e",
+    "name": "Get alert number",
+    "func": "msg.payload = global.get('alertNumbers') || [];\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 410,
+    "y": 1120,
+    "wires": [
+      [
+        "ee18903f08e65416"
+      ]
+    ]
+  },
+  {
+    "id": "19e8b4252779a455",
+    "type": "function",
+    "z": "f49bea20d6043a60",
+    "g": "4e881b72f71f2e1e",
+    "name": "Get tresholds",
+    "func": "const raw = global.get('alertThresholds') || null;\nif (raw?.data) {\n    raw.effective = { ...(raw.data.thresholds || {}), ...(raw.data.overrides || {}) };\n}\nmsg.payload = raw;\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 410,
+    "y": 1200,
+    "wires": [
+      [
+        "1c16c71059857079"
+      ]
+    ]
+  },
+  {
+    "id": "ee18903f08e65416",
+    "type": "ui-template",
+    "z": "f49bea20d6043a60",
+    "g": "4e881b72f71f2e1e",
+    "group": "3033ead9d69cd76c",
+    "page": "",
+    "ui": "",
+    "name": "Phone number setup",
+    "order": 1,
+    "width": 0,
+    "height": 0,
+    "head": "",
+    "format": "<template>\n  <div class=\"numbers-panel\">\n    <div v-if=\"!numbers || numbers.length === 0\" class=\"empty-state\">\n      No numbers configured\n    </div>\n    <div v-else class=\"number-list\">\n      <div v-for=\"(num, i) in numbers\" :key=\"i\" class=\"number-row\">\n        <span class=\"mdi mdi-phone num-icon\"></span>\n        <span class=\"num-text\">{{ num }}</span>\n        <button class=\"remove-btn\" @click=\"remove(num)\">\u2715</button>\n      </div>\n    </div>\n    <div class=\"add-row\">\n      <input v-model=\"newNumber\" placeholder=\"+38640123456\"\n        class=\"num-input\" @keyup.enter=\"add\" type=\"tel\" />\n      <button class=\"add-btn\" @click=\"add\">Add</button>\n    </div>\n  </div>\n</template>\n\n<script>\nexport default {\n  data() {\n    return { numbers: [], newNumber: '' }\n  },\n  watch: {\n    msg: {\n      handler(val) {\n        if (Array.isArray(val?.payload)) this.numbers = [...val.payload];\n      },\n      deep: true,\n      immediate: true\n    }\n  },\n  methods: {\n    add() {\n      const num = this.newNumber.trim();\n      if (!num) return;\n      this.send({ payload: { action: 'add', number: num } });\n      this.newNumber = '';\n    },\n    remove(num) {\n      this.send({ payload: { action: 'remove', number: num } });\n    }\n  }\n}\n</script>\n\n<style scoped>\n.numbers-panel { padding: 4px; }\n.empty-state { color: #9e9e9e; padding: 16px 8px; font-size: 14px; text-align: center; }\n.number-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }\n.number-row {\n  display: flex; align-items: center; gap: 10px;\n  background: #f4f7f5; border-radius: 6px; padding: 8px 12px;\n}\n.num-icon { color: #276c47; font-size: 18px; }\n.num-text { flex: 1; font-size: 15px; font-weight: 600; color: #212121; font-family: monospace; }\n.remove-btn {\n  background: none; border: none; color: #9e9e9e;\n  cursor: pointer; font-size: 16px; padding: 0 4px;\n}\n.remove-btn:hover { color: #c62828; }\n.add-row { display: flex; gap: 8px; }\n.num-input {\n  flex: 1; padding: 8px 12px; border: 1px solid #e0e0e0;\n  border-radius: 6px; font-size: 14px; outline: none;\n  color: #212121; background: #fff;\n}\n.num-input:focus { border-color: #276c47; }\n.add-btn {\n  background: #276c47; color: #fff; border: none; border-radius: 6px;\n  padding: 8px 16px; cursor: pointer; font-size: 14px; font-weight: 600;\n}\n.add-btn:hover { background: #1e5235; }\n</style>",
+    "storeOutMessages": true,
+    "passthru": true,
+    "resendOnRefresh": true,
+    "templateScope": "local",
+    "className": "",
+    "x": 660,
+    "y": 1120,
+    "wires": [
+      [
+        "046870fcb2507b63"
+      ]
+    ]
+  },
+  {
+    "id": "1c16c71059857079",
+    "type": "ui-template",
+    "z": "f49bea20d6043a60",
+    "g": "4e881b72f71f2e1e",
+    "group": "cd23c7317767b639",
+    "page": "",
+    "ui": "",
+    "name": "tresholds",
+    "order": 1,
+    "width": 0,
+    "height": 0,
+    "head": "",
+    "format": "<template>\n  <div class=\"thresholds-panel\">\n    <div v-if=\"!msg.payload\" class=\"empty-state\">\n      No thresholds loaded \u2014 click Re-fetch\n    </div>\n    <div v-else>\n      <div class=\"meta-bar\">\n        <span class=\"meta-label\">Last fetched:</span>\n        <span class=\"meta-value\">{{ formatDate(msg.payload.fetched_at) }}</span>\n      </div>\n      <div class=\"threshold-grid\">\n        <div v-for=\"(val, key) in msg.payload.effective\"\n          :key=\"key\" class=\"threshold-row\">\n          <span class=\"t-key\">{{ formatKey(key) }}</span>\n          <span class=\"t-val\">{{ val }}</span>\n        </div>\n      </div>\n    </div>\n  </div>\n</template>\n\n<script>\nexport default {\n  methods: {\n    formatDate(iso) {\n      if (!iso) return 'Unknown';\n      return new Date(iso).toLocaleString('sl-SI');\n    },\n    formatKey(key) {\n      return key.replace(/_/g, ' ').replace(/\\b\\w/g, c => c.toUpperCase());\n    }\n  }\n}\n</script>\n\n<style scoped>\n.thresholds-panel { padding: 4px; }\n.empty-state { color: #9e9e9e; padding: 16px 8px; font-size: 14px; text-align: center; }\n.meta-bar {\n  display: flex; gap: 8px; align-items: center;\n  padding: 4px 0 10px 0; border-bottom: 1px solid #e0e0e0; margin-bottom: 10px;\n}\n.meta-label { font-size: 12px; color: #9e9e9e; }\n.meta-value { font-size: 12px; color: #424242; font-weight: 600; }\n.threshold-grid {\ndisplay: grid;\ngrid-template-columns: 1fr 1fr;\ngap: 6px;\n}\n.threshold-row {\ndisplay: flex; justify-content: space-between; align-items: center;\npadding: 7px 10px; background: #f4f7f5; border-radius: 5px;\n}\n.t-key { font-size: 13px; color: #616161; }\n.t-val { font-size: 14px; font-weight: 700; color: #276c47; }\n</style>",
+    "storeOutMessages": true,
+    "passthru": true,
+    "resendOnRefresh": true,
+    "templateScope": "local",
+    "className": "",
+    "x": 620,
+    "y": 1200,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "046870fcb2507b63",
+    "type": "function",
+    "z": "f49bea20d6043a60",
+    "g": "4e881b72f71f2e1e",
+    "name": "Number functions",
+    "func": "const action = msg.payload?.action;\nlet numbers = global.get('alertNumbers') || [];\n\nif (action === 'add') {\n    const num = (msg.payload.number || '').trim();\n    if (num && !numbers.includes(num)) {\n        numbers.push(num);\n        global.set('alertNumbers', numbers);\n    }\n} else if (action === 'remove') {\n    numbers = numbers.filter(n => n !== msg.payload.number);\n    global.set('alertNumbers', numbers);\n}\n\nmsg.payload = numbers;\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 890,
+    "y": 1120,
+    "wires": [
+      [
+        "942072629deb0fe9"
+      ]
+    ]
+  },
+  {
+    "id": "420bed7a18479452",
+    "type": "function",
+    "z": "f49bea20d6043a60",
+    "g": "4e881b72f71f2e1e",
+    "name": "Get sync status",
+    "func": "const unsynced = global.get('unsyncedCount') || null;\nconst lastSync = global.get('lastSyncedAt') || null;\n\nmsg.payload = {\n    unsynced: unsynced,\n    last_sync: lastSync\n};\n\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 1160,
+    "y": 1280,
+    "wires": [
+      [
+        "ce8bee7775f01926"
+      ]
+    ]
+  },
+  {
+    "id": "28b1b079f998fa2c",
+    "type": "function",
+    "z": "f49bea20d6043a60",
+    "g": "4e881b72f71f2e1e",
+    "name": "Query unsynced",
+    "func": "msg.topic = `SELECT COUNT(*) as count FROM measurements WHERE synced_to_cloud = 0`;\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 400,
+    "y": 1280,
+    "wires": [
+      [
+        "1830e796934016a1"
+      ]
+    ]
+  },
+  {
+    "id": "1830e796934016a1",
+    "type": "sqlite",
+    "z": "f49bea20d6043a60",
+    "g": "4e881b72f71f2e1e",
+    "mydb": "60caa110e30d304a",
+    "sqlquery": "msg.topic",
+    "sql": "",
+    "name": "",
+    "x": 610,
+    "y": 1280,
+    "wires": [
+      [
+        "b83d03d999604d1a"
+      ]
+    ]
+  },
+  {
+    "id": "b83d03d999604d1a",
+    "type": "function",
+    "z": "f49bea20d6043a60",
+    "g": "4e881b72f71f2e1e",
+    "name": "Store unsynced",
+    "func": "const count = msg.payload[0]?.count ?? null;\nglobal.set('unsyncedCount', count);\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 980,
+    "y": 1280,
+    "wires": [
+      [
+        "420bed7a18479452"
+      ]
+    ]
+  },
+  {
+    "id": "ce8bee7775f01926",
+    "type": "ui-template",
+    "z": "f49bea20d6043a60",
+    "g": "4e881b72f71f2e1e",
+    "group": "aba378c4f69f0997",
+    "page": "",
+    "ui": "",
+    "name": "",
+    "order": 1,
+    "width": "0",
+    "height": "0",
+    "head": "",
+    "format": "<template>\n  <div class=\"sync-panel\">\n    <div class=\"sync-grid\">\n\n      <div class=\"sync-tile\">\n        <div class=\"tile-label\">Unsynced records</div>\n        <div class=\"tile-value\" :class=\"unsyncedClass\">\n          {{ msg.payload?.unsynced ?? '\u2014' }}\n        </div>\n      </div>\n\n      <div class=\"sync-tile\">\n        <div class=\"tile-label\">Last successful sync</div>\n        <div class=\"tile-value\">\n          {{ formatDate(msg.payload?.last_sync) }}\n        </div>\n      </div>\n\n      <div class=\"sync-tile\">\n        <div class=\"tile-label\">Sync age</div>\n        <div class=\"tile-value\" :class=\"ageClass\">\n          {{ syncAge }}\n        </div>\n      </div>\n\n    </div>\n  </div>\n</template>\n\n<script>\nexport default {\n  computed: {\n    unsyncedClass() {\n      const n = this.msg.payload?.unsynced;\n      if (n === null || n === undefined) return 'val-neutral';\n      if (n > 500) return 'val-danger';\n      if (n > 100) return 'val-warn';\n      return 'val-ok';\n    },\n    syncAge() {\n      const last = this.msg.payload?.last_sync;\n      if (!last) return '\u2014';\n      const diffMs = Date.now() - new Date(last).getTime();\n      const mins = Math.floor(diffMs / 60000);\n      if (mins < 60) return `${mins} min ago`;\n      const hrs = Math.floor(mins / 60);\n      if (hrs < 24) return `${hrs} h ago`;\n      return `${Math.floor(hrs / 24)} days ago`;\n    },\n    ageClass() {\n      const last = this.msg.payload?.last_sync;\n      if (!last) return 'val-neutral';\n      const hrs = (Date.now() - new Date(last).getTime()) / 3600000;\n      if (hrs > 24) return 'val-danger';\n      if (hrs > 2) return 'val-warn';\n      return 'val-ok';\n    }\n  },\n  methods: {\n    formatDate(iso) {\n      if (!iso) return '\u2014';\n      return new Date(iso).toLocaleString('sl-SI');\n    }\n  }\n}\n</script>\n\n<style scoped>\n.sync-panel { padding: 4px; }\n.sync-grid {\n  display: flex; flex-wrap: wrap; gap: 12px;\n}\n.sync-tile {\n  background: #f4f7f5; border-radius: 6px;\n  padding: 12px 20px; flex: 1; min-width: 160px;\n}\n.tile-label {\n  font-size: 12px; color: #9e9e9e;\n  text-transform: uppercase; letter-spacing: 0.5px;\n  margin-bottom: 6px;\n}\n.tile-value {\n  font-size: 24px; font-weight: 900; line-height: 1;\n}\n.val-ok      { color: #276c47; }\n.val-warn    { color: #E65100; }\n.val-danger  { color: #C62828; }\n.val-neutral { color: #9e9e9e; }\n</style>",
+    "storeOutMessages": true,
+    "passthru": true,
+    "resendOnRefresh": true,
+    "templateScope": "local",
+    "className": "",
+    "x": 1340,
+    "y": 1280,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "2659fb69347fba9a",
+    "type": "inject",
+    "z": "7d02b5732337b943",
+    "g": "526e9955119e67fd",
+    "name": "30min sync",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "1800",
+    "crontab": "",
+    "once": true,
+    "onceDelay": "10",
+    "topic": "",
+    "payload": "",
+    "payloadType": "date",
+    "x": 170,
+    "y": 120,
+    "wires": [
+      [
+        "1c1cf56636e1b0c8"
+      ]
+    ]
+  },
+  {
+    "id": "aef701b5512308b4",
+    "type": "azureiotdevice",
+    "z": "7d02b5732337b943",
+    "g": "526e9955119e67fd",
+    "deviceid": "$(SFS_IOT_DEVICE_ID)",
+    "pnpModelid": "",
+    "connectiontype": "constr",
+    "authenticationmethod": "sas",
+    "iothub": "$(SFS_IOT_HUB_HOST)",
+    "isIotcentral": false,
+    "scopeid": "",
+    "enrollmenttype": "group",
+    "saskey": "$(SFS_IOT_SAS_KEY)",
+    "certname": "",
+    "keyname": "",
+    "passphrase": "",
+    "protocol": "amqp",
+    "retryInterval": 10,
+    "methods": [],
+    "DPSpayload": "",
+    "gatewayHostname": "",
+    "caname": "",
+    "cert": "",
+    "key": "",
+    "ca": "",
+    "x": 1470,
+    "y": 120,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "1c1cf56636e1b0c8",
+    "type": "function",
+    "z": "7d02b5732337b943",
+    "g": "526e9955119e67fd",
+    "name": "Query unsynced",
+    "func": "/**\n * REVISED: Prepares the SQL SELECT query to fetch unsynced records.\n * Uses the reliable 'synced_to_cloud = 0' flag and selects all columns\n * to guarantee complete data for both feed level and climate readings.\n * * NOTE: The 'lastSync' timestamp logic is removed as it is redundant \n * with the 'synced_to_cloud' flag and can cause data gaps.\n */\n\n// We select ALL columns (m.*) to ensure we get all climate/feed level details\n// (value, unit, temperature, humidity, thi, etc.)\nmsg.topic = `\nSELECT \n    m.* FROM measurements m\nWHERE m.synced_to_cloud = 0\nORDER BY m.created_at ASC\nLIMIT 200;\n`;\n\n// Store query time for diagnostics (keeping this is good practice)\nmsg.queryTime = new Date().toISOString();\n\nnode.warn(\"Querying next batch of unsynced records (limit 500).\");\n\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 360,
+    "y": 120,
+    "wires": [
+      [
+        "e24002484a5e5784"
+      ]
+    ]
+  },
+  {
+    "id": "e24002484a5e5784",
+    "type": "sqlite",
+    "z": "7d02b5732337b943",
+    "g": "526e9955119e67fd",
+    "mydb": "60caa110e30d304a",
+    "sqlquery": "msg.topic",
+    "sql": "",
+    "name": "",
+    "x": 660,
+    "y": 120,
+    "wires": [
+      [
+        "cc53f4f98cc253e3"
+      ]
+    ]
+  },
+  {
+    "id": "cc53f4f98cc253e3",
+    "type": "function",
+    "z": "7d02b5732337b943",
+    "g": "526e9955119e67fd",
+    "name": "Clean data",
+    "func": "\nif (!Array.isArray(msg.payload)) {\n    node.warn(\"No records to process\");\n    return null;\n}\n\nconst cleaned = msg.payload.map(row => {\n    const base = {\n        id: row.id,\n        barn_id: row.barn_id,\n        timestamp: row.timestamp || row.created_at,\n        reading_type: row.reading_type\n    };\n\n    // Handle CLIMATE readings\n    if (row.reading_type === \"climate\") {\n        return {\n            ...base,\n            temperature: row.temperature,\n            temp_unit: row.temp_unit || \"C\",\n            //temp_sample_count: row.temp_sample_count,\n            humidity: row.humidity,\n            hum_unit: row.hum_unit || \"%\",\n            //hum_sample_count: row.hum_sample_count,\n            thi: row.thi || null\n        };\n    }\n\n    // Handle FEED LEVEL readings\n    if (row.reading_type === \"feed_level_percentage\") {\n        return {\n            ...base,\n            feeding_location_id: row.feeding_location_id,\n            value: row.value,           // percentage\n            unit: row.unit || \"%\",\n            //sample_count: row.sample_count\n        };\n    }\n\n    // Fallback: return cleaned base + non-null fields only\n    const cleanedRow = { ...base };\n    Object.keys(row).forEach(key => {\n        if (row[key] !== null && row[key] !== undefined && key !== \"synced_to_cloud\" && key !== \"created_at\") {\n            cleanedRow[key] = row[key];\n        }\n    });\n    return cleanedRow;\n});\n\n// Pass forward cleaned array and original IDs for later marking as synced\nmsg.cleanedPayload = cleaned;\nmsg.originalIds = msg.payload.map(r => r.id);  // important for UPDATE later\n\nnode.status({ fill: \"green\", shape: \"dot\", text: `Cleaned ${cleaned.length} records` });\n\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 950,
+    "y": 120,
+    "wires": [
+      [
+        "226fdef06896046d"
+      ]
+    ]
+  },
+  {
+    "id": "226fdef06896046d",
+    "type": "function",
+    "z": "7d02b5732337b943",
+    "g": "526e9955119e67fd",
+    "name": "Prepare to send to IoT hub",
+    "func": "// Function node: \"Prepare ONE resilient batch message\"\n// Place this after \"Clean & Normalize Measurements\"\n\nif (!msg.cleanedPayload || msg.cleanedPayload.length === 0) {\n    node.warn(\"No records to send\");\n    return null;\n}\n\nconst deviceId = env.get(\"SFS_IOT_DEVICE_ID\") || \"raspberrypi-01\";\n\nconst batch = {\n    deviceId: deviceId,\n    batchId: Date.now() + \"-\" + Math.random().toString(36).substr(2, 9),\n    generatedAt: new Date().toISOString(),\n    measurementCount: msg.cleanedPayload.length,\n    readings: msg.cleanedPayload\n};\n\n// Single message \u2014 perfect for intermittent connectivity\nmsg.payload = batch;\nmsg.topic = 'telemetry'\n\n// Azure best practices\nmsg.contentType = \"application/json\";\nmsg.contentEncoding = \"utf-8\";\n\n// Application properties (very useful for routing)\nmsg.properties = {\n    \"batchId\": batch.batchId,\n    \"deviceId\": deviceId,\n    \"readingTypes\": [...new Set(msg.cleanedPayload.map(r => r.reading_type))].join(\",\"),\n    \"barnIds\": [...new Set(msg.cleanedPayload.map(r => r.barn_id))].join(\",\")\n};\n\n// Keep IDs to mark as synced only on success\nflow.set('pendingSyncIds', msg.originalIds);\n\nnode.status({\n    fill: \"blue\",\n    shape: \"dot\",\n    text: `Batch of ${batch.measurementCount} msgs`\n});\n\nnode.warn(`Sending batch of ${batch.measurementCount} measurements`);\n\nreturn msg;  // ONE message \u2192 Azure IoT Device node",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 1160,
+    "y": 120,
+    "wires": [
+      [
+        "aef701b5512308b4"
+      ]
+    ]
+  },
+  {
+    "id": "fdfb39cfc2c1c3d5",
+    "type": "function",
+    "z": "7d02b5732337b943",
+    "g": "526e9955119e67fd",
+    "name": "Mark as synced",
+    "func": "try {\n    // Extract the readings array from the Azure IoT Hub message\n    const readings = msg.payload?.readings;\n    \n    if (!readings || !Array.isArray(readings) || readings.length === 0) {\n        node.warn(\"No readings found in message\");\n        return null;\n    }\n    \n    // Extract all the IDs from the readings\n    const idsToSync = readings\n        .map(reading => reading.id)\n        .filter(id => id != null); // Filter out any null/undefined IDs\n    \n    if (idsToSync.length === 0) {\n        node.warn(\"No valid IDs found to mark as synced\");\n        return null;\n    }\n    \n    // Prepare SQL UPDATE statement\n    msg.topic = `\n    UPDATE measurements \n    SET synced_to_cloud = 1\n    WHERE id IN (${idsToSync.join(',')})\n    `;\n    \n    // Store metadata for logging/debugging\n    msg.syncMetadata = {\n        deviceId: msg.payload.deviceId,\n        batchId: msg.payload.batchId,\n        measurementCount: idsToSync.length,\n        syncedAt: new Date().toISOString(),\n        idRange: `${idsToSync[0]} to ${idsToSync[idsToSync.length-1]}`\n    };\n    \n    node.status({\n        fill: \"green\", \n        shape: \"dot\", \n        text: `synced ${idsToSync.length}`\n    });\n    \n    node.warn(`Batch ${msg.payload.batchId}: Synced ${idsToSync.length} measurements`);\n    \n    global.set('lastSyncedAt', new Date().toISOString());\n    \n    return msg;\n    \n} catch (error) {\n    node.error(\"Error preparing sync update: \" + error.message, msg);\n    node.status({fill: \"red\", shape: \"ring\", text: \"error\"});\n    return null;\n}",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 420,
+    "y": 180,
+    "wires": [
+      [
+        "f68518dc64e7abbf"
+      ]
+    ]
+  },
+  {
+    "id": "d2039a639535a9e3",
+    "type": "azureiothubreceiver",
+    "z": "7d02b5732337b943",
+    "g": "526e9955119e67fd",
+    "name": "Azure IoT Hub Receiver",
+    "x": 200,
+    "y": 180,
+    "wires": [
+      [
+        "fdfb39cfc2c1c3d5"
+      ]
+    ]
+  },
+  {
+    "id": "f68518dc64e7abbf",
+    "type": "sqlite",
+    "z": "7d02b5732337b943",
+    "g": "526e9955119e67fd",
+    "mydb": "60caa110e30d304a",
+    "sqlquery": "msg.topic",
+    "sql": "",
+    "name": "",
+    "x": 720,
+    "y": 180,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "e09dec20d236ba23",
+    "type": "function",
+    "z": "7d02b5732337b943",
+    "g": "aa9cba082b1da489",
+    "name": "Count old messages",
+    "func": "msg.topic = `\nSELECT COUNT(*) as count\nFROM measurements\nWHERE datetime(timestamp) < datetime('now', '-30 days');\n`;\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 360,
+    "y": 300,
+    "wires": [
+      [
+        "f07c8779ab3c63ec"
+      ]
+    ]
+  },
+  {
+    "id": "f07c8779ab3c63ec",
+    "type": "sqlite",
+    "z": "7d02b5732337b943",
+    "g": "aa9cba082b1da489",
+    "mydb": "60caa110e30d304a",
+    "sqlquery": "msg.topic",
+    "sql": "",
+    "name": "Count",
+    "x": 530,
+    "y": 300,
+    "wires": [
+      [
+        "89843aadc4e9ac95"
+      ]
+    ]
+  },
+  {
+    "id": "89843aadc4e9ac95",
+    "type": "switch",
+    "z": "7d02b5732337b943",
+    "g": "aa9cba082b1da489",
+    "name": "",
+    "property": "payload[0].count",
+    "propertyType": "msg",
+    "rules": [
+      {
+        "t": "gt",
+        "v": "0",
+        "vt": "str"
+      }
+    ],
+    "checkall": "true",
+    "repair": false,
+    "outputs": 1,
+    "x": 670,
+    "y": 300,
+    "wires": [
+      [
+        "c0830323caed6444"
+      ]
+    ]
+  },
+  {
+    "id": "c0830323caed6444",
+    "type": "function",
+    "z": "7d02b5732337b943",
+    "g": "aa9cba082b1da489",
+    "name": "Create monthly filenames",
+    "func": "const now = new Date();\nconst year = now.getFullYear();\nconst month = String(now.getMonth() + 1).padStart(2, '0');\nconst dataDir = env.get(\"SFS_DATA_DIR\") || \"/home/inokron\";\n\nflow.set(\"climateFile\", `${dataDir}/archive_climate_${year}_${month}.csv`);\nflow.set(\"feedFile\", `${dataDir}/archive_feed_${year}_${month}.csv`);\n\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 870,
+    "y": 300,
+    "wires": [
+      [
+        "4541345d40359348"
+      ]
+    ]
+  },
+  {
+    "id": "4541345d40359348",
+    "type": "function",
+    "z": "7d02b5732337b943",
+    "g": "aa9cba082b1da489",
+    "name": "Query climate data with hourly average",
+    "func": "msg.topic = `\nSELECT \n    barn_id,\n    strftime('%Y-%m-%d %H:00:00', timestamp) as hour_bucket,\n    AVG(temperature) as temperature,\n    AVG(humidity) as humidity,\n    AVG(thi) as thi\nFROM measurements\nWHERE reading_type = 'climate'\nAND datetime(timestamp) < datetime('now', '-30 days')\nGROUP BY barn_id, hour_bucket;\n`;\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 410,
+    "y": 360,
+    "wires": [
+      [
+        "4bbec93c1f3808e2"
+      ]
+    ]
+  },
+  {
+    "id": "4bbec93c1f3808e2",
+    "type": "sqlite",
+    "z": "7d02b5732337b943",
+    "g": "aa9cba082b1da489",
+    "mydb": "60caa110e30d304a",
+    "sqlquery": "msg.topic",
+    "sql": "",
+    "name": "Climate hourly",
+    "x": 700,
+    "y": 360,
+    "wires": [
+      [
+        "5b7aeab7563abdf1"
+      ]
+    ]
+  },
+  {
+    "id": "5b7aeab7563abdf1",
+    "type": "function",
+    "z": "7d02b5732337b943",
+    "g": "aa9cba082b1da489",
+    "name": "Format climate csv",
+    "func": "const rows = msg.payload;\nif (!rows || rows.length === 0) return null;\n\nlet csv = \"\";\n\nrows.forEach(r => {\n    csv += `${r.barn_id},${r.hour_bucket},${r.temperature},${r.humidity},${r.thi}\\n`;\n});\n\nmsg.filename = flow.get(\"climateFile\");\nmsg.payload = csv;\n\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 950,
+    "y": 360,
+    "wires": [
+      [
+        "5a3dee356ab92823"
+      ]
+    ]
+  },
+  {
+    "id": "5a3dee356ab92823",
+    "type": "file",
+    "z": "7d02b5732337b943",
+    "g": "aa9cba082b1da489",
+    "name": "",
+    "filename": "filename",
+    "filenameType": "msg",
+    "appendNewline": false,
+    "createDir": true,
+    "overwriteFile": "false",
+    "encoding": "none",
+    "x": 1180,
+    "y": 360,
+    "wires": [
+      [
+        "6303f7505a2e8c06"
+      ]
+    ]
+  },
+  {
+    "id": "6303f7505a2e8c06",
+    "type": "function",
+    "z": "7d02b5732337b943",
+    "g": "aa9cba082b1da489",
+    "name": "Query feed data with hourly average",
+    "func": "msg.topic = `\nSELECT \n    feeding_location_id,\n    strftime('%Y-%m-%d %H:00:00', timestamp) as hour_bucket,\n    AVG(value) as avg_value,\n    MIN(value) as min_value,\n    MAX(value) as max_value\nFROM measurements\nWHERE reading_type = 'feed_level_percentage'\nAND datetime(timestamp) < datetime('now', '-30 days')\nGROUP BY feeding_location_id, hour_bucket;\n`;\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 410,
+    "y": 420,
+    "wires": [
+      [
+        "3e153a66b5b98a9a"
+      ]
+    ]
+  },
+  {
+    "id": "3e153a66b5b98a9a",
+    "type": "sqlite",
+    "z": "7d02b5732337b943",
+    "g": "aa9cba082b1da489",
+    "mydb": "60caa110e30d304a",
+    "sqlquery": "msg.topic",
+    "sql": "",
+    "name": "Feed hourly",
+    "x": 690,
+    "y": 420,
+    "wires": [
+      [
+        "b046f39517b8883d"
+      ]
+    ]
+  },
+  {
+    "id": "b046f39517b8883d",
+    "type": "function",
+    "z": "7d02b5732337b943",
+    "g": "aa9cba082b1da489",
+    "name": "Format feed csv",
+    "func": "const rows = msg.payload;\nif (!rows || rows.length === 0) return null;\n\nlet csv = \"\";\n\nrows.forEach(r => {\n    csv += `${r.feeding_location_id},${r.hour_bucket},${r.avg_value},${r.min_value},${r.max_value}\\n`;\n});\n\nmsg.filename = flow.get(\"feedFile\");\nmsg.payload = csv;\n\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 940,
+    "y": 420,
+    "wires": [
+      [
+        "2c565e41ef1126eb"
+      ]
+    ]
+  },
+  {
+    "id": "2c565e41ef1126eb",
+    "type": "file",
+    "z": "7d02b5732337b943",
+    "g": "aa9cba082b1da489",
+    "name": "",
+    "filename": "filename",
+    "filenameType": "msg",
+    "appendNewline": false,
+    "createDir": true,
+    "overwriteFile": "false",
+    "encoding": "none",
+    "x": 1180,
+    "y": 420,
+    "wires": [
+      [
+        "fe33ada09e4d6d51"
+      ]
+    ]
+  },
+  {
+    "id": "8b98013b5af7644b",
+    "type": "inject",
+    "z": "7d02b5732337b943",
+    "g": "aa9cba082b1da489",
+    "name": "",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "00 02 * * 1,4",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "",
+    "payloadType": "date",
+    "x": 170,
+    "y": 300,
+    "wires": [
+      [
+        "e09dec20d236ba23"
+      ]
+    ]
+  },
+  {
+    "id": "a9f087bae38cde0f",
+    "type": "function",
+    "z": "7d02b5732337b943",
+    "g": "aa9cba082b1da489",
+    "name": "Delete old values",
+    "func": "msg.topic = `\nDELETE FROM measurements\nWHERE datetime(timestamp) < datetime('now', '-30 days');\n`;\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 510,
+    "y": 480,
+    "wires": [
+      [
+        "b85ddd03afd3bb2f"
+      ]
+    ]
+  },
+  {
+    "id": "fe33ada09e4d6d51",
+    "type": "delay",
+    "z": "7d02b5732337b943",
+    "g": "aa9cba082b1da489",
+    "name": "",
+    "pauseType": "delay",
+    "timeout": "5",
+    "timeoutUnits": "seconds",
+    "rate": "1",
+    "nbRateUnits": "1",
+    "rateUnits": "second",
+    "randomFirst": "1",
+    "randomLast": "5",
+    "randomUnits": "seconds",
+    "drop": false,
+    "allowrate": false,
+    "outputs": 1,
+    "x": 320,
+    "y": 480,
+    "wires": [
+      [
+        "a9f087bae38cde0f"
+      ]
+    ]
+  },
+  {
+    "id": "b85ddd03afd3bb2f",
+    "type": "sqlite",
+    "z": "7d02b5732337b943",
+    "g": "aa9cba082b1da489",
+    "mydb": "60caa110e30d304a",
+    "sqlquery": "msg.topic",
+    "sql": "",
+    "name": "Delete old",
+    "x": 700,
+    "y": 480,
+    "wires": [
+      [
+        "b227b053e09f0a01"
+      ]
+    ]
+  },
+  {
+    "id": "bafb858ad3fbd5c0",
+    "type": "function",
+    "z": "7d02b5732337b943",
+    "g": "aa9cba082b1da489",
+    "name": "Vacuum",
+    "func": "msg.topic = \"VACUUM;\";\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 480,
+    "y": 540,
+    "wires": [
+      [
+        "ee2e5f57dc5b34bc"
+      ]
+    ]
+  },
+  {
+    "id": "ee2e5f57dc5b34bc",
+    "type": "sqlite",
+    "z": "7d02b5732337b943",
+    "g": "aa9cba082b1da489",
+    "mydb": "60caa110e30d304a",
+    "sqlquery": "msg.topic",
+    "sql": "",
+    "name": "Vacuum",
+    "x": 620,
+    "y": 540,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "b227b053e09f0a01",
+    "type": "delay",
+    "z": "7d02b5732337b943",
+    "g": "aa9cba082b1da489",
+    "name": "",
+    "pauseType": "delay",
+    "timeout": "5",
+    "timeoutUnits": "seconds",
+    "rate": "1",
+    "nbRateUnits": "1",
+    "rateUnits": "second",
+    "randomFirst": "1",
+    "randomLast": "5",
+    "randomUnits": "seconds",
+    "drop": false,
+    "allowrate": false,
+    "outputs": 1,
+    "x": 320,
+    "y": 540,
+    "wires": [
+      [
+        "bafb858ad3fbd5c0"
+      ]
+    ]
+  },
+  {
+    "id": "fab5c53919a0c4e2",
+    "type": "inject",
+    "z": "1050546068cbb984",
+    "g": "faea0abdd619453d",
+    "name": "",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "14400",
+    "crontab": "",
+    "once": true,
+    "onceDelay": "5",
+    "topic": "",
+    "payload": "",
+    "payloadType": "date",
+    "x": 170,
+    "y": 100,
+    "wires": [
+      [
+        "53c76399dde612cc"
+      ]
+    ]
+  },
+  {
+    "id": "53c76399dde612cc",
+    "type": "function",
+    "z": "1050546068cbb984",
+    "g": "faea0abdd619453d",
+    "name": "Build current state query",
+    "func": "msg.topic = `\nSELECT m1.*\nFROM measurements m1\nINNER JOIN (\n    SELECT \n        reading_type,\n        barn_id,\n        COALESCE(feeding_location_id, 'NONE') AS loc_key,\n        MAX(timestamp) AS MaxTS\n    FROM measurements\n    GROUP BY reading_type, barn_id, COALESCE(feeding_location_id, 'NONE')\n) m2 \nON  m1.timestamp    = m2.MaxTS\nAND m1.reading_type = m2.reading_type\nAND m1.barn_id      = m2.barn_id\nAND COALESCE(m1.feeding_location_id, 'NONE') = m2.loc_key;\n`;\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 390,
+    "y": 100,
+    "wires": [
+      [
+        "bfa6f31f09db913b"
+      ]
+    ]
+  },
+  {
+    "id": "bfa6f31f09db913b",
+    "type": "sqlite",
+    "z": "1050546068cbb984",
+    "g": "faea0abdd619453d",
+    "mydb": "60caa110e30d304a",
+    "sqlquery": "msg.topic",
+    "sql": "",
+    "name": "Get state",
+    "x": 600,
+    "y": 100,
+    "wires": [
+      [
+        "40705185c8072292"
+      ]
+    ]
+  },
+  {
+    "id": "40705185c8072292",
+    "type": "function",
+    "z": "1050546068cbb984",
+    "g": "faea0abdd619453d",
+    "name": "Alert detection",
+    "func": "const readings = msg.payload;\nconst data = global.get(\"alertThresholds\")?.data || {};\nconst thresholds = { ...(data.thresholds || {}), ...(data.overrides || {}) };\nconst alerts = [];\n\n// --- Read thresholds (fall back to safe defaults) ---\nconst THI_LOW        = thresholds.heat_stress_thi_threshold   || 72;\nconst THI_HIGH       = thresholds.severe_heat_thi_threshold    || 80;\nconst DURATION_LOW   = (thresholds.heat_stress_duration_minutes  || 240) * 60 * 1000;\nconst DURATION_HIGH  = (thresholds.severe_heat_duration_minutes  || 360) * 60 * 1000;\nconst COOLDOWN_MS    = (thresholds.alert_cooldown_hours          || 6)   * 60 * 60 * 1000;\nconst FEED_LOW_PCT   = thresholds.low_feed_percent               || 10;\nconst FEED_LOW_DURATION_MS = 90* 60 * 1000; // 90min\n// --- Load state ---\nconst thiOnset       = global.get(\"thiOnsetTimes\")    || {};\nconst severeOnset    = global.get(\"severeThiOnsetTimes\") || {};\nconst lastFired      = global.get(\"lastAlertFired\")   || {};\nconst feedLowOnset  = global.get(\"feedLowOnsetTimes\") || {};\n\nconst now = Date.now();\n\nfunction cooldownOk(key) {\n    if (!lastFired[key]) return true;\n    return (now - new Date(lastFired[key]).getTime()) >= COOLDOWN_MS;\n}\n\nfunction fireAlert(key, alert) {\n    lastFired[key] = new Date().toISOString();\n    alerts.push(alert);\n}\n\nreadings.forEach(row => {\n\n    // === HEAT STRESS ===\n    if (row.reading_type === \"climate\" && row.thi != null) {\n        const barnId = row.barn_id;\n\n        // -- Severe (high) --\n        if (row.thi >= THI_HIGH) {\n            if (!severeOnset[barnId]) severeOnset[barnId] = new Date().toISOString();\n            const elapsed = now - new Date(severeOnset[barnId]).getTime();\n            if (elapsed >= DURATION_HIGH && cooldownOk(`severe_heat:${barnId}`)) {\n                fireAlert(`severe_heat:${barnId}`, {\n                    severity: \"high\",\n                    type: \"CLIMATE\",\n                    message: `SEVERE HEAT STRESS: Barn ${barnId} \u2014 THI=${row.thi} for ${Math.round(elapsed/60000)} min`,\n                    source: barnId\n                });\n            }\n        } else {\n            severeOnset[barnId] = null;\n        }\n\n        // -- Mild (low) --\n        if (row.thi >= THI_LOW) {\n            if (!thiOnset[barnId]) thiOnset[barnId] = new Date().toISOString();\n            const elapsed = now - new Date(thiOnset[barnId]).getTime();\n            if (elapsed >= DURATION_LOW && cooldownOk(`heat_stress:${barnId}`)) {\n                fireAlert(`heat_stress:${barnId}`, {\n                    severity: \"low\",\n                    type: \"CLIMATE\",\n                    message: `HEAT STRESS: Barn ${barnId} \u2014 THI=${row.thi} for ${Math.round(elapsed/60000)} min`,\n                    source: barnId\n                });\n            }\n        } else {\n            thiOnset[barnId] = null;\n        }\n    }\n\n    // === LOW FEED ===\n    if (row.reading_type === \"feed_level_percentage\" && row.value != null) {\n        const loc = row.feeding_location_id || row.barn_id;\n\n        if (row.value < FEED_LOW_PCT) {\n            if (!feedLowOnset[loc]) feedLowOnset[loc] = new Date().toISOString();\n            const elapsed = now - new Date(feedLowOnset[loc]).getTime();\n\n            if (elapsed >= FEED_LOW_DURATION_MS && cooldownOk(`low_feed:${loc}`)) {\n                fireAlert(`low_feed:${loc}`, {\n                    severity: \"high\",\n                    type: \"FEED\",\n                    message: `LOW FEED: ${loc} \u2014 level at ${Math.round(row.value)}% for ${Math.round(elapsed/60000)} min`,\n                    source: loc\n                });\n            }\n        } else {\n            feedLowOnset[loc] = null; // Cleared when feed rises back above threshold\n        }\n    }\n});\n\n// --- Save state ---\nglobal.set(\"thiOnsetTimes\",      thiOnset);\nglobal.set(\"severeThiOnsetTimes\", severeOnset);\nglobal.set(\"lastAlertFired\",     lastFired);\nglobal.set(\"feedLowOnsetTimes\", feedLowOnset);\n\nnode.warn(`Alert sweep: ${alerts.length} alert(s) fired`);\nreturn { payload: alerts };",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 800,
+    "y": 100,
+    "wires": [
+      [
+        "06b2dc2347a44c7e"
+      ]
+    ]
+  },
+  {
+    "id": "06b2dc2347a44c7e",
+    "type": "rbe",
+    "z": "1050546068cbb984",
+    "g": "faea0abdd619453d",
+    "name": "",
+    "func": "rbe",
+    "gap": "",
+    "start": "",
+    "inout": "out",
+    "septopics": true,
+    "property": "payload",
+    "topi": "topic",
+    "x": 1010,
+    "y": 100,
+    "wires": [
+      [
+        "c0b30eeb0cc7e894"
+      ]
+    ]
+  },
+  {
+    "id": "0ad69fb521d52119",
+    "type": "link out",
+    "z": "1050546068cbb984",
+    "g": "faea0abdd619453d",
+    "name": "link out 1",
+    "mode": "link",
+    "links": [
+      "bd1106898239918e"
+    ],
+    "x": 1245,
+    "y": 100,
+    "wires": []
+  },
+  {
+    "id": "2c0155eaef2fe859",
+    "type": "inject",
+    "z": "1050546068cbb984",
+    "g": "faea0abdd619453d",
+    "name": "Test alert transport",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "alert_barn_1",
+    "payload": "{\"severity\": \"low\", \"message\": \"TEST: Low feed detected on feeding location: feeding_0\", \"source\": \"feeding_0\", \"type\": \"FEED\"}",
+    "payloadType": "json",
+    "x": 1090,
+    "y": 160,
+    "wires": [
+      [
+        "0ad69fb521d52119"
+      ]
+    ]
+  },
+  {
+    "id": "059131058d9ce4f0",
+    "type": "function",
+    "z": "1050546068cbb984",
+    "g": "0175803b08e1661a",
+    "name": "Prepare login",
+    "func": "const baseUrl = env.get(\"SFS_CLOUD_API_URL\");\nconst username = env.get(\"SFS_CLOUD_API_USERNAME\");\nconst password = env.get(\"SFS_CLOUD_API_PASSWORD\");\n\nif (!baseUrl || !username || !password) {\n    node.error(\"Missing SFS_CLOUD_API_USERNAME or SFS_CLOUD_API_PASSWORD env vars\");\n    return null;\n}\n\nmsg.baseUrl = baseUrl;\nmsg.url = `${baseUrl}/login/`;\nmsg.payload = { username, password };\n\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 330,
+    "y": 280,
+    "wires": [
+      [
+        "aebe361d1d0e554f"
+      ]
+    ]
+  },
+  {
+    "id": "aebe361d1d0e554f",
+    "type": "http request",
+    "z": "1050546068cbb984",
+    "g": "0175803b08e1661a",
+    "name": "",
+    "method": "POST",
+    "ret": "obj",
+    "paytoqs": "ignore",
+    "url": "",
+    "tls": "",
+    "persist": false,
+    "proxy": "",
+    "insecureHTTPParser": false,
+    "authType": "",
+    "senderr": false,
+    "headers": [],
+    "x": 490,
+    "y": 280,
+    "wires": [
+      [
+        "7da4dda25abbd36b"
+      ]
+    ]
+  },
+  {
+    "id": "7da4dda25abbd36b",
+    "type": "function",
+    "z": "1050546068cbb984",
+    "g": "0175803b08e1661a",
+    "name": "Extract token",
+    "func": "if (msg.statusCode !== 200) {\n    node.error(`Login failed: HTTP ${msg.statusCode} \u2014 ${JSON.stringify(msg.payload)}`);\n    return null;\n}\n\nconst token = msg.payload?.access_token;\n\nif (!token) {\n    node.error(\"Login succeeded but access_token was missing in response\");\n    return null;\n}\n\n// Pass token and set auth header for next request\nmsg.headers = {\n    \"Authorization\": `Bearer ${token}`\n};\nmsg.url = `${msg.baseUrl}/feed/thresholds`;\n\n// Clear payload so HTTP request node doesn't send a body\ndelete msg.payload;\n\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 650,
+    "y": 280,
+    "wires": [
+      [
+        "465ef5bb2e5f7b2a"
+      ]
+    ]
+  },
+  {
+    "id": "465ef5bb2e5f7b2a",
+    "type": "http request",
+    "z": "1050546068cbb984",
+    "g": "0175803b08e1661a",
+    "name": "",
+    "method": "GET",
+    "ret": "obj",
+    "paytoqs": "ignore",
+    "url": "",
+    "tls": "",
+    "persist": false,
+    "proxy": "",
+    "insecureHTTPParser": false,
+    "authType": "",
+    "senderr": false,
+    "headers": [],
+    "x": 810,
+    "y": 280,
+    "wires": [
+      [
+        "f13641f9b26d82ea"
+      ]
+    ]
+  },
+  {
+    "id": "f13641f9b26d82ea",
+    "type": "function",
+    "z": "1050546068cbb984",
+    "g": "0175803b08e1661a",
+    "name": "Wrap & store",
+    "func": "if (msg.statusCode !== 200) {\n    node.error(`Failed to fetch thresholds: HTTP ${msg.statusCode}`);\n    return null;\n}\n\nconst wrapped = {\n    fetched_at: new Date().toISOString(),\n    source: msg.baseUrl,\n    data: msg.payload\n};\n\n// Store in global context so alert detection can use it without reading disk\nglobal.set(\"alertThresholds\", wrapped);\n\n// Prepare file write\nmsg.payload = JSON.stringify(wrapped, null, 2);\nmsg.filename = env.get(\"SFS_THRESHOLD_FILE\");\nif (!msg.filename) {\n    node.error(\"Missing SFS_THRESHOLD_FILE env var\");\n    return null;\n}\n\nnode.warn(`Thresholds stored. Keys: ${Object.keys(wrapped.data || {}).join(\", \")}`);\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 970,
+    "y": 280,
+    "wires": [
+      [
+        "9e9cd649fce3c90e"
+      ]
+    ]
+  },
+  {
+    "id": "9e9cd649fce3c90e",
+    "type": "file",
+    "z": "1050546068cbb984",
+    "g": "0175803b08e1661a",
+    "name": "",
+    "filename": "filename",
+    "filenameType": "msg",
+    "appendNewline": true,
+    "createDir": true,
+    "overwriteFile": "true",
+    "encoding": "none",
+    "x": 1120,
+    "y": 280,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "00b995e90cca02f5",
+    "type": "inject",
+    "z": "1050546068cbb984",
+    "g": "0175803b08e1661a",
+    "name": "",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "172800",
+    "crontab": "",
+    "once": true,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "",
+    "payloadType": "date",
+    "x": 170,
+    "y": 280,
+    "wires": [
+      [
+        "059131058d9ce4f0"
+      ]
+    ]
+  },
+  {
+    "id": "c0b30eeb0cc7e894",
+    "type": "split",
+    "z": "1050546068cbb984",
+    "g": "faea0abdd619453d",
+    "name": "",
+    "splt": "\\n",
+    "spltType": "str",
+    "arraySplt": 1,
+    "arraySpltType": "len",
+    "stream": false,
+    "addname": "",
+    "property": "payload",
+    "x": 1150,
+    "y": 100,
+    "wires": [
+      [
+        "0ad69fb521d52119"
+      ]
+    ]
+  },
+  {
+    "id": "bd1106898239918e",
+    "type": "link in",
+    "z": "df972e3ad308926d",
+    "name": "link in 1",
+    "links": [
+      "0ad69fb521d52119"
+    ],
+    "x": 135,
+    "y": 120,
+    "wires": [
+      [
+        "a62e5a6b1af3f86f"
+      ]
+    ]
+  },
+  {
+    "id": "a62e5a6b1af3f86f",
+    "type": "function",
+    "z": "df972e3ad308926d",
+    "name": "Validate structure",
+    "func": "if (!msg.payload || typeof msg.payload !== \"object\") return null;\n\nif (!msg.payload.message) return null;\n\nif (msg.payload.severity != \"high\" && msg.payload.severity != \"low\") return null;\n\nmsg.payload.timestamp = new Date().toISOString();\nmsg.payload.sent = false;\nmsg.payload.retry = 0;\n\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 270,
+    "y": 120,
+    "wires": [
+      [
+        "90a08ed2b4b8e471",
+        "9f74f1f955aedd19"
+      ]
+    ]
+  },
+  {
+    "id": "4eef3b0124ec863f",
+    "type": "function",
+    "z": "df972e3ad308926d",
+    "name": "Put to alert queue",
+    "func": "const numbers = global.get(\"alertNumbers\") || [];\n\nif (numbers.length === 0) {\n    node.warn(\"No recipients configured \u2014 alert will not be sent via SMS\");\n    return null;\n}\n\nlet queue = global.get(\"alertQueue\") || [];\n\nnumbers.forEach(number => {\n    queue.push({ ...msg.payload, target_number: number });\n});\n\nglobal.set(\"alertQueue\", queue);\nreturn null;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 620,
+    "y": 120,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "5d06f68e2d238bc5",
+    "type": "inject",
+    "z": "df972e3ad308926d",
+    "d": true,
+    "name": "",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "60",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "",
+    "payloadType": "date",
+    "x": 190,
+    "y": 260,
+    "wires": [
+      [
+        "694291ccd9e59765"
+      ]
+    ]
+  },
+  {
+    "id": "694291ccd9e59765",
+    "type": "function",
+    "z": "df972e3ad308926d",
+    "name": "Get next alert",
+    "func": "let queue = global.get(\"alertQueue\") || [];\n\nif (queue.length === 0) return null;\n\nif (flow.get(\"sending\")) return null;\n\nflow.set(\"sending\", true);\n\nmsg.payload = queue[0];\n\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 400,
+    "y": 260,
+    "wires": [
+      [
+        "1f424c5b49dcd9b3"
+      ]
+    ]
+  },
+  {
+    "id": "1f424c5b49dcd9b3",
+    "type": "function",
+    "z": "df972e3ad308926d",
+    "name": "GSM sender",
+    "func": "const alert = msg.payload;\n\nif (!alert.target_number) {\n    node.error(\"No target number on queued alert\");\n    return null;\n}\n\nconst text =\n`[${alert.severity.toUpperCase()}]\n${alert.message}\n${alert.timestamp}`;\n\nmsg.payload    = \"AT+CMGF=1\\r\";\nmsg.sms_step   = 1;\nmsg.sms_number = alert.target_number;\nmsg.sms_text   = text;\n\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 590,
+    "y": 260,
+    "wires": [
+      [
+        "426d7e4b8b4bf553"
+      ]
+    ]
+  },
+  {
+    "id": "426d7e4b8b4bf553",
+    "type": "serial request",
+    "z": "df972e3ad308926d",
+    "d": true,
+    "name": "",
+    "serial": "",
+    "x": 750,
+    "y": 260,
+    "wires": [
+      [
+        "238606a01968c0fd"
+      ]
+    ]
+  },
+  {
+    "id": "238606a01968c0fd",
+    "type": "function",
+    "z": "df972e3ad308926d",
+    "name": "SMS sending state machine",
+    "func": "let response = msg.payload.toString();\n\n\n// STEP 1 RESPONSE (after AT+CMGF)\nif (msg.sms_step === 1) {\n\n    if (!response.includes(\"OK\")) {\n        msg.send_success = false;\n        return [null, msg];\n    }\n\n    msg.payload = `AT+CMGS=\"${msg.sms_number}\"\\r`;\n    msg.sms_step = 2;\n\n    return [msg, null];\n}\n\n\n// STEP 2 RESPONSE (expect > prompt)\nif (msg.sms_step === 2) {\n\n    if (!response.includes(\">\")) {\n        msg.send_success = false;\n        return [null, msg];\n    }\n\n    msg.payload = msg.sms_text + String.fromCharCode(26);\n    msg.sms_step = 3;\n\n    return [msg, null];\n}\n\n\n// STEP 3 RESPONSE (final modem confirmation)\nif (msg.sms_step === 3) {\n\n    if (response.includes(\"+CMGS\") || response.includes(\"OK\")) {\n        msg.send_success = true;\n    } else {\n        msg.send_success = false;\n    }\n\n    return [null, msg];\n}\n\nreturn null;",
+    "outputs": 2,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 960,
+    "y": 260,
+    "wires": [
+      [
+        "426d7e4b8b4bf553"
+      ],
+      [
+        "d5c81b8322e5cb97"
+      ]
+    ]
+  },
+  {
+    "id": "d5c81b8322e5cb97",
+    "type": "function",
+    "z": "df972e3ad308926d",
+    "name": "Retry or remove from queue",
+    "func": "let queue = global.get(\"alertQueue\") || [];\nlet alert = queue[0];\n\nif (!alert) {\n    flow.set(\"sending\", false);\n    return null;\n}\n\n// SUCCESS\nif (msg.send_success === true) {\n    node.warn(\"SMS sent to \" + msg.sms_number);\n    let queue = global.get(\"alertQueue\") || [];\n    queue.shift();\n    global.set(\"alertQueue\", queue);\n    flow.set(\"sending\", false);\n    return null;\n}\n\n// FAILURE\nalert.retry = alert.retry || 0;\nalert.retry++;\n\nif (alert.retry >= 5) {\n\n    node.error(\"Alert failed after 5 retries, dropping\");\n\n    queue.shift();\n    global.set(\"alertQueue\", queue);\n\n    flow.set(\"sending\", false);\n\n    return null;\n}\n\nnode.warn(\"Retrying alert attempt: \" + alert.retry);\n\nglobal.set(\"alertQueue\", queue);\n\n// allow next retry\nflow.set(\"sending\", false);\n\nreturn null;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 1260,
+    "y": 260,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "90a08ed2b4b8e471",
+    "type": "switch",
+    "z": "df972e3ad308926d",
+    "name": "",
+    "property": "payload.severity",
+    "propertyType": "msg",
+    "rules": [
+      {
+        "t": "eq",
+        "v": "high",
+        "vt": "str"
+      }
+    ],
+    "checkall": "true",
+    "repair": false,
+    "outputs": 1,
+    "x": 440,
+    "y": 120,
+    "wires": [
+      [
+        "4eef3b0124ec863f"
+      ]
+    ]
+  },
+  {
+    "id": "9f74f1f955aedd19",
+    "type": "function",
+    "z": "df972e3ad308926d",
+    "name": "Save to GUI alerts",
+    "func": "let guiHistory = global.get(\"guiAlertHistory\") || [];\n\nconst newEntry = {\n    Time: new Date().toLocaleTimeString(),\n    Source: msg.payload.source,\n    Message: msg.payload.message,\n    Level: msg.payload.severity.toUpperCase()\n};\n\nguiHistory.unshift(newEntry);\nif (guiHistory.length > 20) guiHistory.pop();\n\nglobal.set(\"guiAlertHistory\", guiHistory);\nmsg.payload = guiHistory; // Send full history to UI Table\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 470,
+    "y": 180,
+    "wires": [
+      []
+    ]
+  }
+]
