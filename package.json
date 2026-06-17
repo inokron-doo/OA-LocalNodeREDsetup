@@ -1,6 +1,6 @@
 {
   "name": "sfs-smartfeed-edge",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "SFS SmartFeed edge processing flows for Node-RED — OpenAgri SIP13",
   "private": true,
   "scripts": {
