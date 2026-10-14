@@ -2,7 +2,7 @@
 
 Edge software for the SmartFeed Feed Monitoring Platform, developed by [Inokron d.o.o.](https://inokron.com) as part of the [OpenAgri](https://openagri.eu) project (SIP 13 grant).
 
-The platform monitors feed levels in livestock troughs using ultrasonic sensors and delivers analytics, alerts, and feed consumption data to a cloud dashboard.
+The platform monitors feed levels in livestock troughs using laser time-of-flight (ToF) distance sensors and delivers analytics, alerts, and feed consumption data to a cloud dashboard.
 
 ---
 
@@ -75,14 +75,14 @@ All deployment-specific configuration is managed through environment variables. 
 | Raspberry Pi 4B | Edge processing device |
 | LoRa concentrator node | Receives sensor packets, outputs ASCII serial |
 | CH340 USB-to-TTL adapter | Serial bridge to concentrator |
-| DFRobot ultrasonic sensors | SEN0524 / SEN0647 / SEN0648 |
+| DFRobot laser ToF distance sensors | SEN0524 / SEN0647 / SEN0648 |
 | Huawei E8372 GSM dongle | SMS alert delivery |
 
 ---
 
 ## License
 
-Apache 2.0 — see [LICENSE](LICENSE)
+GPL-3.0 — see [LICENSE](LICENSE). Derivative works must be released under the same licence with source code made available.
 
 ---
 

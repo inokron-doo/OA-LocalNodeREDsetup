@@ -95,7 +95,6 @@
     "nodes": [
       "0cb7eb99b824e0cd",
       "fba27026dd9d58ab",
-      "db01c743541f5bba",
       "f0ad9f7187d9812f",
       "e73864b5d4649967",
       "83dba2d05fe26d2d",
@@ -113,12 +112,18 @@
       "collapsible-active-improved",
       "collapsible-live-improved",
       "f9d4154ead25f094",
-      "e102b8d8056d60ed"
+      "e102b8d8056d60ed",
+      "8821fe74f105a102",
+      "e536f07c94ed9046",
+      "46e469a72b93bb47",
+      "8156c0a52e3455e8",
+      "a08e81540dd01992",
+      "5ca3a9980a75fd4d"
     ],
     "x": 34,
     "y": 599,
     "w": 1732,
-    "h": 442
+    "h": 462
   },
   {
     "id": "4e881b72f71f2e1e",
@@ -473,9 +478,9 @@
   {
     "id": "50a1aa6fcdafbc39",
     "type": "ui-group",
-    "name": "Live serial feed",
+    "name": "Sensor readings",
     "page": "90c03f37e4eeda33",
-    "width": "12",
+    "width": "6",
     "height": 1,
     "order": 4,
     "showTitle": true,
@@ -598,7 +603,8 @@
     "y": 260,
     "wires": [
       [
-        "5d3ffebb0635fbf6"
+        "bfc0d894fbd2ff9e",
+        "3c4a9d9ae1337c39"
       ]
     ]
   },
@@ -637,28 +643,6 @@
     "y": 180,
     "wires": [
       []
-    ]
-  },
-  {
-    "id": "5d3ffebb0635fbf6",
-    "type": "function",
-    "z": "96e7d7ac08beabfe",
-    "name": "Parse sensor data",
-    "func": "// Get the lookup table\nconst sensorLookup = global.get(\"sensorLookup\") || {};\n\n// Parse the incoming message\n// Format: \"SensorID: 1 DISTANCE=6016 [mm]\"\nconst message = msg.payload;\n\n// Extract sensor ID and measurement\nconst sensorMatch = message.match(/SensorID:\\s*(\\d+)\\s+(\\w+)=([\\d.]+)\\s*\\[([^\\]]+)\\]/);\n\nif (!sensorMatch) {\n    node.warn(\"Could not parse message: \" + message);\n    return null;\n}\n\nconst sensorId = parseInt(sensorMatch[1]);\nconst measurementType = sensorMatch[2]; // DISTANCE, TEMPERATURE, HUMIDITY\nconst value = parseFloat(sensorMatch[3]);\nconst unit = sensorMatch[4];\n\n// Look up sensor info\nconst sensorInfo = sensorLookup[sensorId];\n\nif (!sensorInfo) {\n    node.warn(`Unknown sensor ID: ${sensorId}`);\n    return null;\n}\n\nconst span = sensorInfo.distance_sensor_empty_mm - sensorInfo.distance_sensor_full_mm;\nconst margin = span * 0.20;\nconst lowerLimit = sensorInfo.distance_sensor_full_mm - margin;\nconst upperLimit = sensorInfo.distance_sensor_empty_mm + margin;\n\n\n\n// Out-of-bounds check [Cow distance]\nif (measurementType === \"DISTANCE\") {\n    if (value < lowerLimit || value > upperLimit) {\n        node.warn(`Discarding extreme outlier: ${value}mm is outside range [${lowerLimit} - ${upperLimit}]`);\n        return null; // Stop the flow for this message\n    }\n} \n\nif (measurementType === \"TEMPERATURE\") {\n    if (value < -40 || value > 50) { return null; }\n}\nif (measurementType === \"HUMIDITY\") {\n    if (value < 0 || value > 100) { return null; }\n}\n\n// Build output message\nmsg.payload = {\n    sensor_id: sensorId,\n    measurement_type: measurementType.toLowerCase(),\n    value: value,\n    unit: unit,\n    barn_id: sensorInfo.barn_id,\n    distance_sensor_full_mm: sensorInfo.distance_sensor_full_mm,\n    distance_sensor_empty_mm: sensorInfo.distance_sensor_empty_mm,\n    timestamp: new Date().toISOString()\n};\n\n// Add feeding_location only for distance measurements and if it exists\nif (measurementType === \"DISTANCE\" && sensorInfo.feeding_location_id && sensorInfo.feeding_location_id !== \"none\") {\n    msg.payload.feeding_location_id = sensorInfo.feeding_location_id;\n}\n\nreturn msg;",
-    "outputs": 1,
-    "timeout": 0,
-    "noerr": 0,
-    "initialize": "",
-    "finalize": "",
-    "libs": [],
-    "x": 410,
-    "y": 260,
-    "wires": [
-      [
-        "8b5c1bad659e54d7",
-        "5a9089e522cd49dd",
-        "be05d28185991fac"
-      ]
     ]
   },
   {
@@ -807,7 +791,7 @@
     "initialize": "",
     "finalize": "",
     "libs": [],
-    "x": 1200,
+    "x": 1180,
     "y": 360,
     "wires": [
       [
@@ -823,7 +807,7 @@
     "sqlquery": "msg.topic",
     "sql": "",
     "name": "Store to DB",
-    "x": 1410,
+    "x": 1390,
     "y": 360,
     "wires": [
       []
@@ -1310,7 +1294,7 @@
     "z": "f49bea20d6043a60",
     "g": "c20ca3cf2710bf43",
     "name": "Get current mappings",
-    "func": "const sensorLookup = global.get(\"sensorLookup\") || {};\n\nconst mappings = Object.entries(sensorLookup).map(([id, data]) => ({\n    sensor_id: Number(id),\n    barn_id: data.barn_id || \"N/A\",\n    feeding_location_id: data.feeding_location_id || \"N/A\",\n    distance_sensor_full_mm: data.distance_sensor_full_mm || \"N/A\",\n    distance_sensor_empty_mm: data.distance_sensor_empty_mm || \"N/A\"\n}));\n\n// Sort by sensor_id\nmappings.sort((a, b) => a.sensor_id - b.sensor_id);\n\nmsg.payload = mappings;\nreturn msg;",
+    "func": "const sensorLookup = global.get(\"sensorLookup\") || {};\n\nconst mappings = Object.entries(sensorLookup).map(([id, data]) => {\n    const isFeed = data.feeding_location_id && data.feeding_location_id !== \"none\";\n    return {\n        sensor_id: Number(id),\n        barn_id: data.barn_id || \"\",\n        feeding_location_id: isFeed ? data.feeding_location_id : \"\u2014\",\n        distance_sensor_full_mm: isFeed ? data.distance_sensor_full_mm : \"\u2014\",\n        distance_sensor_empty_mm: isFeed ? data.distance_sensor_empty_mm : \"\u2014\",\n        status: data.enabled === false ? \"Ignored\" : \"Active\"\n    };\n});\n\nmappings.sort((a, b) => a.sensor_id - b.sensor_id);\n\nmsg.payload = mappings;\nreturn msg;",
     "outputs": 1,
     "timeout": 0,
     "noerr": 0,
@@ -1322,28 +1306,6 @@
     "wires": [
       [
         "83dba2d05fe26d2d"
-      ]
-    ]
-  },
-  {
-    "id": "db01c743541f5bba",
-    "type": "function",
-    "z": "f49bea20d6043a60",
-    "g": "c20ca3cf2710bf43",
-    "name": "Update sensor mapping",
-    "func": "let sensorLookup = global.get(\"sensorLookup\") || {};\n\nconst sensorId = msg.payload.sensor_id;\nconst barnId = msg.payload.barn_id;\nconst feeding_location_id = msg.payload.feeding_location_id;\n\nconst full = Number(msg.payload.distance_sensor_full_mm);\nconst empty = Number(msg.payload.distance_sensor_empty_mm);\n\n// validation\nif (!sensorId ) {\n    node.warn(\"Sensor ID missing\");\n    return null;\n}\n\nif (empty <= full) {\n    node.warn(\"Invalid calibration: empty must be larger than full\");\n    return null;\n}\n\n// update lookup\nsensorLookup[sensorId] = {\n    barn_id: barnId,\n    feeding_location_id: feeding_location_id,\n    distance_sensor_full_mm: full,\n    distance_sensor_empty_mm: empty\n};\n\nglobal.set(\"sensorLookup\", sensorLookup);\n\nmsg.payload = \"Sensor saved\";\n\nreturn msg;",
-    "outputs": 1,
-    "timeout": 0,
-    "noerr": 0,
-    "initialize": "",
-    "finalize": "",
-    "libs": [],
-    "x": 1430,
-    "y": 640,
-    "wires": [
-      [
-        "f0ad9f7187d9812f",
-        "fba27026dd9d58ab"
       ]
     ]
   },
@@ -1367,7 +1329,7 @@
     "className": "",
     "name": "Confirmation",
     "x": 1670,
-    "y": 640,
+    "y": 780,
     "wires": [
       []
     ]
@@ -1395,7 +1357,7 @@
         "label": "Barn ID",
         "key": "barn_id",
         "type": "text",
-        "required": false,
+        "required": true,
         "rows": null
       },
       {
@@ -1418,6 +1380,13 @@
         "type": "number",
         "required": false,
         "rows": null
+      },
+      {
+        "label": "Enabled",
+        "key": "enabled",
+        "type": "checkbox",
+        "required": false,
+        "rows": null
       }
     ],
     "formValue": {
@@ -1425,7 +1394,8 @@
       "barn_id": "",
       "feeding_location_id": "",
       "distance_sensor_full_mm": "",
-      "distance_sensor_empty_mm": ""
+      "distance_sensor_empty_mm": "",
+      "enabled": false
     },
     "payload": "",
     "submit": "Save",
@@ -1452,7 +1422,7 @@
     "y": 640,
     "wires": [
       [
-        "db01c743541f5bba"
+        "8821fe74f105a102"
       ]
     ]
   },
@@ -1475,16 +1445,24 @@
     "selectionType": "click",
     "columns": [
       {
-        "title": "Barn ID",
-        "key": "barn_id",
+        "title": "Sensor ID",
+        "key": "sensor_id",
         "keyType": "key",
         "type": "text",
         "width": "",
         "align": "start"
       },
       {
-        "title": "Sensor ID",
-        "key": "sensor_id",
+        "title": "Status",
+        "key": "status",
+        "keyType": "key",
+        "type": "text",
+        "width": "",
+        "align": "start"
+      },
+      {
+        "title": "Barn ID",
+        "key": "barn_id",
         "keyType": "key",
         "type": "text",
         "width": "",
@@ -1569,7 +1547,7 @@
     "z": "f49bea20d6043a60",
     "g": "68ec54e977992312",
     "name": "Format barn status",
-    "func": "// Group the latest readings (from the SQLite query) by barn and feeding location.\n// Output: { barns: [{ id, temperature, humidity, thi }], feedingLocations: [...] }\n\nconst readings = msg.payload;\n\n// Initialize grouping objects\nconst barns = {};\nconst feedingLocations = {};\n\nreadings.forEach(r => {\n    // --- Climate readings ---\n    if (r.reading_type === 'climate') {\n        \n        // Ensure the barn structure exists\n        if (!barns[r.barn_id]) {\n            barns[r.barn_id] = {\n                id: r.barn_id,\n                // Initialize nested objects to prevent template errors if data is NULL\n                temperature: null, \n                humidity: null,\n                thi: null\n            };\n        }\n        \n        if (r.temperature !== null) {\n            barns[r.barn_id].temperature = {\n                value: r.temperature,\n                unit: r.temp_unit\n            };\n        }\n        \n        if (r.humidity !== null) {\n            barns[r.barn_id].humidity = {\n                value: r.humidity,\n                unit: r.hum_unit\n            };\n        }\n\n        if (r.thi !== null) {\n            barns[r.barn_id].thi = {\n                value: r.thi,\n                unit: 'THI'\n            };\n        }\n        \n\n    } \n    // --- Feed level readings ---\n    else if (r.reading_type === 'feed_level_percentage' && r.feeding_location_id) {\n        \n        feedingLocations[r.feeding_location_id] = {\n            id: r.feeding_location_id,\n            // Uses the primary 'value' and 'unit' columns\n            value: r.value,        // The percentage value\n            unit: r.unit,          // The unit, '%'\n            barn_id: r.barn_id\n            // Note: If you need timestamp, add it here: timestamp: r.timestamp\n        };\n    }\n});\n\n// Convert to arrays for easier template iteration (Output shape preserved)\nmsg.payload = {\n    barns: Object.values(barns),\n    feedingLocations: Object.values(feedingLocations)\n};\n\nreturn msg;",
+    "func": "// Group latest readings into barn rows with nested feeding locations,\n// and attach the effective alert thresholds so tile colors match alerting.\n// Readings older than MAX_AGE_MS are dropped entirely \u2014 dead sensors and\n// abandoned locations age off the dashboard instead of showing forever.\n\nconst readings = msg.payload || [];\n\nconst MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000; // 1 week\nconst now = Date.now();\n\nfunction isFresh(ts) {\n    return ts && (now - new Date(ts).getTime()) <= MAX_AGE_MS;\n}\n\nconst data = global.get(\"alertThresholds\")?.data || {};\nconst t = { ...(data.thresholds || {}), ...(data.overrides || {}) };\nconst thresholds = {\n    thi_low:  t.heat_stress_thi_threshold || 72,\n    thi_high: t.severe_heat_thi_threshold || 80,\n    feed_low: t.low_feed_percent          || 10\n};\n\nconst round1 = v => (v == null ? null : Math.round(v * 10) / 10);\n\nconst barns = {};\n\nfunction barnEntry(id) {\n    if (!barns[id]) {\n        barns[id] = {\n            id: id,\n            temperature: null,\n            humidity: null,\n            thi: null,\n            timestamp: null,\n            locations: []\n        };\n    }\n    return barns[id];\n}\n\nreadings.forEach(r => {\n    if (!isFresh(r.timestamp)) return;\n\n    if (r.reading_type === 'climate') {\n        const barn = barnEntry(r.barn_id);\n        barn.timestamp = r.timestamp;\n\n        if (r.temperature !== null) {\n            barn.temperature = { value: round1(r.temperature), unit: r.temp_unit };\n        }\n        if (r.humidity !== null) {\n            barn.humidity = { value: round1(r.humidity), unit: r.hum_unit };\n        }\n        if (r.thi !== null) {\n            barn.thi = { value: round1(r.thi), unit: 'THI' };\n        }\n    }\n    else if (r.reading_type === 'feed_level_percentage' && r.feeding_location_id) {\n        // Junk location ids from past misconfigurations never get a tile\n        if (r.feeding_location_id === 'N/A' || r.feeding_location_id === 'none') return;\n\n        const barn = barnEntry(r.barn_id);\n        barn.locations.push({\n            id: r.feeding_location_id,\n            value: r.value,\n            unit: r.unit,\n            timestamp: r.timestamp\n        });\n    }\n});\n\nconst barnList = Object.values(barns).sort((a, b) => a.id.localeCompare(b.id));\nbarnList.forEach(b => b.locations.sort((a, c) => a.id.localeCompare(c.id)));\n\nmsg.payload = {\n    barns: barnList,\n    thresholds: thresholds\n};\n\nreturn msg;",
     "outputs": 1,
     "timeout": 0,
     "noerr": 0,
@@ -1590,7 +1568,7 @@
     "z": "f49bea20d6043a60",
     "g": "68ec54e977992312",
     "name": "Format feed level",
-    "func": "/**\n * Function to format, group, and smooth feed level percentage data for charting.\n * Note: The smoothData helper function is included for completeness.\n */\n\nfunction smoothData(dataPoints, windowSize = 3) {\n    if (dataPoints.length < windowSize) return dataPoints;\n    \n    const smoothed = [];\n    for (let i = 0; i < dataPoints.length; i++) {\n        // Calculate the window slice indices\n        const start = Math.max(0, i - Math.floor(windowSize / 2));\n        const end = Math.min(dataPoints.length, i + Math.ceil(windowSize / 2));\n        \n        // Slice the window and calculate the moving average\n        const window = dataPoints.slice(start, end);\n        // Use p.y || 0 for safety in reduce, although data should be clean here\n        const avg = window.reduce((sum, p) => sum + (p.y || 0), 0) / window.length; \n        \n        smoothed.push({ x: dataPoints[i].x, y: avg });\n    }\n    return smoothed;\n}\n\nconst selected = flow.get('selectedFeedLocs') || [];\nconst rows = msg.payload || [];\n\nif (selected.length === 0) {\n    msg.payload = [];\n    return msg;\n}\n\nif (!rows || rows.length === 0) {\n    node.warn(\"No feed level data found\");\n    return null;\n}\n\n// 1. Create flat array with series, x, y (Data transformation from SQL row)\nconst chartData = [];\n\nrows.forEach(row => {\n    // Ensure value is numeric before pushing\n    if (typeof row.value === 'number' && row.timestamp) { \n        chartData.push({\n            series: row.feeding_location_id.replace(/_/g, ' ').toUpperCase(),\n            x: new Date(row.timestamp).getTime(),\n            y: row.value\n        });\n    }\n});\n\n// 2. Apply smoothing per series\nconst feedData = {};\nchartData.forEach(point => {\n    if (!feedData[point.series]) {\n        feedData[point.series] = [];\n    }\n    feedData[point.series].push(point);\n});\n\n// 3. Flatten smoothed data\nconst smoothedData = [];\nconst SMOOTHING_WINDOW_SIZE = 1; // \n\nfor (const series in feedData) {\n    // Apply smoothing using the correct window size\n    const smoothed = smoothData(\n        feedData[series].map(p => ({ x: p.x, y: p.y })),\n        SMOOTHING_WINDOW_SIZE // Use the defined window size\n    ); \n    \n    // Reformat for Node-RED Chart Node\n    smoothed.forEach(point => {\n        smoothedData.push({\n            series: series,\n            x: point.x,\n            y: point.y\n        });\n    });\n}\n\nnode.warn(`Sending ${Object.keys(feedData).length} feeding location series with ${smoothedData.length} total points`);\n\nmsg.payload = smoothedData;\n\nreturn msg;",
+    "func": "/**\n * Format, filter, group, and smooth feed level percentage data for charting.\n */\n\nfunction smoothData(dataPoints, windowSize = 3) {\n    if (dataPoints.length < windowSize) return dataPoints;\n\n    const smoothed = [];\n    for (let i = 0; i < dataPoints.length; i++) {\n        const start = Math.max(0, i - Math.floor(windowSize / 2));\n        const end = Math.min(dataPoints.length, i + Math.ceil(windowSize / 2));\n        const window = dataPoints.slice(start, end);\n        const avg = window.reduce((sum, p) => sum + (p.y || 0), 0) / window.length;\n        smoothed.push({ x: dataPoints[i].x, y: avg });\n    }\n    return smoothed;\n}\n\nconst selected = flow.get('selectedFeedLocs') || [];\nconst rows = msg.payload || [];\n\nif (selected.length === 0) {\n    msg.payload = [];\n    return msg;\n}\n\nif (!rows.length) {\n    node.warn(\"No feed level data found\");\n    msg.payload = [];\n    return msg;\n}\n\n// Only chart the locations the user selected\nconst filtered = rows.filter(r => selected.includes(r.feeding_location_id));\n\nif (!filtered.length) {\n    msg.payload = [];\n    return msg;\n}\n\n// 1. Flat array with series, x, y\nconst chartData = [];\nfiltered.forEach(row => {\n    if (typeof row.value === 'number' && row.timestamp) {\n        chartData.push({\n            series: row.feeding_location_id.replace(/_/g, ' ').toUpperCase(),\n            x: new Date(row.timestamp).getTime(),\n            y: row.value\n        });\n    }\n});\n\n// 2. Group per series\nconst feedData = {};\nchartData.forEach(point => {\n    if (!feedData[point.series]) feedData[point.series] = [];\n    feedData[point.series].push(point);\n});\n\n// 3. Smooth and flatten\nconst smoothedData = [];\nconst SMOOTHING_WINDOW_SIZE = 1;\n\nfor (const series in feedData) {\n    const smoothed = smoothData(\n        feedData[series].map(p => ({ x: p.x, y: p.y })),\n        SMOOTHING_WINDOW_SIZE\n    );\n    smoothed.forEach(point => {\n        smoothedData.push({ series: series, x: point.x, y: point.y });\n    });\n}\n\nmsg.payload = smoothedData;\nreturn msg;",
     "outputs": 1,
     "timeout": 0,
     "noerr": 0,
@@ -1615,7 +1593,7 @@
       "8b5c1bad659e54d7"
     ],
     "x": 195,
-    "y": 860,
+    "y": 840,
     "wires": [
       [
         "cbf52015c77e14cf"
@@ -1627,7 +1605,7 @@
     "type": "function",
     "z": "f49bea20d6043a60",
     "g": "c20ca3cf2710bf43",
-    "name": "Capture serial data",
+    "name": "Capture sensor data",
     "func": "// Store the last 20 parsed sensor messages for debugging\nlet rawHistory = flow.get(\"rawSerialHistory\") || [];\n\n// Format timestamp nicely\nconst now = new Date();\nconst timeString = now.toLocaleTimeString('en-GB', { \n    hour: '2-digit', \n    minute: '2-digit', \n    second: '2-digit' \n});\n\n// Create a readable summary of the parsed data\nconst summary = {\n    time: timeString,\n    sensor_id: msg.payload.sensor_id,\n    type: msg.payload.measurement_type,\n    value: msg.payload.value + \" \" + msg.payload.unit,\n    barn: msg.payload.barn_id,\n    location: msg.payload.feeding_location_id || \"N/A\"\n};\n\n// Add to the beginning\nrawHistory.unshift(summary);\n\n// Keep only last 20 messages\nif (rawHistory.length > 20) {\n    rawHistory = rawHistory.slice(0, 20);\n}\n\nflow.set(\"rawSerialHistory\", rawHistory);\n\n// Don't pass through\nreturn null;",
     "outputs": 1,
     "timeout": 0,
@@ -1635,8 +1613,8 @@
     "initialize": "",
     "finalize": "",
     "libs": [],
-    "x": 350,
-    "y": 860,
+    "x": 360,
+    "y": 840,
     "wires": [
       []
     ]
@@ -1668,7 +1646,8 @@
     "wires": [
       [
         "a8af70c4204828f9",
-        "09a9994a770b02b6"
+        "09a9994a770b02b6",
+        "8156c0a52e3455e8"
       ]
     ]
   },
@@ -1685,7 +1664,7 @@
     "initialize": "",
     "finalize": "",
     "libs": [],
-    "x": 350,
+    "x": 410,
     "y": 940,
     "wires": [
       [
@@ -1702,9 +1681,9 @@
     "name": "",
     "label": "",
     "order": 2,
-    "width": 0,
-    "height": 0,
-    "maxrows": "20",
+    "width": "0",
+    "height": "0",
+    "maxrows": "30",
     "passthru": false,
     "autocols": true,
     "showSearch": false,
@@ -1715,7 +1694,7 @@
     "mobileBreakpointType": "defaults",
     "action": "replace",
     "className": "",
-    "x": 550,
+    "x": 610,
     "y": 940,
     "wires": [
       []
@@ -1743,8 +1722,8 @@
     "mobileBreakpointType": "defaults",
     "action": "replace",
     "className": "",
-    "x": 550,
-    "y": 1000,
+    "x": 610,
+    "y": 980,
     "wires": [
       []
     ]
@@ -1797,8 +1776,8 @@
     "z": "f49bea20d6043a60",
     "g": "c20ca3cf2710bf43",
     "name": "Raw to form Mapper",
-    "func": "const row = msg.payload;\n\nflow.set(\"selectedSensorId\", row.sensor_id);\n\nmsg.payload = {\n    sensor_id: row.sensor_id,\n    barn_id: row.barn_id,\n    feeding_location_id: row.feeding_location_id,\n    distance_sensor_full_mm: row.distance_sensor_full_mm,\n    distance_sensor_empty_mm: row.distance_sensor_empty_mm\n};\n\nreturn msg;",
-    "outputs": 1,
+    "func": "const row = msg.payload;\n\nflow.set(\"selectedSensorId\", row.sensor_id);\n\n// Table shows \"\u2014\" for climate-only fields; form needs them blank\nconst clean = v => (v === \"\u2014\" || v === undefined || v === null) ? \"\" : v;\n\nconst formMsg = {\n    payload: {\n        sensor_id: row.sensor_id,\n        barn_id: clean(row.barn_id),\n        feeding_location_id: clean(row.feeding_location_id),\n        distance_sensor_full_mm: clean(row.distance_sensor_full_mm),\n        distance_sensor_empty_mm: clean(row.distance_sensor_empty_mm),\n        enabled: row.status !== \"Ignored\"\n    }\n};\n\nconst labelMsg = {\n    payload: `Selected: sensor ${row.sensor_id} (${clean(row.barn_id) || \"no barn\"})`\n};\n\nreturn [formMsg, labelMsg];",
+    "outputs": 2,
     "timeout": 0,
     "noerr": 0,
     "initialize": "",
@@ -1809,6 +1788,9 @@
     "wires": [
       [
         "e73864b5d4649967"
+      ],
+      [
+        "ad95301c07aa57c7"
       ]
     ]
   },
@@ -1818,7 +1800,7 @@
     "z": "f49bea20d6043a60",
     "g": "c20ca3cf2710bf43",
     "name": "Create sensor",
-    "func": "let sensorLookup = global.get(\"sensorLookup\") || {};\n\n// get existing IDs\nconst ids = Object.keys(sensorLookup).map(Number);\n\n// generate new ID\nconst newId = ids.length ? Math.max(...ids) + 1 : 1;\n\n// create minimal entry immediately\nsensorLookup[newId] = {\n    barn_id: \"\",\n    feeding_location_id: \"\",\n    distance_sensor_full_mm: \"\",\n    distance_sensor_empty_mm: \"\"\n};\n\nglobal.set(\"sensorLookup\", sensorLookup);\n\n// update table\nmsg.payload = \"Sensor created\";\n\nreturn msg;",
+    "func": "let sensorLookup = global.get(\"sensorLookup\") || {};\n\nconst ids = Object.keys(sensorLookup).map(Number);\nconst newId = ids.length ? Math.max(...ids) + 1 : 1;\n\n// New sensors start ignored \u2014 enable once configured\nsensorLookup[newId] = {\n    barn_id: \"\",\n    feeding_location_id: \"\",\n    distance_sensor_full_mm: \"\",\n    distance_sensor_empty_mm: \"\",\n    enabled: false\n};\n\nglobal.set(\"sensorLookup\", sensorLookup);\n\nmsg.payload = `Sensor ${newId} created (ignored until configured)`;\nreturn msg;",
     "outputs": 1,
     "timeout": 0,
     "noerr": 0,
@@ -1829,7 +1811,8 @@
     "y": 780,
     "wires": [
       [
-        "fba27026dd9d58ab"
+        "fba27026dd9d58ab",
+        "f0ad9f7187d9812f"
       ]
     ]
   },
@@ -1839,8 +1822,8 @@
     "z": "f49bea20d6043a60",
     "g": "c20ca3cf2710bf43",
     "name": "Delete sensor",
-    "func": "let sensorLookup = global.get(\"sensorLookup\") || {};\n\nconst sensorId = flow.get(\"selectedSensorId\");\n\nif (!sensorId) {\n    node.warn(\"No sensor selected\");\n    return null;\n}\n\ndelete sensorLookup[sensorId];\n\nglobal.set(\"sensorLookup\", sensorLookup);\n\n// clear selection\nflow.set(\"selectedSensorId\", null);\n\nmsg.payload = \"Sensor deleted\";\n\nreturn msg;",
-    "outputs": 1,
+    "func": "let sensorLookup = global.get(\"sensorLookup\") || {};\n\nconst sensorId = flow.get(\"selectedSensorId\");\n\nif (!sensorId || !sensorLookup[sensorId]) {\n    return [null, { payload: \"No sensor selected \u2014 click a row first\" }];\n}\n\nconst barn = sensorLookup[sensorId].barn_id || \"no barn\";\n\ndelete sensorLookup[sensorId];\nglobal.set(\"sensorLookup\", sensorLookup);\nflow.set(\"selectedSensorId\", null);\n\nreturn [\n    { payload: \"refresh\" },\n    { payload: `Deleted sensor ${sensorId} (${barn})` }\n];",
+    "outputs": 2,
     "timeout": 0,
     "noerr": 0,
     "initialize": "",
@@ -1851,6 +1834,10 @@
     "wires": [
       [
         "fba27026dd9d58ab"
+      ],
+      [
+        "f0ad9f7187d9812f",
+        "ad95301c07aa57c7"
       ]
     ]
   },
@@ -1864,7 +1851,7 @@
     "width": 0,
     "height": 0,
     "name": "",
-    "label": "Click on any sensor to edit it",
+    "label": "",
     "format": "{{msg.payload}}",
     "layout": "row-center",
     "style": true,
@@ -1873,9 +1860,9 @@
     "color": "#717171",
     "wrapText": false,
     "className": "",
-    "value": "payloads",
+    "value": "payload",
     "valueType": "msg",
-    "x": 640,
+    "x": 670,
     "y": 720,
     "wires": []
   },
@@ -2080,9 +2067,9 @@
     "order": 1,
     "width": "6",
     "height": "1",
-    "passthru": true,
-    "multiple": false,
-    "chips": false,
+    "passthru": false,
+    "multiple": true,
+    "chips": true,
     "clearable": false,
     "options": [],
     "payload": "",
@@ -2090,7 +2077,7 @@
     "topicType": "str",
     "className": "",
     "typeIsComboBox": false,
-    "msgTrigger": "onChange",
+    "msgTrigger": "onClose",
     "x": 1100,
     "y": 160,
     "wires": [
@@ -2126,7 +2113,7 @@
     "z": "f49bea20d6043a60",
     "g": "68ec54e977992312",
     "name": "Store & Refresh Barn Filter",
-    "func": "let selected = Array.isArray(msg.payload) ? msg.payload : [];\nflow.set('selectedBarns', selected);\n\n// Trigger BOTH charts instantly\nreturn [msg, msg]; // first output = temp, second = humidity",
+    "func": "// Multi-select may emit values or whole {label, value} option objects\n// depending on dashboard version \u2014 accept both\nconst p = msg.payload;\nconst arr = Array.isArray(p) ? p : (p ? [p] : []);\nconst selected = arr.map(v => (v && typeof v === 'object') ? v.value : v);\nflow.set('selectedBarns', selected);\n\n// Trigger both climate charts instantly\nreturn [msg, msg]; // first output = temp, second = humidity",
     "outputs": 2,
     "timeout": 0,
     "noerr": 0,
@@ -2236,9 +2223,9 @@
     "order": 1,
     "width": "6",
     "height": "1",
-    "passthru": true,
-    "multiple": false,
-    "chips": false,
+    "passthru": false,
+    "multiple": true,
+    "chips": true,
     "clearable": false,
     "options": [],
     "payload": "",
@@ -2246,7 +2233,7 @@
     "topicType": "str",
     "className": "",
     "typeIsComboBox": false,
-    "msgTrigger": "onChange",
+    "msgTrigger": "onClose",
     "x": 1100,
     "y": 240,
     "wires": [
@@ -2261,7 +2248,7 @@
     "z": "f49bea20d6043a60",
     "g": "68ec54e977992312",
     "name": "Store & Refresh Feed Filter",
-    "func": "let selected = Array.isArray(msg.payload) ? msg.payload : [];\nflow.set('selectedFeedLocs', selected);\n\nreturn msg;",
+    "func": "const p = msg.payload;\nconst arr = Array.isArray(p) ? p : (p ? [p] : []);\nconst selected = arr.map(v => (v && typeof v === 'object') ? v.value : v);\nflow.set('selectedFeedLocs', selected);\n\nreturn msg; // triggers feed level chart refresh",
     "outputs": 1,
     "timeout": 0,
     "noerr": 0,
@@ -2285,11 +2272,11 @@
     "page": "",
     "ui": "",
     "name": "",
-    "order": 2,
+    "order": 1,
     "width": 0,
     "height": 0,
     "head": "",
-    "format": "<template>\n    <div v-if=\"msg.payload && (msg.payload.barns || msg.payload.feedingLocations)\" class=\"status-grid\">\n        \n        <div v-for=\"barn in msg.payload.barns\" :key=\"barn.id\" class=\"mini-tile\">\n            <div class=\"tile-header\">\n                <span class=\"label\">{{ formatName(barn.id) }}</span>\n            </div>\n            <div class=\"tile-body\">\n                <div class=\"stat\">\n                    <span class=\"value\">{{ barn.temperature?.value || '--' }}</span>\n                    <span class=\"unit\">\u00b0C</span>\n                </div>\n                <div class=\"divider\"></div>\n                <div class=\"stat\">\n                    <span class=\"small-value\">{{ barn.humidity?.value || '--' }}%</span>\n                    <span class=\"unit\">RH</span>\n                </div>\n                <div class=\"divider\"></div>\n                <div class=\"stat\">\n                    <span :class=\"['thi-badge', getTHIClass(barn.thi?.value)]\">\n                    THI {{ barn.thi?.value || '--' }}\n                    </span>\n                </div>\n                \n            </div>\n        </div>\n\n        <div v-for=\"loc in msg.payload.feedingLocations\" :key=\"loc.id\" class=\"mini-tile\">\n            <div class=\"tile-header\">\n                <span class=\"label\">{{ formatName(loc.id) }}</span>\n            </div>\n            <div class=\"tile-body flex-row\">\n                <div class=\"stat\">\n                    <span :class=\"['value', loc.value < 20 ? 'alert' : '']\">{{ Math.ceil(loc.value) }}%</span>\n                </div>\n                <v-progress-circular\n                    :model-value=\"loc.value\"\n                    :color=\"loc.value < 20 ? '#EF5350' : '#2E7D32'\"\n                    size=\"30\"\n                    width=\"4\"\n                    class=\"ml-auto\"\n                ></v-progress-circular>\n            </div>\n        </div>\n    </div>\n    <div v-else class=\"pa-4 text-grey\">Waiting for sensor data...</div>\n</template>\n\n<script>\nexport default {\n    methods: {\n        formatName(id) { return id ? id.replace(/_/g, ' ').toUpperCase() : 'N/A'; },\n        getTHIClass(val) {\n            if (!val) return 'none';\n            if (val > 72) return 'danger';\n            if (val > 68) return 'warning';\n            return 'safe';\n        }\n    }\n}\n</script>\n\n<style scoped>\n.status-grid { display: flex; flex-wrap: wrap; gap: 8px; width: 100%; }\n.mini-tile {\n    background: #fff;\n    border: 1px solid #e0e0e0;\n    border-radius: 6px;\n    padding: 8px 12px;\n    min-width: 160px;\n    flex: 1;\n    box-shadow: 0 1px 3px rgba(0,0,0,0.05);\n}\n.tile-header { display: flex; justify-space-between; align-center; margin-bottom: 4px; }\n.label { font-size: 13px; font-weight: 800; color: #757575; text-transform: uppercase; letter-spacing: 0.5px; }\n.tile-body { display: flex; align-items: baseline; }\n.flex-row { align-items: center; justify-content: space-between; }\n.stat { display: flex; align-items: baseline; gap: 2px; }\n.value { font-size: 24px; font-weight: 900; line-height: 1; color: #212121; }\n.alert { color: #EF5350 !important; }\n.small-value { font-size: 18px; font-weight: 900; color: #616161; }\n.unit { font-size: 10px; color: #4e4e4e; font-weight: bold; }\n.divider { width: 1px; height: 20px; background: #eee; margin: 0 12px; }\n.thi-badge { font-size: 13px; font-weight: 700; padding: 3px 3px; border-radius: 3px; }\n.safe { background: #E8F5E9; color: #2E7D32; }\n.warning { background: #FFF3E0; color: #E65100; }\n.danger { background: #FFEBEE; color: #C62828; }\n</style>",
+    "format": "<template>\n    <div v-if=\"msg.payload && msg.payload.barns && msg.payload.barns.length\" class=\"barn-list\">\n        <div v-for=\"barn in msg.payload.barns\" :key=\"barn.id\" class=\"barn-row\">\n            <div class=\"barn-name\">{{ formatName(barn.id) }}</div>\n            <div class=\"tile-grid\">\n\n                <div v-if=\"barn.temperature || barn.humidity || barn.thi\"\n                     :class=\"['mini-tile', isStale(barn.timestamp) ? 'stale' : '']\">\n                    <div class=\"tile-header\">\n                        <span class=\"tile-head\">Climate</span>\n                        <span class=\"age\">{{ age(barn.timestamp) }}</span>\n                    </div>\n                    <div class=\"stat-grid\">\n                        <div class=\"stat-col\">\n                            <span class=\"stat-label\">Temp</span>\n                            <span class=\"stat-value\">{{ barn.temperature?.value ?? '--' }}<span class=\"unit\"> \u00b0C</span></span>\n                        </div>\n                        <div class=\"stat-col\">\n                            <span class=\"stat-label\">Humidity</span>\n                            <span class=\"stat-value\">{{ barn.humidity?.value ?? '--' }}<span class=\"unit\"> %</span></span>\n                        </div>\n                        <div v-if=\"barn.thi?.value != null\" class=\"stat-col\">\n                            <span class=\"stat-label\">Heat index</span>\n                            <span :class=\"['thi-badge', thiClass(barn.thi.value)]\">\n                                {{ barn.thi.value }} \u00b7 {{ thiWord(barn.thi.value) }}\n                            </span>\n                        </div>\n                    </div>\n                </div>\n\n                <div v-for=\"loc in barn.locations\" :key=\"loc.id\"\n                     :class=\"['mini-tile', isStale(loc.timestamp) ? 'stale' : '']\">\n                    <div class=\"tile-header\">\n                        <span class=\"tile-head\">{{ formatName(loc.id) }}</span>\n                        <span class=\"age\">{{ age(loc.timestamp) }}</span>\n                    </div>\n                    <div class=\"loc-body\">\n                        <div class=\"stat-col\">\n                            <span class=\"stat-label\">Feed level</span>\n                            <span :class=\"['stat-value', isLowFeed(loc.value) ? 'alert' : '']\">\n                                {{ Math.ceil(loc.value) }}<span class=\"unit\"> %</span>\n                            </span>\n                        </div>\n                        <v-progress-circular\n                            :model-value=\"loc.value\"\n                            :color=\"isLowFeed(loc.value) ? '#EF5350' : '#2E7D32'\"\n                            size=\"30\"\n                            width=\"4\"\n                        ></v-progress-circular>\n                    </div>\n                </div>\n\n            </div>\n        </div>\n    </div>\n    <div v-else class=\"pa-4 text-grey\">Waiting for sensor data...</div>\n</template>\n\n<script>\nexport default {\n    methods: {\n        formatName(id) { return id ? id.replace(/_/g, ' ').toUpperCase() : 'N/A'; },\n        th() {\n            return this.msg?.payload?.thresholds || { thi_low: 72, thi_high: 80, feed_low: 10 };\n        },\n        thiClass(val) {\n            if (val == null) return 'safe';\n            if (val >= this.th().thi_high) return 'danger';\n            if (val >= this.th().thi_low) return 'warning';\n            return 'safe';\n        },\n        thiWord(val) {\n            if (val == null) return '';\n            if (val >= this.th().thi_high) return 'severe';\n            if (val >= this.th().thi_low) return 'heat stress';\n            return 'ok';\n        },\n        isLowFeed(v) { return v != null && v < this.th().feed_low; },\n        ageMin(ts) {\n            if (!ts) return null;\n            return Math.max(0, Math.round((Date.now() - new Date(ts).getTime()) / 60000));\n        },\n        age(ts) {\n            const m = this.ageMin(ts);\n            if (m === null) return 'no data';\n            if (m < 60) return `${m} min`;\n            const h = Math.floor(m / 60);\n            if (h < 24) return `${h} h`;\n            return `${Math.floor(h / 24)} d`;\n        },\n        isStale(ts) {\n            const m = this.ageMin(ts);\n            return m === null || m > 30;  // matches the 30-min cloud sync cadence\n        }\n    }\n}\n</script>\n\n<style scoped>\n.barn-list { display: flex; flex-direction: column; gap: 12px; width: 100%; }\n.barn-name {\n    font-size: 13px; font-weight: 800; color: #757575;\n    text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px;\n}\n.tile-grid { display: flex; flex-wrap: wrap; gap: 8px; }\n.mini-tile {\n    background: #fff; border: 1px solid #e0e0e0; border-radius: 6px;\n    padding: 8px 12px; flex: 1 1 150px; max-width: 280px; min-width: 0;\n    box-shadow: 0 1px 3px rgba(0,0,0,0.05);\n}\n.stale { opacity: 0.55; background: #fafafa; }\n.tile-header {\n    display: flex; justify-content: space-between; align-items: baseline;\n    margin-bottom: 6px;\n}\n.tile-head {\n    font-size: 11px; font-weight: 700; color: #757575;\n    text-transform: uppercase; letter-spacing: 0.5px;\n    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;\n}\n.age { font-size: 10px; color: #9e9e9e; white-space: nowrap; margin-left: 8px; }\n.stat-grid { display: flex; gap: 14px; flex-wrap: wrap; }\n.stat-col { display: flex; flex-direction: column; gap: 2px; }\n.stat-label {\n    font-size: 10px; color: #9e9e9e;\n    text-transform: uppercase; letter-spacing: 0.5px;\n}\n.stat-value { font-size: 19px; font-weight: 900; line-height: 1.1; color: #212121; }\n.unit { font-size: 11px; color: #4e4e4e; font-weight: bold; }\n.alert { color: #EF5350 !important; }\n.thi-badge {\n    font-size: 13px; font-weight: 700; padding: 2px 6px;\n    border-radius: 4px; white-space: nowrap; align-self: flex-start;\n    margin-top: 2px;\n}\n.loc-body { display: flex; align-items: center; justify-content: space-between; gap: 8px; }\n.safe { background: #E8F5E9; color: #2E7D32; }\n.warning { background: #FFF3E0; color: #E65100; }\n.danger { background: #FFEBEE; color: #C62828; }\n</style>",
     "storeOutMessages": true,
     "passthru": true,
     "resendOnRefresh": true,
@@ -2880,7 +2867,7 @@
     "z": "7d02b5732337b943",
     "g": "aa9cba082b1da489",
     "name": "Query climate data with hourly average",
-    "func": "msg.topic = `\nSELECT \n    barn_id,\n    strftime('%Y-%m-%d %H:00:00', timestamp) as hour_bucket,\n    AVG(temperature) as temperature,\n    AVG(humidity) as humidity,\n    AVG(thi) as thi\nFROM measurements\nWHERE reading_type = 'climate'\nAND datetime(timestamp) < datetime('now', '-30 days')\nGROUP BY barn_id, hour_bucket;\n`;\nreturn msg;",
+    "func": "msg.topic = `\nSELECT \n    barn_id,\n    strftime('%Y-%m-%d %H:00:00', timestamp) as hour_bucket,\n    AVG(temperature) as temperature,\n    AVG(humidity) as humidity,\n    AVG(thi) as thi\nFROM measurements\nWHERE reading_type = 'climate'\nAND datetime(timestamp) < datetime('now', '-30 days')\nAND synced_to_cloud = 1\nGROUP BY barn_id, hour_bucket;\n`;\nreturn msg;",
     "outputs": 1,
     "timeout": 0,
     "noerr": 0,
@@ -2918,7 +2905,7 @@
     "z": "7d02b5732337b943",
     "g": "aa9cba082b1da489",
     "name": "Format climate csv",
-    "func": "const rows = msg.payload;\nif (!rows || rows.length === 0) return null;\n\nlet csv = \"\";\n\nrows.forEach(r => {\n    csv += `${r.barn_id},${r.hour_bucket},${r.temperature},${r.humidity},${r.thi}\\n`;\n});\n\nmsg.filename = flow.get(\"climateFile\");\nmsg.payload = csv;\n\nreturn msg;",
+    "func": "const rows = msg.payload;\n\n// Nothing to archive \u2014 pass through with empty content so the\n// rest of the chain (feed archive, delete, vacuum) still runs\nif (!rows || rows.length === 0) {\n    msg.payload = \"\";\n    msg.filename = flow.get(\"climateFile\");\n    return msg;\n}\n\nlet csv = \"\";\n\nrows.forEach(r => {\n    csv += `${r.barn_id},${r.hour_bucket},${r.temperature},${r.humidity},${r.thi}\\n`;\n});\n\nmsg.filename = flow.get(\"climateFile\");\nmsg.payload = csv;\n\nreturn msg;",
     "outputs": 1,
     "timeout": 0,
     "noerr": 0,
@@ -2959,7 +2946,7 @@
     "z": "7d02b5732337b943",
     "g": "aa9cba082b1da489",
     "name": "Query feed data with hourly average",
-    "func": "msg.topic = `\nSELECT \n    feeding_location_id,\n    strftime('%Y-%m-%d %H:00:00', timestamp) as hour_bucket,\n    AVG(value) as avg_value,\n    MIN(value) as min_value,\n    MAX(value) as max_value\nFROM measurements\nWHERE reading_type = 'feed_level_percentage'\nAND datetime(timestamp) < datetime('now', '-30 days')\nGROUP BY feeding_location_id, hour_bucket;\n`;\nreturn msg;",
+    "func": "msg.topic = `\nSELECT \n    feeding_location_id,\n    strftime('%Y-%m-%d %H:00:00', timestamp) as hour_bucket,\n    AVG(value) as avg_value,\n    MIN(value) as min_value,\n    MAX(value) as max_value\nFROM measurements\nWHERE reading_type = 'feed_level_percentage'\nAND datetime(timestamp) < datetime('now', '-30 days')\nAND synced_to_cloud = 1\nGROUP BY feeding_location_id, hour_bucket;\n`;\nreturn msg;",
     "outputs": 1,
     "timeout": 0,
     "noerr": 0,
@@ -2997,7 +2984,7 @@
     "z": "7d02b5732337b943",
     "g": "aa9cba082b1da489",
     "name": "Format feed csv",
-    "func": "const rows = msg.payload;\nif (!rows || rows.length === 0) return null;\n\nlet csv = \"\";\n\nrows.forEach(r => {\n    csv += `${r.feeding_location_id},${r.hour_bucket},${r.avg_value},${r.min_value},${r.max_value}\\n`;\n});\n\nmsg.filename = flow.get(\"feedFile\");\nmsg.payload = csv;\n\nreturn msg;",
+    "func": "const rows = msg.payload;\n\n// Nothing to archive \u2014 pass through with empty content so the\n// delete + vacuum steps still run\nif (!rows || rows.length === 0) {\n    msg.payload = \"\";\n    msg.filename = flow.get(\"feedFile\");\n    return msg;\n}\n\nlet csv = \"\";\n\nrows.forEach(r => {\n    csv += `${r.feeding_location_id},${r.hour_bucket},${r.avg_value},${r.min_value},${r.max_value}\\n`;\n});\n\nmsg.filename = flow.get(\"feedFile\");\nmsg.payload = csv;\n\nreturn msg;",
     "outputs": 1,
     "timeout": 0,
     "noerr": 0,
@@ -3068,7 +3055,7 @@
     "z": "7d02b5732337b943",
     "g": "aa9cba082b1da489",
     "name": "Delete old values",
-    "func": "msg.topic = `\nDELETE FROM measurements\nWHERE datetime(timestamp) < datetime('now', '-30 days');\n`;\nreturn msg;",
+    "func": "msg.topic = `\nDELETE FROM measurements\nWHERE datetime(timestamp) < datetime('now', '-30 days')\nAND synced_to_cloud = 1;\n`;\nreturn msg;",
     "outputs": 1,
     "timeout": 0,
     "noerr": 0,
@@ -3262,7 +3249,7 @@
     "z": "1050546068cbb984",
     "g": "faea0abdd619453d",
     "name": "Alert detection",
-    "func": "const readings = msg.payload;\nconst data = global.get(\"alertThresholds\")?.data || {};\nconst thresholds = { ...(data.thresholds || {}), ...(data.overrides || {}) };\nconst alerts = [];\n\n// --- Read thresholds (fall back to safe defaults) ---\nconst THI_LOW        = thresholds.heat_stress_thi_threshold   || 72;\nconst THI_HIGH       = thresholds.severe_heat_thi_threshold    || 80;\nconst DURATION_LOW   = (thresholds.heat_stress_duration_minutes  || 240) * 60 * 1000;\nconst DURATION_HIGH  = (thresholds.severe_heat_duration_minutes  || 360) * 60 * 1000;\nconst COOLDOWN_MS    = (thresholds.alert_cooldown_hours          || 6)   * 60 * 60 * 1000;\nconst FEED_LOW_PCT   = thresholds.low_feed_percent               || 10;\nconst FEED_LOW_DURATION_MS = 90* 60 * 1000; // 90min\n// --- Load state ---\nconst thiOnset       = global.get(\"thiOnsetTimes\")    || {};\nconst severeOnset    = global.get(\"severeThiOnsetTimes\") || {};\nconst lastFired      = global.get(\"lastAlertFired\")   || {};\nconst feedLowOnset  = global.get(\"feedLowOnsetTimes\") || {};\n\nconst now = Date.now();\n\nfunction cooldownOk(key) {\n    if (!lastFired[key]) return true;\n    return (now - new Date(lastFired[key]).getTime()) >= COOLDOWN_MS;\n}\n\nfunction fireAlert(key, alert) {\n    lastFired[key] = new Date().toISOString();\n    alerts.push(alert);\n}\n\nreadings.forEach(row => {\n\n    // === HEAT STRESS ===\n    if (row.reading_type === \"climate\" && row.thi != null) {\n        const barnId = row.barn_id;\n\n        // -- Severe (high) --\n        if (row.thi >= THI_HIGH) {\n            if (!severeOnset[barnId]) severeOnset[barnId] = new Date().toISOString();\n            const elapsed = now - new Date(severeOnset[barnId]).getTime();\n            if (elapsed >= DURATION_HIGH && cooldownOk(`severe_heat:${barnId}`)) {\n                fireAlert(`severe_heat:${barnId}`, {\n                    severity: \"high\",\n                    type: \"CLIMATE\",\n                    message: `SEVERE HEAT STRESS: Barn ${barnId} \u2014 THI=${row.thi} for ${Math.round(elapsed/60000)} min`,\n                    source: barnId\n                });\n            }\n        } else {\n            severeOnset[barnId] = null;\n        }\n\n        // -- Mild (low) -- (suppressed while severe is active)\n        if (row.thi >= THI_LOW && row.thi < THI_HIGH) {\n            if (!thiOnset[barnId]) thiOnset[barnId] = new Date().toISOString();\n            const elapsed = now - new Date(thiOnset[barnId]).getTime();\n            if (elapsed >= DURATION_LOW && cooldownOk(`heat_stress:${barnId}`)) {\n                fireAlert(`heat_stress:${barnId}`, {\n                    severity: \"low\",\n                    type: \"CLIMATE\",\n                    message: `HEAT STRESS: Barn ${barnId} \u2014 THI=${row.thi} for ${Math.round(elapsed/60000)} min`,\n                    source: barnId\n                });\n            }\n        } else {\n            thiOnset[barnId] = null;\n        }\n    }\n\n    // === LOW FEED ===\n    if (row.reading_type === \"feed_level_percentage\" && row.value != null) {\n        const loc = row.feeding_location_id || row.barn_id;\n\n        if (row.value < FEED_LOW_PCT) {\n            if (!feedLowOnset[loc]) feedLowOnset[loc] = new Date().toISOString();\n            const elapsed = now - new Date(feedLowOnset[loc]).getTime();\n\n            if (elapsed >= FEED_LOW_DURATION_MS && cooldownOk(`low_feed:${loc}`)) {\n                fireAlert(`low_feed:${loc}`, {\n                    severity: \"high\",\n                    type: \"FEED\",\n                    message: `LOW FEED: ${loc} \u2014 level at ${Math.round(row.value)}% for ${Math.round(elapsed/60000)} min`,\n                    source: loc\n                });\n            }\n        } else {\n            feedLowOnset[loc] = null; // Cleared when feed rises back above threshold\n        }\n    }\n});\n\n// --- Save state ---\nglobal.set(\"thiOnsetTimes\",      thiOnset);\nglobal.set(\"severeThiOnsetTimes\", severeOnset);\nglobal.set(\"lastAlertFired\",     lastFired);\nglobal.set(\"feedLowOnsetTimes\", feedLowOnset);\n\nnode.warn(`Alert sweep: ${alerts.length} alert(s) fired`);\nreturn { payload: alerts };",
+    "func": "const readings = msg.payload;\nconst data = global.get(\"alertThresholds\")?.data || {};\nconst thresholds = { ...(data.thresholds || {}), ...(data.overrides || {}) };\nconst alerts = [];\n\n// --- Read thresholds (fall back to safe defaults) ---\nconst THI_LOW        = thresholds.heat_stress_thi_threshold   || 72;\nconst THI_HIGH       = thresholds.severe_heat_thi_threshold    || 80;\nconst DURATION_LOW   = (thresholds.heat_stress_duration_minutes  || 240) * 60 * 1000;\nconst DURATION_HIGH  = (thresholds.severe_heat_duration_minutes  || 360) * 60 * 1000;\nconst COOLDOWN_MS    = (thresholds.alert_cooldown_hours          || 6)   * 60 * 60 * 1000;\nconst FEED_LOW_PCT   = thresholds.low_feed_percent               || 10;\nconst FEED_LOW_DURATION_MS = 90* 60 * 1000; // 90min\n// --- Load state ---\nconst thiOnset       = global.get(\"thiOnsetTimes\")    || {};\nconst severeOnset    = global.get(\"severeThiOnsetTimes\") || {};\nconst lastFired      = global.get(\"lastAlertFired\")   || {};\nconst feedLowOnset  = global.get(\"feedLowOnsetTimes\") || {};\n\nconst now = Date.now();\n\nfunction cooldownOk(key) {\n    if (!lastFired[key]) return true;\n    return (now - new Date(lastFired[key]).getTime()) >= COOLDOWN_MS;\n}\n\nfunction fireAlert(key, alert) {\n    lastFired[key] = new Date().toISOString();\n    alerts.push(alert);\n}\n\nreadings.forEach(row => {\n\n    // === HEAT STRESS ===\n    if (row.reading_type === \"climate\" && row.thi != null) {\n        const barnId = row.barn_id;\n\n        // -- Severe (high) --\n        if (row.thi >= THI_HIGH) {\n            if (!severeOnset[barnId]) severeOnset[barnId] = new Date().toISOString();\n            const elapsed = now - new Date(severeOnset[barnId]).getTime();\n            if (elapsed >= DURATION_HIGH && cooldownOk(`severe_heat:${barnId}`)) {\n                fireAlert(`severe_heat:${barnId}`, {\n                    severity: \"high\",\n                    type: \"CLIMATE\",\n                    message: `SEVERE HEAT STRESS: Barn ${barnId} \u2014 THI=${row.thi} for ${Math.round(elapsed/60000)} min`,\n                    source: barnId\n                });\n            }\n        } else {\n            severeOnset[barnId] = null;\n        }\n\n        // -- Mild (low) --\n        if (row.thi >= THI_LOW) {\n            if (!thiOnset[barnId]) thiOnset[barnId] = new Date().toISOString();\n            const elapsed = now - new Date(thiOnset[barnId]).getTime();\n            if (elapsed >= DURATION_LOW && cooldownOk(`heat_stress:${barnId}`)) {\n                fireAlert(`heat_stress:${barnId}`, {\n                    severity: \"low\",\n                    type: \"CLIMATE\",\n                    message: `HEAT STRESS: Barn ${barnId} \u2014 THI=${row.thi} for ${Math.round(elapsed/60000)} min`,\n                    source: barnId\n                });\n            }\n        } else {\n            thiOnset[barnId] = null;\n        }\n    }\n\n    // === LOW FEED ===\n    if (row.reading_type === \"feed_level_percentage\" && row.value != null) {\n        const loc = row.feeding_location_id || row.barn_id;\n\n        if (row.value < FEED_LOW_PCT) {\n            if (!feedLowOnset[loc]) feedLowOnset[loc] = new Date().toISOString();\n            const elapsed = now - new Date(feedLowOnset[loc]).getTime();\n\n            if (elapsed >= FEED_LOW_DURATION_MS && cooldownOk(`low_feed:${loc}`)) {\n                fireAlert(`low_feed:${loc}`, {\n                    severity: \"high\",\n                    type: \"FEED\",\n                    message: `LOW FEED: ${loc} \u2014 level at ${Math.round(row.value)}% for ${Math.round(elapsed/60000)} min`,\n                    source: loc\n                });\n            }\n        } else {\n            feedLowOnset[loc] = null; // Cleared when feed rises back above threshold\n        }\n    }\n});\n\n// --- Save state ---\nglobal.set(\"thiOnsetTimes\",      thiOnset);\nglobal.set(\"severeThiOnsetTimes\", severeOnset);\nglobal.set(\"lastAlertFired\",     lastFired);\nglobal.set(\"feedLowOnsetTimes\", feedLowOnset);\n\nnode.warn(`Alert sweep: ${alerts.length} alert(s) fired`);\nreturn { payload: alerts };",
     "outputs": 1,
     "timeout": 0,
     "noerr": 0,
@@ -3614,7 +3601,7 @@
     "type": "function",
     "z": "df972e3ad308926d",
     "name": "Get next alert",
-    "func": "let queue = global.get(\"alertQueue\") || [];\n\nif (queue.length === 0) return null;\n\nif (flow.get(\"sending\")) return null;\n\nflow.set(\"sending\", true);\n\nmsg.payload = queue[0];\n\nreturn msg;",
+    "func": "let queue = global.get(\"alertQueue\") || [];\n\nif (queue.length === 0) {\n    flow.set(\"sendingSince\", null);\n    return null;\n}\n\nconst SEND_TIMEOUT_MS = 2 * 60 * 1000;\nconst sendingSince = flow.get(\"sendingSince\");\n\nif (sendingSince) {\n    // A send is (or was) in flight\n    if (Date.now() - sendingSince < SEND_TIMEOUT_MS) return null;\n\n    // Watchdog: previous send never reported back (serial died mid-exchange).\n    // Count it as a failed attempt so a broken alert can't retry forever.\n    const stuck = queue[0];\n    stuck.retry = (stuck.retry || 0) + 1;\n    node.warn(`SMS send timed out (attempt ${stuck.retry})`);\n\n    if (stuck.retry >= 5) {\n        node.error(\"Alert failed after 5 attempts, dropping\");\n        queue.shift();\n    }\n    global.set(\"alertQueue\", queue);\n\n    if (queue.length === 0) {\n        flow.set(\"sendingSince\", null);\n        return null;\n    }\n}\n\nflow.set(\"sendingSince\", Date.now());\nmsg.payload = queue[0];\nreturn msg;",
     "outputs": 1,
     "timeout": 0,
     "noerr": 0,
@@ -3692,7 +3679,7 @@
     "type": "function",
     "z": "df972e3ad308926d",
     "name": "Retry or remove from queue",
-    "func": "let queue = global.get(\"alertQueue\") || [];\nlet alert = queue[0];\n\nif (!alert) {\n    flow.set(\"sending\", false);\n    return null;\n}\n\n// SUCCESS\nif (msg.send_success === true) {\n    node.warn(\"SMS sent to \" + msg.sms_number);\n    let queue = global.get(\"alertQueue\") || [];\n    queue.shift();\n    global.set(\"alertQueue\", queue);\n    flow.set(\"sending\", false);\n    return null;\n}\n\n// FAILURE\nalert.retry = alert.retry || 0;\nalert.retry++;\n\nif (alert.retry >= 5) {\n\n    node.error(\"Alert failed after 5 retries, dropping\");\n\n    queue.shift();\n    global.set(\"alertQueue\", queue);\n\n    flow.set(\"sending\", false);\n\n    return null;\n}\n\nnode.warn(\"Retrying alert attempt: \" + alert.retry);\n\nglobal.set(\"alertQueue\", queue);\n\n// allow next retry\nflow.set(\"sending\", false);\n\nreturn null;",
+    "func": "let queue = global.get(\"alertQueue\") || [];\nlet alert = queue[0];\n\nif (!alert) {\n    flow.set(\"sendingSince\", null);\n    return null;\n}\n\n// SUCCESS\nif (msg.send_success === true) {\n    node.warn(\"SMS sent to \" + msg.sms_number);\n    queue.shift();\n    global.set(\"alertQueue\", queue);\n    flow.set(\"sendingSince\", null);\n    return null;\n}\n\n// FAILURE \u2014 modem responded but with an error\nalert.retry = (alert.retry || 0) + 1;\n\nif (alert.retry >= 5) {\n    node.error(\"Alert failed after 5 retries, dropping\");\n    queue.shift();\n} else {\n    node.warn(\"Retrying alert, attempt: \" + alert.retry);\n}\n\nglobal.set(\"alertQueue\", queue);\nflow.set(\"sendingSince\", null);\nreturn null;",
     "outputs": 1,
     "timeout": 0,
     "noerr": 0,
@@ -3735,7 +3722,7 @@
     "type": "function",
     "z": "df972e3ad308926d",
     "name": "Save to GUI alerts",
-    "func": "let guiHistory = global.get(\"guiAlertHistory\") || [];\n\nconst newEntry = {\n    Time: new Date().toLocaleTimeString(),\n    Source: msg.payload.source,\n    Message: msg.payload.message,\n    Level: msg.payload.severity.toUpperCase()\n};\n\nguiHistory.unshift(newEntry);\nif (guiHistory.length > 20) guiHistory.pop();\n\nglobal.set(\"guiAlertHistory\", guiHistory);\nmsg.payload = guiHistory; // Send full history to UI Table\nreturn msg;",
+    "func": "let guiHistory = global.get(\"guiAlertHistory\") || [];\n\nconst now = new Date();\nconst pad = n => String(n).padStart(2, '0');\n\nconst newEntry = {\n    Time: `${now.getDate()}.${now.getMonth() + 1}. ${pad(now.getHours())}:${pad(now.getMinutes())}`,\n    Source: msg.payload.source,\n    Message: msg.payload.message,\n    Level: msg.payload.severity.toUpperCase()\n};\n\nguiHistory.unshift(newEntry);\nif (guiHistory.length > 20) guiHistory.pop();\n\nglobal.set(\"guiAlertHistory\", guiHistory);\nmsg.payload = guiHistory; // Send full history to UI Table\nreturn msg;",
     "outputs": 1,
     "timeout": 0,
     "noerr": 0,
@@ -3744,6 +3731,187 @@
     "libs": [],
     "x": 470,
     "y": 180,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "30fa843cb7a3c04d",
+    "type": "ui-group",
+    "name": "Raw serial",
+    "page": "90c03f37e4eeda33",
+    "width": 6,
+    "height": 1,
+    "order": 5,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default"
+  },
+  {
+    "id": "bfc0d894fbd2ff9e",
+    "type": "function",
+    "z": "96e7d7ac08beabfe",
+    "name": "Parse sensor data",
+    "func": "// Get the lookup table\nconst sensorLookup = global.get(\"sensorLookup\") || {};\n\n// Parse the incoming message\n// Format: \"SensorID: 1 DISTANCE=6016 [mm]\"\nconst message = msg.payload;\n\nconst sensorMatch = message.match(/SensorID:\\s*(\\d+)\\s+(\\w+)=(-?[\\d.]+)\\s*\\[([^\\]]+)\\]/);\n\nif (!sensorMatch) {\n    node.warn(\"Could not parse message: \" + message);\n    return null;\n}\n\nconst sensorId = parseInt(sensorMatch[1]);\nconst measurementType = sensorMatch[2]; // DISTANCE, TEMPERATURE, HUMIDITY\nconst value = parseFloat(sensorMatch[3]);\nconst unit = sensorMatch[4];\n\nconst sensorInfo = sensorLookup[sensorId];\n\nif (!sensorInfo) {\n    node.warn(`Unknown sensor ID: ${sensorId}`);\n    return null;\n}\n\n// Ignored sensors: drop everything\nif (sensorInfo.enabled === false) {\n    return null;\n}\n\n// Barn ID is mandatory for any reading\nif (!sensorInfo.barn_id) {\n    node.warn(`Sensor ${sensorId} has no barn_id configured, dropping reading`);\n    return null;\n}\n\n// Feed capability = feeding location configured\nconst feedingLocation = (sensorInfo.feeding_location_id && sensorInfo.feeding_location_id !== \"none\")\n    ? sensorInfo.feeding_location_id\n    : null;\n\nif (measurementType === \"DISTANCE\") {\n    if (!feedingLocation) {\n        // Climate-only sensor sent a distance reading \u2014 ignore\n        return null;\n    }\n\n    const full = Number(sensorInfo.distance_sensor_full_mm);\n    const empty = Number(sensorInfo.distance_sensor_empty_mm);\n\n    if (!full || !empty || empty <= full) {\n        node.warn(`Sensor ${sensorId}: invalid calibration (full=${full}, empty=${empty}), dropping distance reading`);\n        return null;\n    }\n\n    const span = empty - full;\n    const margin = span * 0.20;\n    const lowerLimit = full - margin;\n    const upperLimit = empty + margin;\n\n    // Out-of-bounds check [Cow distance]\n    if (value < lowerLimit || value > upperLimit) {\n        node.warn(`Discarding extreme outlier: ${value}mm is outside range [${lowerLimit} - ${upperLimit}]`);\n        return null;\n    }\n}\n\nif (measurementType === \"TEMPERATURE\") {\n    if (value < -40 || value > 50) { return null; }\n}\nif (measurementType === \"HUMIDITY\") {\n    if (value < 0 || value > 100) { return null; }\n}\n\n// Build output message\nmsg.payload = {\n    sensor_id: sensorId,\n    measurement_type: measurementType.toLowerCase(),\n    value: value,\n    unit: unit,\n    barn_id: sensorInfo.barn_id,\n    timestamp: new Date().toISOString()\n};\n\n// Calibration + location only travel with distance readings\nif (measurementType === \"DISTANCE\") {\n    msg.payload.feeding_location_id = feedingLocation;\n    msg.payload.distance_sensor_full_mm = Number(sensorInfo.distance_sensor_full_mm);\n    msg.payload.distance_sensor_empty_mm = Number(sensorInfo.distance_sensor_empty_mm);\n}\n\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 430,
+    "y": 260,
+    "wires": [
+      [
+        "5a9089e522cd49dd",
+        "be05d28185991fac",
+        "8b5c1bad659e54d7"
+      ]
+    ]
+  },
+  {
+    "id": "3c4a9d9ae1337c39",
+    "type": "link out",
+    "z": "96e7d7ac08beabfe",
+    "name": "Send raw serial to GUI",
+    "mode": "link",
+    "links": [
+      "e536f07c94ed9046"
+    ],
+    "x": 375,
+    "y": 320,
+    "wires": []
+  },
+  {
+    "id": "8821fe74f105a102",
+    "type": "function",
+    "z": "f49bea20d6043a60",
+    "g": "c20ca3cf2710bf43",
+    "name": "Update sensor mapping",
+    "func": "let sensorLookup = global.get(\"sensorLookup\") || {};\n\nconst sensorId = msg.payload.sensor_id;\nconst barnId = String(msg.payload.barn_id || \"\").trim();\nlet feedingLocation = String(msg.payload.feeding_location_id || \"\").trim();\nconst enabled = msg.payload.enabled === true;\n\nif (!sensorId) {\n    msg.payload = \"Not saved: sensor ID missing\";\n    return msg;\n}\n\nif (!barnId) {\n    msg.payload = \"Not saved: barn ID is required\";\n    return msg;\n}\n\n// \"none\" is legacy \u2014 treat as no feeding location\nif (feedingLocation === \"none\") feedingLocation = \"\";\n\nlet full = \"\";\nlet empty = \"\";\n\nif (feedingLocation) {\n    // Feed capability: calibration is mandatory and must make sense\n    full = Number(msg.payload.distance_sensor_full_mm);\n    empty = Number(msg.payload.distance_sensor_empty_mm);\n\n    if (!full || !empty || empty <= full) {\n        msg.payload = \"Not saved: feed sensor needs calibration with empty > full\";\n        return msg;\n    }\n}\n\nsensorLookup[sensorId] = {\n    barn_id: barnId,\n    feeding_location_id: feedingLocation,\n    distance_sensor_full_mm: full,\n    distance_sensor_empty_mm: empty,\n    enabled: enabled\n};\n\nglobal.set(\"sensorLookup\", sensorLookup);\n\nmsg.payload = `Sensor ${sensorId} saved` + (enabled ? \"\" : \" (ignored)\");\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 1450,
+    "y": 640,
+    "wires": [
+      [
+        "f0ad9f7187d9812f",
+        "fba27026dd9d58ab"
+      ]
+    ]
+  },
+  {
+    "id": "e536f07c94ed9046",
+    "type": "link in",
+    "z": "f49bea20d6043a60",
+    "g": "c20ca3cf2710bf43",
+    "name": "link in 2",
+    "links": [
+      "3c4a9d9ae1337c39"
+    ],
+    "x": 195,
+    "y": 880,
+    "wires": [
+      [
+        "46e469a72b93bb47"
+      ]
+    ]
+  },
+  {
+    "id": "46e469a72b93bb47",
+    "type": "function",
+    "z": "f49bea20d6043a60",
+    "g": "c20ca3cf2710bf43",
+    "name": "Capture raw serial",
+    "func": "// Store the last 30 raw lines exactly as they arrive on the serial port\nlet rawLines = flow.get(\"rawLineHistory\") || [];\n\nconst now = new Date();\nconst timeString = now.toLocaleTimeString('en-GB', {\n    hour: '2-digit',\n    minute: '2-digit',\n    second: '2-digit'\n});\n\nconst line = typeof msg.payload === 'string' ? msg.payload.trim() : JSON.stringify(msg.payload);\nif (!line) return null;\n\nrawLines.unshift({ time: timeString, raw: line });\n\nif (rawLines.length > 30) {\n    rawLines = rawLines.slice(0, 30);\n}\n\nflow.set(\"rawLineHistory\", rawLines);\n\n// Don't pass through\nreturn null;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 350,
+    "y": 880,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "8156c0a52e3455e8",
+    "type": "function",
+    "z": "f49bea20d6043a60",
+    "g": "c20ca3cf2710bf43",
+    "name": "Get serial history",
+    "func": "let rawLines = flow.get(\"rawLineHistory\") || [];\n\nif (rawLines.length === 0) {\n    msg.payload = [{ time: \"--:--:--\", raw: \"No data yet...\" }];\n} else {\n    msg.payload = rawLines;\n}\n\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 410,
+    "y": 1020,
+    "wires": [
+      [
+        "a08e81540dd01992"
+      ]
+    ]
+  },
+  {
+    "id": "a08e81540dd01992",
+    "type": "ui-table",
+    "z": "f49bea20d6043a60",
+    "g": "c20ca3cf2710bf43",
+    "group": "30fa843cb7a3c04d",
+    "name": "",
+    "label": "",
+    "order": 1,
+    "width": "0",
+    "height": "0",
+    "maxrows": "30",
+    "passthru": false,
+    "autocols": true,
+    "showSearch": true,
+    "deselect": true,
+    "selectionType": "none",
+    "columns": [],
+    "mobileBreakpoint": "sm",
+    "mobileBreakpointType": "defaults",
+    "action": "replace",
+    "className": "",
+    "x": 610,
+    "y": 1020,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "5ca3a9980a75fd4d",
+    "type": "ui-template",
+    "z": "f49bea20d6043a60",
+    "g": "c20ca3cf2710bf43",
+    "group": "30fa843cb7a3c04d",
+    "page": "",
+    "ui": "",
+    "name": "Collapsible - Raw serial",
+    "order": 2,
+    "width": 0,
+    "height": 0,
+    "head": "",
+    "format": "<template>\n  <Teleport v-if=\"mounted\" :to=\"target\">\n    <div class=\"collapsible-chevron\" @click=\"toggle\">\n      <v-icon>{{ icon }}</v-icon>\n    </div>\n  </Teleport>\n</template>\n\n<script>\nexport default {\n  data() {\n    return {\n      mounted: false,\n      target: '',\n      icon: 'mdi-menu-down',\n      collapsed: true\n    }\n  },\n  mounted() {\n    this.target = `#nrdb-ui-group-${this.props.group} .v-card-item`\n    this.mounted = true\n    this.initState()\n  },\n  methods: {\n    initState() {\n      const card = document.querySelector(`#nrdb-ui-group-${this.props.group} .v-card`)\n      if (card) card.classList.toggle('collapsed', this.collapsed)\n    },\n    toggle() {\n      const card = document.querySelector(`#nrdb-ui-group-${this.props.group} .v-card`)\n      if (!card) return\n      this.collapsed = !this.collapsed\n      this.icon = this.collapsed ? 'mdi-menu-down' : 'mdi-menu-up'\n      card.classList.toggle('collapsed', this.collapsed)\n    }\n  }\n}\n</script>\n\n<style>\n.collapsed .v-card-text,\n.collapsed .nr-dashboard-ui-table {\n  display: none !important;\n}\n.collapsible-chevron {\n  cursor: pointer;\n  margin-left: auto;\n  padding-right: 12px;\n}\n.v-card-item { user-select: none; }\n</style>",
+    "storeOutMessages": true,
+    "passthru": true,
+    "resendOnRefresh": true,
+    "templateScope": "local",
+    "className": "",
+    "x": 1430,
+    "y": 720,
     "wires": [
       []
     ]
