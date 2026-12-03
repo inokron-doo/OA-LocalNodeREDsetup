@@ -44,6 +44,12 @@ Raspberry Pi 4B — Node-RED
 
 ---
 
+## Cloud version
+
+The folder [`cloud-version/`](cloud-version/README.md) holds the on-farm software of the cloud version of the SFS: a forwarder for a Raspberry Pi Zero W that sends each 5-minute value straight to the cloud, with no local store, dashboard or SMS. Sensors, concentrator and cloud are shared with the mixed version described above.
+
+---
+
 ## Signal processing
 
 This repository contains stub implementations of the buffer averaging and feed level transform nodes. The stubs are functionally correct (simple mean, linear mapping) and produce valid output — replace them with your own outlier-rejection and volume-curve algorithms as needed.

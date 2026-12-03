@@ -1,0 +1,386 @@
+[
+  {
+    "id": "8c5b5fc287d7833d",
+    "type": "tab",
+    "label": "Cloud forwarder",
+    "disabled": false,
+    "info": "Cloud version of the SFS edge device: ingestion + 5-min averaging + direct send to IoT Hub, no local store.",
+    "env": []
+  },
+  {
+    "id": "597b2a4804a54ce1",
+    "type": "comment",
+    "z": "8c5b5fc287d7833d",
+    "name": "Cloud version: what this flow does",
+    "info": "Cloud version of the SFS edge device (Raspberry Pi Zero W).\n\nKeeps: serial input from the concentrator, parsing, 5-min averaging, distance to feed level, THI.\nSends: each averaged 5-min value to Azure IoT Hub as its own message, right away (fire and forget).\nDrops (compared with the mixed version): local SQLite store, local dashboard, alarm detection,\nSMS, monthly archives, re-sending after an outage. Alarms run in the cloud.\n\nSensor mapping: $SFS_DATA_DIR/sensor_lookup.json (see cloud-version/README.md).",
+    "x": 180,
+    "y": 40,
+    "wires": []
+  },
+  {
+    "id": "ddbdd36b50f13da3",
+    "type": "inject",
+    "z": "8c5b5fc287d7833d",
+    "name": "Load sensor mapping at start",
+    "props": [],
+    "repeat": "",
+    "crontab": "",
+    "once": true,
+    "onceDelay": 0.1,
+    "topic": "",
+    "x": 190,
+    "y": 100,
+    "wires": [
+      [
+        "941c2bf4218e5543"
+      ]
+    ]
+  },
+  {
+    "id": "941c2bf4218e5543",
+    "type": "function",
+    "z": "8c5b5fc287d7833d",
+    "name": "Sensor mapping file path",
+    "func": "// The cloud version has no dashboard: the sensor mapping is a JSON file next to the data,\n// $SFS_DATA_DIR/sensor_lookup.json, edited over SSH. Same structure as the mixed version's\n// global \"sensorLookup\": { \"<sensorId>\": { barn_id, feeding_location_id, distance_sensor_full_mm,\n// distance_sensor_empty_mm, enabled } }. Sensors with no feeding_location_id are climate-only.\nconst FILE_NAME = \"sensor_lookup.json\";\nconst dir = env.get(\"SFS_DATA_DIR\");\nif (!dir) {\n    node.error(\"SFS_DATA_DIR not set: no sensor mapping loaded, all readings will be dropped\");\n    return null;\n}\nmsg.filename = `${dir.replace(/\\/$/, \"\")}/${FILE_NAME}`;\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 430,
+    "y": 100,
+    "wires": [
+      [
+        "d0a623193e664895"
+      ]
+    ]
+  },
+  {
+    "id": "d0a623193e664895",
+    "type": "file in",
+    "z": "8c5b5fc287d7833d",
+    "name": "Read sensor_lookup.json",
+    "filename": "filename",
+    "filenameType": "msg",
+    "format": "utf8",
+    "chunk": false,
+    "sendError": false,
+    "encoding": "utf8",
+    "allProps": false,
+    "x": 660,
+    "y": 100,
+    "wires": [
+      [
+        "8a41339de6602a26"
+      ]
+    ]
+  },
+  {
+    "id": "d0288c51c185fff0",
+    "type": "catch",
+    "z": "8c5b5fc287d7833d",
+    "name": "Mapping file missing",
+    "scope": [
+      "d0a623193e664895"
+    ],
+    "uncaught": false,
+    "x": 650,
+    "y": 140,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "8a41339de6602a26",
+    "type": "function",
+    "z": "8c5b5fc287d7833d",
+    "name": "Load sensor mapping",
+    "func": "// Parse the sensor mapping file and put it where Parse sensor data expects it.\nlet lookup;\ntry {\n    lookup = JSON.parse(msg.payload);\n} catch (e) {\n    node.error(`sensor_lookup.json is not valid JSON: ${e.message}`);\n    node.status({ fill: \"red\", shape: \"ring\", text: \"invalid sensor_lookup.json\" });\n    return null;\n}\nif (!lookup || typeof lookup !== \"object\" || Array.isArray(lookup)) {\n    node.error(\"sensor_lookup.json must be an object keyed by sensor ID\");\n    return null;\n}\nglobal.set(\"sensorLookup\", lookup);\nconst n = Object.keys(lookup).length;\nnode.status({ fill: \"green\", shape: \"dot\", text: `${n} sensors` });\nnode.warn(`Sensor mapping loaded: ${n} sensors`);\nreturn null;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 880,
+    "y": 100,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "5aed077949413d6f",
+    "type": "serial in",
+    "z": "8c5b5fc287d7833d",
+    "name": "Concentrator serial",
+    "serial": "2ce0be0f43301b97",
+    "x": 160,
+    "y": 200,
+    "wires": [
+      [
+        "d344f9223c477e31"
+      ]
+    ]
+  },
+  {
+    "id": "d344f9223c477e31",
+    "type": "function",
+    "z": "8c5b5fc287d7833d",
+    "name": "Parse sensor data",
+    "func": "// Get the lookup table\nconst sensorLookup = global.get(\"sensorLookup\") || {};\n\n// Parse the incoming message\n// Format: \"SensorID: 1 DISTANCE=6016 [mm]\"\nconst message = msg.payload;\n\nconst sensorMatch = message.match(/SensorID:\\s*(\\d+)\\s+(\\w+)=(-?[\\d.]+)\\s*\\[([^\\]]+)\\]/);\n\nif (!sensorMatch) {\n    node.warn(\"Could not parse message: \" + message);\n    return null;\n}\n\nconst sensorId = parseInt(sensorMatch[1]);\nconst measurementType = sensorMatch[2]; // DISTANCE, TEMPERATURE, HUMIDITY\nconst value = parseFloat(sensorMatch[3]);\nconst unit = sensorMatch[4];\n\nconst sensorInfo = sensorLookup[sensorId];\n\nif (!sensorInfo) {\n    node.warn(`Unknown sensor ID: ${sensorId}`);\n    return null;\n}\n\n// Ignored sensors: drop everything\nif (sensorInfo.enabled === false) {\n    return null;\n}\n\n// Barn ID is mandatory for any reading\nif (!sensorInfo.barn_id) {\n    node.warn(`Sensor ${sensorId} has no barn_id configured, dropping reading`);\n    return null;\n}\n\n// Feed capability = feeding location configured\nconst feedingLocation = (sensorInfo.feeding_location_id && sensorInfo.feeding_location_id !== \"none\")\n    ? sensorInfo.feeding_location_id\n    : null;\n\nif (measurementType === \"DISTANCE\") {\n    if (!feedingLocation) {\n        // Climate-only sensor sent a distance reading \u2014 ignore\n        return null;\n    }\n\n    const full = Number(sensorInfo.distance_sensor_full_mm);\n    const empty = Number(sensorInfo.distance_sensor_empty_mm);\n\n    if (!full || !empty || empty <= full) {\n        node.warn(`Sensor ${sensorId}: invalid calibration (full=${full}, empty=${empty}), dropping distance reading`);\n        return null;\n    }\n\n    const span = empty - full;\n    const margin = span * 0.20;\n    const lowerLimit = full - margin;\n    const upperLimit = empty + margin;\n\n    // Out-of-bounds check [Cow distance]\n    if (value < lowerLimit || value > upperLimit) {\n        node.warn(`Discarding extreme outlier: ${value}mm is outside range [${lowerLimit} - ${upperLimit}]`);\n        return null;\n    }\n}\n\nif (measurementType === \"TEMPERATURE\") {\n    if (value < -40 || value > 50) { return null; }\n}\nif (measurementType === \"HUMIDITY\") {\n    if (value < 0 || value > 100) { return null; }\n}\n\n// Build output message\nmsg.payload = {\n    sensor_id: sensorId,\n    measurement_type: measurementType.toLowerCase(),\n    value: value,\n    unit: unit,\n    barn_id: sensorInfo.barn_id,\n    timestamp: new Date().toISOString()\n};\n\n// Calibration + location only travel with distance readings\nif (measurementType === \"DISTANCE\") {\n    msg.payload.feeding_location_id = feedingLocation;\n    msg.payload.distance_sensor_full_mm = Number(sensorInfo.distance_sensor_full_mm);\n    msg.payload.distance_sensor_empty_mm = Number(sensorInfo.distance_sensor_empty_mm);\n}\n\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 380,
+    "y": 200,
+    "wires": [
+      [
+        "0890beeb0a74ed78"
+      ]
+    ]
+  },
+  {
+    "id": "0890beeb0a74ed78",
+    "type": "function",
+    "z": "8c5b5fc287d7833d",
+    "name": "Fill measurement buffers",
+    "func": "// Get or initialize the accumulation buffers\nlet buffers = global.get(\"measurementBuffers\") || {};\n\nconst data = msg.payload;\nconst measurementType = data.measurement_type;\nconst value = data.value;\nconst barnId = data.barn_id;\nconst feedingLocationId = data.feeding_location_id;\n\n// Create buffer key\nlet bufferKey;\n\nif (measurementType === \"distance\" && feedingLocationId) {\n    bufferKey = `${feedingLocationId}.distance`;\n} else if (measurementType === \"temperature\") {\n    bufferKey = `${barnId}.temperature`;\n} else if (measurementType === \"humidity\") {\n    bufferKey = `${barnId}.humidity`;\n} else {\n    return null;\n}\n\n// Initialize buffer for this key if it doesn't exist\nif (!buffers[bufferKey]) {\n    buffers[bufferKey] = {\n        values: [],\n        unit: data.unit,\n        barn_id: barnId,\n        feeding_location_id: feedingLocationId,\n        measurement_type: measurementType,\n    };\n}\n\n// Distance: normalize to empty fraction [0.0 = full, 1.0 = empty]\n// using THIS sensor's own calibration constants before buffering.\n// This allows sensors with different mounting heights on the same\n// feeding location to be correctly averaged together.\nif (measurementType === \"distance\") {\n    const full  = data.distance_sensor_full_mm;\n    const empty = data.distance_sensor_empty_mm;\n    const range = empty - full;\n\n    if (!full || !empty || range <= 0) {\n        node.warn(`Invalid calibration for sensor: full=${full}, empty=${empty}`);\n        return null;\n    }\n\n    const emptyFraction = (value - full) / range;\n    buffers[bufferKey].values.push(Math.max(0, Math.min(1, emptyFraction)));\n} else {\n    buffers[bufferKey].values.push(value);\n}\n\nglobal.set(\"measurementBuffers\", buffers);\nreturn null;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 600,
+    "y": 200,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "1d6c7f651d21f3df",
+    "type": "inject",
+    "z": "8c5b5fc287d7833d",
+    "name": "Flush timer (5 min)",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "300",
+    "crontab": "",
+    "once": false,
+    "onceDelay": "5",
+    "topic": "",
+    "payload": "",
+    "payloadType": "date",
+    "x": 170,
+    "y": 300,
+    "wires": [
+      [
+        "2305138fb8b22559"
+      ]
+    ]
+  },
+  {
+    "id": "2305138fb8b22559",
+    "type": "function",
+    "z": "8c5b5fc287d7833d",
+    "name": "Stub: Flush and average buffers",
+    "func": "// SFS SmartFeed \u2014 buffer flush stub\n// Replace this node with your averaging implementation.\n//\n// INPUT (global context):\n//   measurementBuffers: {\n//     \"<feedingLocationId>.distance\": {\n//       values: [float, ...],   // normalised empty fractions [0.0=full, 1.0=empty]\n//       unit: \"mm\",\n//       barn_id: string,\n//       feeding_location_id: string,\n//       measurement_type: \"distance\"\n//     },\n//     \"<barnId>.temperature\": { values: [float, ...], unit: \"C\", barn_id, measurement_type: \"temperature\" },\n//     \"<barnId>.humidity\":    { values: [float, ...], unit: \"%\", barn_id, measurement_type: \"humidity\" }\n//   }\n//\n// OUTPUT (msg.payload): array of reading objects:\n//   feed_level:  { reading_type, barn_id, feeding_location_id, value: 0.0-1.0, unit: \"fraction\", sample_count, timestamp }\n//   climate:     { reading_type, barn_id, value: {temperature, humidity}, unit: {temperature, humidity}, sample_count: {temperature, humidity}, timestamp }\n\nlet buffers = global.get(\"measurementBuffers\") || {};\nconst output = [];\n\nconst barns = {};\nfor (const key in buffers) {\n    const buf = buffers[key];\n    const barnId = buf.barn_id;\n    if (!barns[barnId]) barns[barnId] = { distance: [], temperature: [], humidity: [] };\n    if (buf.measurement_type === \"distance\")    barns[barnId].distance.push(buf);\n    if (buf.measurement_type === \"temperature\") barns[barnId].temperature.push(buf);\n    if (buf.measurement_type === \"humidity\")    barns[barnId].humidity.push(buf);\n}\n\n// --- Simple mean (replace with your algorithm) ---\nfunction average(values) {\n    if (!values.length) return null;\n    return values.reduce((a, b) => a + b, 0) / values.length;\n}\n\nfor (const barnId in barns) {\n    const barn = barns[barnId];\n\n    for (const distBuf of barn.distance) {\n        if (!distBuf.values.length) continue;\n        const avg = average(distBuf.values);\n        output.push({\n            reading_type: \"feed_level\",\n            barn_id: barnId,\n            feeding_location_id: distBuf.feeding_location_id && distBuf.feeding_location_id !== \"none\"\n                                 ? distBuf.feeding_location_id : undefined,\n            value: Math.round(avg * 10000) / 10000,\n            unit: \"fraction\",\n            sample_count: distBuf.values.length,\n            timestamp: new Date().toISOString()\n        });\n    }\n\n    const tempBuf = barn.temperature[0];\n    const humBuf  = barn.humidity[0];\n    if (tempBuf?.values.length && humBuf?.values.length) {\n        const avgTemp = average(tempBuf.values);\n        const avgHum  = average(humBuf.values);\n        output.push({\n            reading_type: \"climate\",\n            barn_id: barnId,\n            value: {\n                temperature: Math.round(avgTemp * 100) / 100,\n                humidity:    Math.round(avgHum  * 100) / 100\n            },\n            unit: { temperature: tempBuf.unit, humidity: humBuf.unit },\n            sample_count: { temperature: tempBuf.values.length, humidity: humBuf.values.length },\n            timestamp: new Date().toISOString()\n        });\n    } else {\n        node.warn(`Skipping climate reading for ${barnId}, missing temperature or humidity samples`);\n    }\n}\n\nnode.warn(`Flushing ${output.length} averaged readings`);\nglobal.set(\"measurementBuffers\", {});\nreturn output.length > 0 ? { payload: output } : null;\n",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 410,
+    "y": 300,
+    "wires": [
+      [
+        "1c8d999c00ab2d7f"
+      ]
+    ]
+  },
+  {
+    "id": "1c8d999c00ab2d7f",
+    "type": "split",
+    "z": "8c5b5fc287d7833d",
+    "name": "",
+    "splt": "\\n",
+    "spltType": "str",
+    "arraySplt": 1,
+    "arraySpltType": "len",
+    "stream": false,
+    "addname": "",
+    "property": "payload",
+    "x": 600,
+    "y": 300,
+    "wires": [
+      [
+        "3e0e6209108ff832"
+      ]
+    ]
+  },
+  {
+    "id": "3e0e6209108ff832",
+    "type": "switch",
+    "z": "8c5b5fc287d7833d",
+    "name": "Feed or climate",
+    "property": "payload.reading_type",
+    "propertyType": "msg",
+    "rules": [
+      {
+        "t": "eq",
+        "v": "feed_level",
+        "vt": "str"
+      },
+      {
+        "t": "eq",
+        "v": "climate",
+        "vt": "str"
+      }
+    ],
+    "checkall": "true",
+    "repair": false,
+    "outputs": 2,
+    "x": 720,
+    "y": 300,
+    "wires": [
+      [
+        "419f5fbd4a35005c"
+      ],
+      [
+        "3427046023f30b7c"
+      ]
+    ]
+  },
+  {
+    "id": "419f5fbd4a35005c",
+    "type": "function",
+    "z": "8c5b5fc287d7833d",
+    "name": "Stub: Transform distance",
+    "func": "// SFS SmartFeed \u2014 distance-to-feed-level transform stub\n// Replace this node with your own transforming algorithm\n//\n// INPUT:  { reading_type: \"feed_level\", value: 0.0\u20131.0, unit: \"fraction\",\n//           barn_id, feeding_location_id, sample_count, timestamp }\n//   value is the normalised empty fraction: 0.0 = trough full, 1.0 = trough empty\n//\n// OUTPUT: { reading_type: \"feed_level_percentage\", value: 0\u2013100, unit: \"%\",\n//           source_fraction: <original fraction>, ...rest unchanged }\n\nif (msg.payload.reading_type !== \"feed_level\") {\n    node.warn(\"Skipping non-feed_level message.\");\n    return null;\n}\n\n// Linear mapping (replace with your non-linear volume curve + smoothing)\nconst depthFraction  = 1 - msg.payload.value;   // flip: 0=empty, 1=full\nconst currentPercent = Math.round(depthFraction * 100 * 100) / 100;\n\nconst sourceFraction = msg.payload.value;\n\nmsg.payload.reading_type    = \"feed_level_percentage\";\nmsg.payload.value           = currentPercent;\nmsg.payload.unit            = \"%\";\nmsg.payload.source_fraction = sourceFraction;\n\nreturn msg;\n",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 900,
+    "y": 260,
+    "wires": [
+      [
+        "4ee99a969abedba3"
+      ]
+    ]
+  },
+  {
+    "id": "3427046023f30b7c",
+    "type": "function",
+    "z": "8c5b5fc287d7833d",
+    "name": "Transform climate",
+    "func": "// Add THI (Temperature-Humidity Index) to a single climate reading.\n// Input: msg.payload.value = { temperature (Celsius), humidity (%RH) }\n// THI (NRC, Fahrenheit basis): (1.8*T + 32) - (0.55 - 0.0055*RH) * (1.8*T - 26)\n\n// Get the single reading object from the payload\nconst reading = msg.payload;\n\n// Since the upstream Switch node should only send 'climate' readings here, \n// we assume the reading type is correct and proceed with calculation.\n\n// Extract temperature (T) and humidity (RH) from the nested 'value' object\nconst { temperature: T, humidity: RH } = reading.value;\n\n// Ensure both values exist before calculating THI\nif (T != null && RH != null) {\n    // Calculate the Temperature-Humidity Index (THI)\n    const THI = (1.8 * T + 32) - (0.55 - 0.0055 * RH) * (1.8 * T - 26);\n\n    // Round THI to one decimal place for cleanliness\n    const THI_rounded = Math.round(THI * 10) / 10;\n\n    // Add the calculated THI directly to the existing 'value' object in the payload\n    msg.payload.value.THI = THI_rounded;\n\n} else {\n    // Log a warning if data is incomplete\n    node.warn(`Skipping THI calculation for ${reading.barn_id}, missing temperature or humidity`);\n}\n\n// Return the modified message\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 900,
+    "y": 340,
+    "wires": [
+      [
+        "4ee99a969abedba3"
+      ]
+    ]
+  },
+  {
+    "id": "4ee99a969abedba3",
+    "type": "function",
+    "z": "8c5b5fc287d7833d",
+    "name": "Prepare message (one reading)",
+    "func": "// Cloud version: every averaged 5-min value is sent on its own as soon as it is computed\n// (fire and forget). No local store, so nothing is batched, re-sent or marked as synced;\n// a value computed while the farm is offline is lost.\n// Body format = the mixed version's batch (\"Prepare to send to IoT hub\"), with one reading,\n// so the cloud ingest (OA-Cloud-Backend/scripts/iot_ingest.py) handles both versions the same way.\nconst r = msg.payload;\nlet reading;\n\nif (r.reading_type === \"feed_level_percentage\") {\n    reading = {\n        barn_id: r.barn_id,\n        timestamp: r.timestamp,\n        reading_type: r.reading_type,\n        feeding_location_id: r.feeding_location_id,\n        value: r.value,\n        unit: r.unit || \"%\"\n    };\n} else if (r.reading_type === \"climate\") {\n    reading = {\n        barn_id: r.barn_id,\n        timestamp: r.timestamp,\n        reading_type: r.reading_type,\n        temperature: r.value.temperature,\n        temp_unit: (r.unit && r.unit.temperature) || \"C\",\n        humidity: r.value.humidity,\n        hum_unit: (r.unit && r.unit.humidity) || \"%\",\n        thi: r.value.THI != null ? r.value.THI : null\n    };\n} else {\n    node.warn(`Skipping unknown reading type: ${r.reading_type}`);\n    return null;\n}\n\nconst deviceId = env.get(\"SFS_IOT_DEVICE_ID\") || \"raspberrypi-zero-01\";\nconst batch = {\n    deviceId: deviceId,\n    batchId: Date.now() + \"-\" + Math.random().toString(36).slice(2, 11),\n    generatedAt: new Date().toISOString(),\n    measurementCount: 1,\n    readings: [reading]\n};\n\nmsg.payload = batch;\nmsg.topic = \"telemetry\";\nmsg.contentType = \"application/json\";\nmsg.contentEncoding = \"utf-8\";\nmsg.properties = {\n    batchId: batch.batchId,\n    deviceId: deviceId,\n    readingTypes: reading.reading_type,\n    barnIds: reading.barn_id\n};\n\nnode.status({ fill: \"blue\", shape: \"dot\", text: `sent ${reading.reading_type} ${reading.timestamp.slice(11, 16)}` });\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 1110,
+    "y": 300,
+    "wires": [
+      [
+        "c80aaacfdee42576"
+      ]
+    ]
+  },
+  {
+    "id": "c80aaacfdee42576",
+    "type": "azureiotdevice",
+    "z": "8c5b5fc287d7833d",
+    "deviceid": "$(SFS_IOT_DEVICE_ID)",
+    "pnpModelid": "",
+    "connectiontype": "constr",
+    "authenticationmethod": "sas",
+    "iothub": "$(SFS_IOT_HUB_HOST)",
+    "isIotcentral": false,
+    "scopeid": "",
+    "enrollmenttype": "group",
+    "saskey": "$(SFS_IOT_SAS_KEY)",
+    "certname": "",
+    "keyname": "",
+    "passphrase": "",
+    "protocol": "amqp",
+    "retryInterval": 10,
+    "methods": [],
+    "DPSpayload": "",
+    "gatewayHostname": "",
+    "caname": "",
+    "cert": "",
+    "key": "",
+    "ca": "",
+    "x": 1330,
+    "y": 300,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "2ce0be0f43301b97",
+    "type": "serial-port",
+    "name": "",
+    "serialport": "$(SFS_SERIAL_PORT)",
+    "serialbaud": "9600",
+    "databits": 8,
+    "parity": "none",
+    "stopbits": 1,
+    "waitfor": "",
+    "dtr": "none",
+    "rts": "none",
+    "cts": "none",
+    "dsr": "none",
+    "newline": "\\n",
+    "bin": "false",
+    "out": "char",
+    "addchar": "",
+    "responsetimeout": 10000
+  },
+  {
+    "id": "82bad24ed4624862",
+    "type": "global-config",
+    "env": [],
+    "modules": {
+      "node-red-node-serialport": "2.0.3",
+      "node-red-contrib-azure-iot-device": "0.2.6"
+    }
+  }
+]

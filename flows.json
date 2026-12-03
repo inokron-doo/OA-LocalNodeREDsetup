@@ -2276,7 +2276,7 @@
     "width": 0,
     "height": 0,
     "head": "",
-    "format": "<template>\n    <div v-if=\"msg.payload && msg.payload.barns && msg.payload.barns.length\" class=\"barn-list\">\n        <div v-for=\"barn in msg.payload.barns\" :key=\"barn.id\" class=\"barn-row\">\n            <div class=\"barn-name\">{{ formatName(barn.id) }}</div>\n            <div class=\"tile-grid\">\n\n                <div v-if=\"barn.temperature || barn.humidity || barn.thi\"\n                     :class=\"['mini-tile', isStale(barn.timestamp) ? 'stale' : '']\">\n                    <div class=\"tile-header\">\n                        <span class=\"tile-head\">Climate</span>\n                        <span class=\"age\">{{ age(barn.timestamp) }}</span>\n                    </div>\n                    <div class=\"stat-grid\">\n                        <div class=\"stat-col\">\n                            <span class=\"stat-label\">Temp</span>\n                            <span class=\"stat-value\">{{ barn.temperature?.value ?? '--' }}<span class=\"unit\"> \u00b0C</span></span>\n                        </div>\n                        <div class=\"stat-col\">\n                            <span class=\"stat-label\">Humidity</span>\n                            <span class=\"stat-value\">{{ barn.humidity?.value ?? '--' }}<span class=\"unit\"> %</span></span>\n                        </div>\n                        <div v-if=\"barn.thi?.value != null\" class=\"stat-col\">\n                            <span class=\"stat-label\">Heat index</span>\n                            <span :class=\"['thi-badge', thiClass(barn.thi.value)]\">\n                                {{ barn.thi.value }} \u00b7 {{ thiWord(barn.thi.value) }}\n                            </span>\n                        </div>\n                    </div>\n                </div>\n\n                <div v-for=\"loc in barn.locations\" :key=\"loc.id\"\n                     :class=\"['mini-tile', isStale(loc.timestamp) ? 'stale' : '']\">\n                    <div class=\"tile-header\">\n                        <span class=\"tile-head\">{{ formatName(loc.id) }}</span>\n                        <span class=\"age\">{{ age(loc.timestamp) }}</span>\n                    </div>\n                    <div class=\"loc-body\">\n                        <div class=\"stat-col\">\n                            <span class=\"stat-label\">Feed level</span>\n                            <span :class=\"['stat-value', isLowFeed(loc.value) ? 'alert' : '']\">\n                                {{ Math.ceil(loc.value) }}<span class=\"unit\"> %</span>\n                            </span>\n                        </div>\n                        <v-progress-circular\n                            :model-value=\"loc.value\"\n                            :color=\"isLowFeed(loc.value) ? '#EF5350' : '#2E7D32'\"\n                            size=\"30\"\n                            width=\"4\"\n                        ></v-progress-circular>\n                    </div>\n                </div>\n\n            </div>\n        </div>\n    </div>\n    <div v-else class=\"pa-4 text-grey\">Waiting for sensor data...</div>\n</template>\n\n<script>\nexport default {\n    methods: {\n        formatName(id) { return id ? id.replace(/_/g, ' ').toUpperCase() : 'N/A'; },\n        th() {\n            return this.msg?.payload?.thresholds || { thi_low: 72, thi_high: 80, feed_low: 10 };\n        },\n        thiClass(val) {\n            if (val == null) return 'safe';\n            if (val >= this.th().thi_high) return 'danger';\n            if (val >= this.th().thi_low) return 'warning';\n            return 'safe';\n        },\n        thiWord(val) {\n            if (val == null) return '';\n            if (val >= this.th().thi_high) return 'severe';\n            if (val >= this.th().thi_low) return 'heat stress';\n            return 'ok';\n        },\n        isLowFeed(v) { return v != null && v < this.th().feed_low; },\n        ageMin(ts) {\n            if (!ts) return null;\n            return Math.max(0, Math.round((Date.now() - new Date(ts).getTime()) / 60000));\n        },\n        age(ts) {\n            const m = this.ageMin(ts);\n            if (m === null) return 'no data';\n            if (m < 60) return `${m} min`;\n            const h = Math.floor(m / 60);\n            if (h < 24) return `${h} h`;\n            return `${Math.floor(h / 24)} d`;\n        },\n        isStale(ts) {\n            const m = this.ageMin(ts);\n            return m === null || m > 30;  // matches the 30-min cloud sync cadence\n        }\n    }\n}\n</script>\n\n<style scoped>\n.barn-list { display: flex; flex-direction: column; gap: 12px; width: 100%; }\n.barn-name {\n    font-size: 13px; font-weight: 800; color: #757575;\n    text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px;\n}\n.tile-grid { display: flex; flex-wrap: wrap; gap: 8px; }\n.mini-tile {\n    background: #fff; border: 1px solid #e0e0e0; border-radius: 6px;\n    padding: 8px 12px; flex: 1 1 150px; max-width: 280px; min-width: 0;\n    box-shadow: 0 1px 3px rgba(0,0,0,0.05);\n}\n.stale { opacity: 0.55; background: #fafafa; }\n.tile-header {\n    display: flex; justify-content: space-between; align-items: baseline;\n    margin-bottom: 6px;\n}\n.tile-head {\n    font-size: 11px; font-weight: 700; color: #757575;\n    text-transform: uppercase; letter-spacing: 0.5px;\n    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;\n}\n.age { font-size: 10px; color: #9e9e9e; white-space: nowrap; margin-left: 8px; }\n.stat-grid { display: flex; gap: 14px; flex-wrap: wrap; }\n.stat-col { display: flex; flex-direction: column; gap: 2px; }\n.stat-label {\n    font-size: 10px; color: #9e9e9e;\n    text-transform: uppercase; letter-spacing: 0.5px;\n}\n.stat-value { font-size: 19px; font-weight: 900; line-height: 1.1; color: #212121; }\n.unit { font-size: 11px; color: #4e4e4e; font-weight: bold; }\n.alert { color: #EF5350 !important; }\n.thi-badge {\n    font-size: 13px; font-weight: 700; padding: 2px 6px;\n    border-radius: 4px; white-space: nowrap; align-self: flex-start;\n    margin-top: 2px;\n}\n.loc-body { display: flex; align-items: center; justify-content: space-between; gap: 8px; }\n.safe { background: #E8F5E9; color: #2E7D32; }\n.warning { background: #FFF3E0; color: #E65100; }\n.danger { background: #FFEBEE; color: #C62828; }\n</style>",
+    "format": "<template>\n    <div v-if=\"msg.payload && msg.payload.barns && msg.payload.barns.length\" class=\"barn-list\">\n        <div v-for=\"barn in msg.payload.barns\" :key=\"barn.id\" class=\"barn-row\">\n            <div class=\"barn-name\">{{ formatName(barn.id) }}</div>\n            <div class=\"tile-grid\">\n\n                <div v-if=\"barn.temperature || barn.humidity || barn.thi\"\n                     :class=\"['mini-tile', 'climate-tile', isStale(barn.timestamp) ? 'stale' : '']\">\n                    <div class=\"tile-header\">\n                        <span class=\"tile-head\">Climate<span v-if=\"barn.thi?.value != null && thiClass(barn.thi.value) !== 'safe'\" :class=\"['thi-tag', thiClass(barn.thi.value)]\">{{ thiWord(barn.thi.value) }}</span></span>\n                        <span class=\"age\">{{ age(barn.timestamp) }}</span>\n                    </div>\n                    <div class=\"stat-grid\">\n                        <div class=\"stat-col\">\n                            <span class=\"stat-label\">Temp</span>\n                            <span class=\"stat-value\">{{ barn.temperature?.value ?? '--' }}<span class=\"unit\"> \u00b0C</span></span>\n                        </div>\n                        <div class=\"stat-col\">\n                            <span class=\"stat-label\">Humidity</span>\n                            <span class=\"stat-value\">{{ barn.humidity?.value ?? '--' }}<span class=\"unit\"> %</span></span>\n                        </div>\n                        <div v-if=\"barn.thi?.value != null\" class=\"stat-col\">\n                            <span class=\"stat-label\">Heat index</span>\n                            <span :class=\"['stat-value', 'thi-' + thiClass(barn.thi.value)]\">{{ barn.thi.value }}</span>\n                        </div>\n                    </div>\n                </div>\n\n                <div v-for=\"loc in barn.locations\" :key=\"loc.id\"\n                     :class=\"['mini-tile', isStale(loc.timestamp) ? 'stale' : '']\">\n                    <div class=\"tile-header\">\n                        <span class=\"tile-head\">{{ formatName(loc.id) }}</span>\n                        <span class=\"age\">{{ age(loc.timestamp) }}</span>\n                    </div>\n                    <div class=\"loc-body\">\n                        <div class=\"stat-col\">\n                            <span class=\"stat-label\">Feed level</span>\n                            <span :class=\"['stat-value', isLowFeed(loc.value) ? 'alert' : '']\">\n                                {{ Math.ceil(loc.value) }}<span class=\"unit\"> %</span>\n                            </span>\n                        </div>\n                        <v-progress-circular\n                            :model-value=\"loc.value\"\n                            :color=\"isLowFeed(loc.value) ? '#EF5350' : '#2E7D32'\"\n                            size=\"30\"\n                            width=\"4\"\n                        ></v-progress-circular>\n                    </div>\n                </div>\n\n            </div>\n        </div>\n    </div>\n    <div v-else class=\"pa-4 text-grey\">Waiting for sensor data...</div>\n</template>\n\n<script>\nexport default {\n    methods: {\n        formatName(id) { return id ? id.replace(/_/g, ' ').toUpperCase() : 'N/A'; },\n        th() {\n            return this.msg?.payload?.thresholds || { thi_low: 72, thi_high: 80, feed_low: 10 };\n        },\n        thiClass(val) {\n            if (val == null) return 'safe';\n            if (val >= this.th().thi_high) return 'danger';\n            if (val >= this.th().thi_low) return 'warning';\n            return 'safe';\n        },\n        thiWord(val) {\n            if (val == null) return '';\n            if (val >= this.th().thi_high) return 'severe';\n            if (val >= this.th().thi_low) return 'heat stress';\n            return 'ok';\n        },\n        isLowFeed(v) { return v != null && v < this.th().feed_low; },\n        ageMin(ts) {\n            if (!ts) return null;\n            return Math.max(0, Math.round((Date.now() - new Date(ts).getTime()) / 60000));\n        },\n        age(ts) {\n            const m = this.ageMin(ts);\n            if (m === null) return 'no data';\n            if (m < 60) return `${m} min`;\n            const h = Math.floor(m / 60);\n            if (h < 24) return `${h} h`;\n            return `${Math.floor(h / 24)} d`;\n        },\n        isStale(ts) {\n            const m = this.ageMin(ts);\n            return m === null || m > 30;  // matches the 30-min cloud sync cadence\n        }\n    }\n}\n</script>\n\n<style scoped>\n.barn-list { display: flex; flex-direction: column; gap: 12px; width: 100%; }\n.barn-name {\n    font-size: 13px; font-weight: 800; color: #757575;\n    text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px;\n}\n.tile-grid { display: flex; flex-wrap: wrap; gap: 8px; }\n.mini-tile {\n    background: #fff; border: 1px solid #e0e0e0; border-radius: 6px;\n    padding: 8px 12px; flex: 1 1 150px; max-width: 280px; min-width: 0;\n    box-shadow: 0 1px 3px rgba(0,0,0,0.05);\n}\n.stale { opacity: 0.55; background: #fafafa; }\n.tile-header {\n    display: flex; justify-content: space-between; align-items: baseline;\n    margin-bottom: 6px;\n}\n.tile-head {\n    font-size: 11px; font-weight: 700; color: #757575;\n    text-transform: uppercase; letter-spacing: 0.5px;\n    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;\n}\n.age { font-size: 10px; color: #9e9e9e; white-space: nowrap; margin-left: 8px; }\n.stat-grid { display: flex; gap: 14px; flex-wrap: wrap; }\n.stat-col { display: flex; flex-direction: column; gap: 2px; }\n.stat-label {\n    font-size: 10px; color: #9e9e9e;\n    text-transform: uppercase; letter-spacing: 0.5px;\n}\n.stat-value { font-size: 19px; font-weight: 900; line-height: 1.1; color: #212121; }\n.unit { font-size: 11px; color: #4e4e4e; font-weight: bold; }\n.alert { color: #EF5350 !important; }\n.mini-tile.climate-tile { flex-basis: 230px; }\n.thi-warning { color: #E65100; }\n.thi-danger { color: #C62828; }\n.thi-tag {\n    font-size: 10px; font-weight: 700; padding: 1px 5px; margin-left: 6px;\n    border-radius: 3px; letter-spacing: 0.3px;\n}\n.loc-body { display: flex; align-items: center; justify-content: space-between; gap: 8px; }\n.safe { background: #E8F5E9; color: #2E7D32; }\n.warning { background: #FFF3E0; color: #E65100; }\n.danger { background: #FFEBEE; color: #C62828; }\n</style>",
     "storeOutMessages": true,
     "passthru": true,
     "resendOnRefresh": true,
@@ -3190,7 +3190,7 @@
         "vt": "str"
       }
     ],
-    "repeat": "14400",
+    "repeat": "300",
     "crontab": "",
     "once": true,
     "onceDelay": "5",
@@ -3201,7 +3201,8 @@
     "y": 100,
     "wires": [
       [
-        "53c76399dde612cc"
+        "53c76399dde612cc",
+        "3efbc1e6a4804c7a"
       ]
     ]
   },
@@ -3239,7 +3240,9 @@
     "y": 100,
     "wires": [
       [
-        "40705185c8072292"
+        "40705185c8072292",
+        "04d7f998def71faa",
+        "fc1a88c50a373338"
       ]
     ]
   },
@@ -3507,9 +3510,114 @@
     "y": 100,
     "wires": [
       [
-        "0ad69fb521d52119"
+        "0ad69fb521d52119",
+        "d3a1e7c0b5f24a01"
       ]
     ]
+  },
+  {
+    "id": "0292839f79196645",
+    "type": "group",
+    "z": "1050546068cbb984",
+    "name": "Feed-out forecast (dashboard only)",
+    "style": {
+      "label": true
+    },
+    "nodes": [
+      "3efbc1e6a4804c7a",
+      "a50210b857bc574d",
+      "5b38265d1828a6dd",
+      "1cf99597a06e7cf1",
+      "73b25b5ac4d3219b"
+    ],
+    "x": 54,
+    "y": 359,
+    "w": 932,
+    "h": 142
+  },
+  {
+    "id": "73b25b5ac4d3219b",
+    "type": "comment",
+    "z": "1050546068cbb984",
+    "g": "0292839f79196645",
+    "name": "Simple open model: day/night fall rates, no alert, no SMS",
+    "info": "Runs on the 5-min alert sweep. Result in global feedForecast, shown on the Barn monitor page.",
+    "x": 330,
+    "y": 460,
+    "wires": []
+  },
+  {
+    "id": "3efbc1e6a4804c7a",
+    "type": "function",
+    "z": "1050546068cbb984",
+    "g": "0292839f79196645",
+    "name": "Build forecast query",
+    "func": "// Last HISTORY_DAYS of feed level per feeding location, oldest first.\nconst HISTORY_DAYS = 7;\n\nconst since = new Date(Date.now() - HISTORY_DAYS * 24 * 60 * 60 * 1000).toISOString();\n\nmsg.topic = `\nSELECT feeding_location_id, timestamp, value\nFROM measurements\nWHERE reading_type = 'feed_level_percentage'\n  AND feeding_location_id IS NOT NULL\n  AND feeding_location_id NOT IN ('N/A', 'none')\n  AND value IS NOT NULL\n  AND timestamp >= '${since}'\nORDER BY feeding_location_id, timestamp;\n`;\nreturn msg;\n",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 230,
+    "y": 400,
+    "wires": [
+      [
+        "a50210b857bc574d"
+      ]
+    ]
+  },
+  {
+    "id": "a50210b857bc574d",
+    "type": "sqlite",
+    "z": "1050546068cbb984",
+    "g": "0292839f79196645",
+    "mydb": "60caa110e30d304a",
+    "sqlquery": "msg.topic",
+    "sql": "",
+    "name": "Get 7 days feed level",
+    "x": 460,
+    "y": 400,
+    "wires": [
+      [
+        "5b38265d1828a6dd"
+      ]
+    ]
+  },
+  {
+    "id": "5b38265d1828a6dd",
+    "type": "function",
+    "z": "1050546068cbb984",
+    "g": "0292839f79196645",
+    "name": "Feed-out forecast",
+    "func": "// Feed-out forecast on the gateway (simple open model, same rules as the cloud's\n// day/night model): per feeding location, estimate when the feed level reaches\n// the low threshold. Dashboard only: no alert, no SMS.\n//\n// Rate: median fall (%/h) between consecutive readings, separately for day and\n// night, blended 50/50 from the last 24 h and the last 7 days. Rises (refills)\n// and steps larger than MAX_STEP_PCT are ignored. The forecast steps forward\n// from the latest reading in 15-min steps until threshold + CROSS_OFFSET_PCT\n// (the mean path lags the first low reading, see the SIP13 backtest).\n\nconst TIMEZONE          = 'Europe/Ljubljana';\nconst DAY_START_HOUR    = 6;      // 06:00-18:00 local = day\nconst NIGHT_START_HOUR  = 18;\nconst SHORT_WINDOW_H    = 24;\nconst LONG_WINDOW_H     = 7 * 24;\nconst SHORT_WEIGHT      = 0.5;\nconst LONG_WEIGHT       = 0.5;\nconst MAX_GAP_H         = 2;      // consecutive readings further apart are not used\nconst MAX_STEP_PCT      = 15;     // larger steps are refills, push-ups or pile movement\nconst MIN_RATE          = 0.05;   // %/h\nconst MAX_RATE          = 8.0;    // %/h\nconst CROSS_OFFSET_PCT  = 10;     // forecast reads \"low\" at threshold + 10 points\nconst STEP_MIN          = 15;\nconst HORIZON_H         = 24;\nconst MAX_DATA_AGE_H    = 2;      // no forecast from stale data\nconst DEFAULT_FEED_LOW  = 10;     // same fallback as Alert detection\n\nconst data = global.get(\"alertThresholds\")?.data || {};\nconst thresholds = { ...(data.thresholds || {}), ...(data.overrides || {}) };\nconst feedLow = thresholds.low_feed_percent || DEFAULT_FEED_LOW;\nconst crossLevel = feedLow + CROSS_OFFSET_PCT;\n\nconst hourFmt = new Intl.DateTimeFormat('en-GB', { timeZone: TIMEZONE, hour: '2-digit', hourCycle: 'h23' });\nconst localHour = ms => parseInt(hourFmt.format(new Date(ms)), 10);\nconst period = ms => {\n    const h = localHour(ms);\n    return (h >= DAY_START_HOUR && h < NIGHT_START_HOUR) ? 'day' : 'night';\n};\n\nfunction median(a) {\n    if (!a.length) return null;\n    const s = [...a].sort((x, y) => x - y);\n    const m = Math.floor(s.length / 2);\n    return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;\n}\n\nfunction clamp(v) { return Math.min(Math.max(v, MIN_RATE), MAX_RATE); }\n\n// rows: [{t: ms, v: %}] sorted by time\nfunction dayNightRates(rows) {\n    const latest = rows[rows.length - 1].t;\n    const steps = [];\n    for (let i = 1; i < rows.length; i++) {\n        const dtH = (rows[i].t - rows[i - 1].t) / 3600000;\n        const dv = rows[i].v - rows[i - 1].v;\n        if (dtH <= 0 || dtH > MAX_GAP_H) continue;\n        if (dv >= 0 || -dv > MAX_STEP_PCT) continue;\n        const rate = -dv / dtH;\n        if (rate < MIN_RATE || rate > MAX_RATE) continue;\n        steps.push({ t: rows[i].t, p: period(rows[i].t), rate });\n    }\n    const out = {};\n    for (const p of ['day', 'night']) {\n        const short = median(steps.filter(s => s.p === p && s.t >= latest - SHORT_WINDOW_H * 3600000).map(s => s.rate));\n        const long  = median(steps.filter(s => s.p === p && s.t >= latest - LONG_WINDOW_H * 3600000).map(s => s.rate));\n        const parts = [[short, SHORT_WEIGHT], [long, LONG_WEIGHT]].filter(([r]) => r !== null);\n        const w = parts.reduce((a, [, wt]) => a + wt, 0);\n        out[p] = parts.length ? parts.reduce((a, [r, wt]) => a + r * wt, 0) / w : null;\n    }\n    if (out.day === null && out.night === null) return null;\n    if (out.day === null) out.day = out.night;\n    if (out.night === null) out.night = out.day;\n    return { day: clamp(out.day), night: clamp(out.night) };\n}\n\nfunction forecastOne(rows, nowMs) {\n    const last = rows[rows.length - 1];\n    if (nowMs - last.t > MAX_DATA_AGE_H * 3600000) return { status: 'stale', level: last.v, last_reading: new Date(last.t).toISOString() };\n    const rates = dayNightRates(rows);\n    if (!rates) return { status: 'no_data', level: last.v, last_reading: new Date(last.t).toISOString() };\n    const base = { level: Math.round(last.v * 10) / 10, last_reading: new Date(last.t).toISOString(),\n                   rate_day: Math.round(rates.day * 100) / 100, rate_night: Math.round(rates.night * 100) / 100,\n                   cross_level: crossLevel };\n    if (last.v <= crossLevel) return { ...base, status: 'low_now', eta: new Date(last.t).toISOString(), hours: 0 };\n    let level = last.v;\n    for (let k = 1; k <= HORIZON_H * 60 / STEP_MIN; k++) {\n        const t = last.t + k * STEP_MIN * 60000;\n        level = Math.max(0, level - rates[period(t - STEP_MIN * 60000)] * STEP_MIN / 60);\n        if (level <= crossLevel) {\n            return { ...base, status: 'low_ahead', eta: new Date(t).toISOString(),\n                     hours: Math.round((t - nowMs) / 360000) / 10 };\n        }\n    }\n    return { ...base, status: 'none_24h', eta: null, hours: null };\n}\n\nconst byLoc = {};\nfor (const r of (msg.payload || [])) {\n    const t = new Date(r.timestamp).getTime();\n    if (!Number.isFinite(t) || r.value == null) continue;\n    if (r.value < 0 || r.value > 100) continue;\n    (byLoc[r.feeding_location_id] = byLoc[r.feeding_location_id] || []).push({ t, v: Number(r.value) });\n}\n\nconst nowMs = msg.nowMs || Date.now();   // msg.nowMs only for offline tests\nconst locations = {};\nfor (const [loc, rows] of Object.entries(byLoc)) {\n    rows.sort((a, b) => a.t - b.t);\n    const dedup = rows.filter((r, i) => i === 0 || r.t !== rows[i - 1].t);\n    locations[loc] = forecastOne(dedup, nowMs);\n}\n\nconst result = { generated_at: new Date(nowMs).toISOString(), feed_low: feedLow, timezone: TIMEZONE, locations };\nglobal.set(\"feedForecast\", result);\nmsg.payload = result;\nreturn msg;\n",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 690,
+    "y": 400,
+    "wires": [
+      [
+        "1cf99597a06e7cf1"
+      ]
+    ]
+  },
+  {
+    "id": "1cf99597a06e7cf1",
+    "type": "link out",
+    "z": "1050546068cbb984",
+    "g": "0292839f79196645",
+    "name": "to forecast tile",
+    "mode": "link",
+    "links": [
+      "ddf0f8d5d03af94b"
+    ],
+    "x": 895,
+    "y": 400,
+    "wires": []
   },
   {
     "id": "bd1106898239918e",
@@ -3581,7 +3689,7 @@
         "vt": "str"
       }
     ],
-    "repeat": "60",
+    "repeat": "5",
     "crontab": "",
     "once": false,
     "onceDelay": 0.1,
@@ -3601,7 +3709,7 @@
     "type": "function",
     "z": "df972e3ad308926d",
     "name": "Get next alert",
-    "func": "let queue = global.get(\"alertQueue\") || [];\n\nif (queue.length === 0) {\n    flow.set(\"sendingSince\", null);\n    return null;\n}\n\nconst SEND_TIMEOUT_MS = 2 * 60 * 1000;\nconst sendingSince = flow.get(\"sendingSince\");\n\nif (sendingSince) {\n    // A send is (or was) in flight\n    if (Date.now() - sendingSince < SEND_TIMEOUT_MS) return null;\n\n    // Watchdog: previous send never reported back (serial died mid-exchange).\n    // Count it as a failed attempt so a broken alert can't retry forever.\n    const stuck = queue[0];\n    stuck.retry = (stuck.retry || 0) + 1;\n    node.warn(`SMS send timed out (attempt ${stuck.retry})`);\n\n    if (stuck.retry >= 5) {\n        node.error(\"Alert failed after 5 attempts, dropping\");\n        queue.shift();\n    }\n    global.set(\"alertQueue\", queue);\n\n    if (queue.length === 0) {\n        flow.set(\"sendingSince\", null);\n        return null;\n    }\n}\n\nflow.set(\"sendingSince\", Date.now());\nmsg.payload = queue[0];\nreturn msg;",
+    "func": "let queue = global.get(\"alertQueue\") || [];\n\nif (queue.length === 0) {\n    flow.set(\"sendingSince\", null);\n    return null;\n}\n\nconst SEND_TIMEOUT_MS = 2 * 60 * 1000;\nconst sendingSince = flow.get(\"sendingSince\");\n\nif (sendingSince) {\n    // A send is (or was) in flight\n    if (Date.now() - sendingSince < SEND_TIMEOUT_MS) return null;\n\n    // Watchdog: previous send never reported back (serial died mid-exchange).\n    // Count it as a failed attempt so a broken alert can't retry forever.\n    const stuck = queue[0];\n    stuck.retry = (stuck.retry || 0) + 1;\n    node.warn(`SMS send timed out (attempt ${stuck.retry})`);\n\n    if (stuck.retry >= 5) {\n        node.error(\"Alert failed after 5 attempts, dropping\");\n        queue.shift();\n    }\n    global.set(\"alertQueue\", queue);\n\n    if (queue.length === 0) {\n        flow.set(\"sendingSince\", null);\n        return null;\n    }\n}\n\n// a failed alert waits 60 s before its next attempt\nif (queue[0].nextTry && Date.now() < queue[0].nextTry) return null;\n\nflow.set(\"sendingSince\", Date.now());\nmsg.payload = queue[0];\nreturn msg;",
     "outputs": 1,
     "timeout": 0,
     "noerr": 0,
@@ -3679,7 +3787,7 @@
     "type": "function",
     "z": "df972e3ad308926d",
     "name": "Retry or remove from queue",
-    "func": "let queue = global.get(\"alertQueue\") || [];\nlet alert = queue[0];\n\nif (!alert) {\n    flow.set(\"sendingSince\", null);\n    return null;\n}\n\n// SUCCESS\nif (msg.send_success === true) {\n    node.warn(\"SMS sent to \" + msg.sms_number);\n    queue.shift();\n    global.set(\"alertQueue\", queue);\n    flow.set(\"sendingSince\", null);\n    return null;\n}\n\n// FAILURE \u2014 modem responded but with an error\nalert.retry = (alert.retry || 0) + 1;\n\nif (alert.retry >= 5) {\n    node.error(\"Alert failed after 5 retries, dropping\");\n    queue.shift();\n} else {\n    node.warn(\"Retrying alert, attempt: \" + alert.retry);\n}\n\nglobal.set(\"alertQueue\", queue);\nflow.set(\"sendingSince\", null);\nreturn null;",
+    "func": "let queue = global.get(\"alertQueue\") || [];\nlet alert = queue[0];\n\nif (!alert) {\n    flow.set(\"sendingSince\", null);\n    return null;\n}\n\n// SUCCESS\nif (msg.send_success === true) {\n    node.warn(\"SMS sent to \" + msg.sms_number);\n    queue.shift();\n    global.set(\"alertQueue\", queue);\n    flow.set(\"sendingSince\", null);\n    return null;\n}\n\n// FAILURE \u2014 modem responded but with an error\nalert.retry = (alert.retry || 0) + 1;\n\nif (alert.retry >= 5) {\n    node.error(\"Alert failed after 5 retries, dropping\");\n    queue.shift();\n} else {\n    node.warn(\"Retrying alert, attempt: \" + alert.retry);\n    alert.nextTry = Date.now() + 60 * 1000;\n}\n\nglobal.set(\"alertQueue\", queue);\nflow.set(\"sendingSince\", null);\nreturn null;",
     "outputs": 1,
     "timeout": 0,
     "noerr": 0,
@@ -3914,6 +4022,505 @@
     "y": 720,
     "wires": [
       []
+    ]
+  },
+  {
+    "id": "ddf0f8d5d03af94b",
+    "type": "link in",
+    "z": "f49bea20d6043a60",
+    "name": "forecast tile",
+    "links": [
+      "1cf99597a06e7cf1"
+    ],
+    "x": 155,
+    "y": 1360,
+    "wires": [
+      [
+        "11e774f71afa808a"
+      ]
+    ]
+  },
+  {
+    "id": "11e774f71afa808a",
+    "type": "ui-template",
+    "z": "f49bea20d6043a60",
+    "group": "f60d9b43012186f5",
+    "page": "",
+    "ui": "",
+    "name": "Feed-out forecast",
+    "order": 2,
+    "width": 0,
+    "height": 0,
+    "head": "",
+    "format": "<template>\n    <div v-if=\"locs.length\" class=\"fc-list\">\n        <div class=\"fc-title\">Feed-out forecast</div>\n        <div class=\"tile-grid\">\n            <div v-for=\"loc in locs\" :key=\"loc.id\" class=\"mini-tile\">\n                <div class=\"tile-header\">\n                    <span class=\"tile-head\">{{ formatName(loc.id) }}</span>\n                    <span class=\"age\">{{ updated }}</span>\n                </div>\n                <div :class=\"['fc-text', loc.status === 'low_now' || soon(loc) ? 'alert' : '']\">{{ text(loc) }}</div>\n            </div>\n        </div>\n    </div>\n</template>\n\n<script>\nexport default {\n    computed: {\n        locs() {\n            const l = this.msg?.payload?.locations || {};\n            return Object.keys(l).sort().map(id => ({ id, ...l[id] }));\n        },\n        tz() { return this.msg?.payload?.timezone || 'Europe/Ljubljana'; },\n        updated() {\n            const g = this.msg?.payload?.generated_at;\n            return g ? this.clock(g) : '';\n        }\n    },\n    methods: {\n        formatName(id) { return id ? id.replace(/_/g, ' ').toUpperCase() : 'N/A'; },\n        clock(iso) {\n            return new Date(iso).toLocaleTimeString('en-GB', { timeZone: this.tz, hour: '2-digit', minute: '2-digit' });\n        },\n        dayKey(d) { return d.toLocaleDateString('en-GB', { timeZone: this.tz }); },\n        soon(loc) { return loc.status === 'low_ahead' && loc.hours != null && loc.hours <= 2; },\n        inText(h) {\n            if (h == null) return '';\n            if (h < 1) return `in ${Math.max(5, Math.round(h * 12) * 5)} min`;\n            return `in ${Math.round(h)} h`;\n        },\n        text(loc) {\n            if (loc.status === 'low_ahead') {\n                const eta = new Date(loc.eta);\n                const tomorrow = this.dayKey(eta) !== this.dayKey(new Date()) ? ' tomorrow' : '';\n                return `Feed runs low at about ${this.clock(loc.eta)}${tomorrow} (${this.inText(loc.hours)})`;\n            }\n            if (loc.status === 'none_24h') return 'No low feed expected in 24 h';\n            if (loc.status === 'low_now')  return 'Feed is low now';\n            if (loc.status === 'stale')    return 'No forecast: no recent readings';\n            return 'Not enough data for a forecast yet';\n        }\n    }\n}\n</script>\n\n<style scoped>\n.fc-list { display: flex; flex-direction: column; gap: 4px; width: 100%; }\n.fc-title {\n    font-size: 13px; font-weight: 800; color: #757575;\n    text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px;\n}\n.tile-grid { display: flex; flex-wrap: wrap; gap: 8px; }\n.mini-tile {\n    background: #fff; border: 1px solid #e0e0e0; border-radius: 6px;\n    padding: 8px 12px; flex: 1 1 150px; max-width: 280px; min-width: 0;\n    box-shadow: 0 1px 3px rgba(0,0,0,0.05);\n}\n.tile-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }\n.tile-head {\n    font-size: 11px; font-weight: 700; color: #757575;\n    text-transform: uppercase; letter-spacing: 0.5px;\n    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;\n}\n.age { font-size: 10px; color: #9e9e9e; white-space: nowrap; margin-left: 8px; }\n.fc-text { font-size: 14px; font-weight: 700; color: #212121; line-height: 1.3; }\n.alert { color: #EF5350 !important; }\n</style>\n",
+    "storeOutMessages": true,
+    "passthru": false,
+    "resendOnRefresh": true,
+    "templateScope": "local",
+    "className": "",
+    "x": 340,
+    "y": 1360,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "8125358aa950ba59",
+    "type": "group",
+    "z": "1050546068cbb984",
+    "name": "Device outputs: value thresholds and alerts to smart plugs / relays (dashboard settings)",
+    "style": {
+      "label": true
+    },
+    "nodes": [
+      "3555c4790c7ad92d",
+      "6f8fc383924e4336",
+      "9e2a0d19145822c9",
+      "688fb36c81d1dea2",
+      "7040ce49b73a627c",
+      "0d71ff3f36a86b62",
+      "04d7f998def71faa",
+      "911b187906bd7ce6",
+      "463a78de9258853b",
+      "62f4be084b485f88",
+      "6c31b361dff1fb7f",
+      "d2e85c690fbbcc21",
+      "68152180084db78c",
+      "d3a1e7c0b5f24a01"
+    ],
+    "x": 54,
+    "y": 559,
+    "w": 1232,
+    "h": 262
+  },
+  {
+    "id": "3555c4790c7ad92d",
+    "type": "comment",
+    "z": "1050546068cbb984",
+    "g": "8125358aa950ba59",
+    "name": "Fail-safe is the device's own setting (e.g. auto-off timer); see info for URLs",
+    "info": "If the gateway stops, a smart plug or relay keeps its last state unless the device itself is set otherwise\n(Shelly: 'auto off after', Tasmota: PulseTime). Nothing in this flow switches a device off on failure.\n\nTwo kinds of output:\n- threshold: ON when a value (THI, temperature, humidity of a barn, or feed level of a feeding place) is at or\n  above (or at or below) on_at, OFF past off_at; minimum ON/OFF times. Checked every 5 min.\n- alert: ON when a chosen alert is raised (heat, severe_heat, low_feed, node_silent), optionally only from one\n  barn or feeding place; OFF after on_minutes (a repeat alert extends it).\n\nExample ON / OFF URLs:\n- Shelly Gen1: http://<ip>/relay/0?turn=on  /  http://<ip>/relay/0?turn=off\n- Shelly Gen2+ (Plus/Pro): http://<ip>/rpc/Switch.Set?id=0&on=true  /  ...&on=false\n- Tasmota: http://<ip>/cm?cmnd=Power%20On  /  http://<ip>/cm?cmnd=Power%20Off\n\nSettings: global deviceOutputs (keyed by output id), saved to $SFS_DATA_DIR/device_outputs.json.\nOlder files keyed by barn (one THI threshold each) are read as threshold outputs. State: global deviceOutputState.",
+    "x": 370,
+    "y": 780,
+    "wires": []
+  },
+  {
+    "id": "6f8fc383924e4336",
+    "type": "inject",
+    "z": "1050546068cbb984",
+    "g": "8125358aa950ba59",
+    "name": "Load settings at start",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": true,
+    "onceDelay": "1",
+    "topic": "",
+    "payload": "",
+    "payloadType": "date",
+    "x": 190,
+    "y": 720,
+    "wires": [
+      [
+        "9e2a0d19145822c9"
+      ]
+    ]
+  },
+  {
+    "id": "9e2a0d19145822c9",
+    "type": "function",
+    "z": "1050546068cbb984",
+    "g": "8125358aa950ba59",
+    "name": "Settings file path",
+    "func": "const dir = env.get('SFS_DATA_DIR');\nif (!dir) { node.warn('SFS_DATA_DIR not set: no device output settings loaded'); return null; }\nmsg.filename = `${dir.replace(/\\/$/, '')}/device_outputs.json`;\nreturn msg;\n",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 400,
+    "y": 720,
+    "wires": [
+      [
+        "688fb36c81d1dea2"
+      ]
+    ]
+  },
+  {
+    "id": "688fb36c81d1dea2",
+    "type": "file in",
+    "z": "1050546068cbb984",
+    "g": "8125358aa950ba59",
+    "name": "",
+    "filename": "filename",
+    "filenameType": "msg",
+    "format": "utf8",
+    "chunk": false,
+    "sendError": false,
+    "encoding": "none",
+    "allProps": false,
+    "x": 590,
+    "y": 720,
+    "wires": [
+      [
+        "0d71ff3f36a86b62"
+      ]
+    ]
+  },
+  {
+    "id": "7040ce49b73a627c",
+    "type": "catch",
+    "z": "1050546068cbb984",
+    "g": "8125358aa950ba59",
+    "name": "No settings file",
+    "scope": [
+      "688fb36c81d1dea2"
+    ],
+    "uncaught": false,
+    "x": 590,
+    "y": 760,
+    "wires": [
+      [
+        "0d71ff3f36a86b62"
+      ]
+    ]
+  },
+  {
+    "id": "0d71ff3f36a86b62",
+    "type": "function",
+    "z": "1050546068cbb984",
+    "g": "8125358aa950ba59",
+    "name": "Load device settings",
+    "func": "// Load device output settings at start. A missing or broken file means no outputs.\n// Settings saved before outputs were general were keyed by barn with one THI\n// threshold each; they are read as threshold outputs on that barn's THI.\nlet cfg = {};\nif (!msg.error && typeof msg.payload === 'string' && msg.payload.trim()) {\n    try { cfg = JSON.parse(msg.payload); } catch (e) { node.warn('device_outputs.json unreadable: ' + e.message); }\n}\nconst up = s => String(s || '').replace(/_/g, ' ').toUpperCase();\nfor (const [id, c] of Object.entries(cfg)) {\n    if (!c || c.mode) continue;\n    cfg[id] = { name: `Fan ${up(id)}`, enabled: !!c.enabled, mode: 'threshold', signal: `${id}|thi`, direction: 'above',\n                on_at: c.on_thi ?? null, off_at: c.off_thi ?? null, on_url: c.on_url || '', off_url: c.off_url || '',\n                min_on_minutes: c.min_on_minutes ?? null, min_off_minutes: c.min_off_minutes ?? null,\n                resend_minutes: c.resend_minutes ?? null };\n}\nglobal.set('deviceOutputs', cfg);\nnode.status({ text: `${Object.keys(cfg).length} output(s)` });\nreturn null;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 790,
+    "y": 720,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "04d7f998def71faa",
+    "type": "function",
+    "z": "1050546068cbb984",
+    "g": "8125358aa950ba59",
+    "name": "Device output decision",
+    "func": "// Device outputs: switch any device with an HTTP on/off address (smart plug, relay:\n// fan, cooling, heating, sprinkler, conveyor) on the farm network, so it also works\n// without internet. Fed by \"Get state\" (latest row per reading type, barn and feeding\n// location) every 5 min. Two kinds of output:\n//   threshold: ON when a value (THI, temperature, humidity, feed level) is above or\n//              below a limit, OFF past a second limit (hysteresis), with minimum on/off times.\n//   alert:     switched ON by \"Device output: on alert\" when a chosen alert is raised,\n//              switched OFF here once its ON period has run out.\n// The desired state is re-sent every resend_minutes so a rebooted device recovers.\n// A failed call is retried on the next sweep. Never fatal, never SMS.\n// Output 1: HTTP calls. Output 2: status for the dashboard.\n\nconst DEFAULT_ON_THI      = 72;   // THI threshold when none is set and none is synced\nconst DEFAULT_MIN_ON_MIN  = 15;\nconst DEFAULT_MIN_OFF_MIN = 5;\nconst DEFAULT_RESEND_MIN  = 10;\nconst NO_DATA_MINUTES     = 30;   // older reading: keep the current state\nconst HTTP_TIMEOUT_MS     = 5000;\nconst TIMEZONE            = 'Europe/Ljubljana';\nconst HYSTERESIS = { thi: 2, temperature: 1, humidity: 5, feed: 5 };  // default OFF limit distance\nconst UNITS = { thi: '', temperature: ' \u00b0C', humidity: ' %', feed: ' %' };\nconst KIND_NAMES = { thi: 'Heat index (THI)', temperature: 'Temperature', humidity: 'Humidity', feed: 'Feed level' };\n\nconst now = msg.nowMs || Date.now();\nconst rows = Array.isArray(msg.payload) ? msg.payload : [];\nconst cfgAll = global.get('deviceOutputs') || {};\nconst state = global.get('deviceOutputState') || {};\n\nconst synced = global.get('alertThresholds')?.data || {};\nconst thr = { ...(synced.thresholds || {}), ...(synced.overrides || {}) };\nconst syncedOnThi = thr.heat_stress_thi_threshold || DEFAULT_ON_THI;\n\nconst num = (v, d) => (v === '' || v === null || v === undefined || isNaN(Number(v))) ? d : Number(v);\nconst up = s => String(s || '').replace(/_/g, ' ').toUpperCase();\n\n// Latest value per signal. Keys: \"<barn>|thi\", \"<barn>|temperature\", \"<barn>|humidity\",\n// \"<barn>|<location>|feed\".\nconst signals = {};\nfunction put(key, label, kind, t, v) {\n    if (v === null || v === undefined || isNaN(Number(v))) return;\n    if (!signals[key] || t > signals[key].t) signals[key] = { key, label, kind, t, v: Number(v) };\n}\nfor (const r of rows) {\n    const t = Date.parse(r.timestamp);\n    if (isNaN(t) || !r.barn_id) continue;\n    if (r.reading_type === 'climate') {\n        for (const k of ['thi', 'temperature', 'humidity']) put(`${r.barn_id}|${k}`, `${up(r.barn_id)} \u00b7 ${KIND_NAMES[k]}`, k, t, r[k]);\n    } else if (r.reading_type === 'feed_level_percentage') {\n        const loc = r.feeding_location_id && r.feeding_location_id !== 'none' ? r.feeding_location_id : r.barn_id;\n        put(`${r.barn_id}|${loc}|feed`, `${up(loc)} \u00b7 ${KIND_NAMES.feed}`, 'feed', t, r.value);\n    }\n}\nconst signalList = Object.values(signals).sort((a, b) => a.label.localeCompare(b.label))\n    .map(s => ({ key: s.key, label: s.label, kind: s.kind }));\nglobal.set('deviceOutputSignals', signalList);\n\nconst calls = [];\nfor (const id of Object.keys(cfgAll)) {\n    const c = cfgAll[id];\n    const st = state[id] || (state[id] = { state: null });\n    if (!c || !c.enabled) continue;\n    const resendMs = num(c.resend_minutes, DEFAULT_RESEND_MIN) * 60000;\n    let desired = st.state;\n\n    if (c.mode === 'alert') {\n        const until = st.on_until ? Date.parse(st.on_until) : 0;\n        desired = until > now ? 'on' : 'off';\n        st.no_data = false;\n    } else {\n        const sig = signals[c.signal];\n        const kind = sig ? sig.kind : String(c.signal || '').split('|').pop();\n        const below = c.direction === 'below';\n        const onAt = num(c.on_at, kind === 'thi' ? syncedOnThi : null);\n        if (onAt === null) continue;   // incomplete setting: save validation prevents this\n        const h = HYSTERESIS[kind] ?? 1;\n        const offAt = num(c.off_at, below ? onAt + h : onAt - h);\n        if (!sig || now - sig.t > NO_DATA_MINUTES * 60000) {\n            st.no_data = true;\n        } else {\n            st.no_data = false;\n            st.value = sig.v; st.value_at = new Date(sig.t).toISOString();\n            st.value_label = KIND_NAMES[kind] || kind; st.value_unit = UNITS[kind] || '';\n            const on = below ? sig.v <= onAt : sig.v >= onAt;\n            const off = below ? sig.v > offAt : sig.v < offAt;\n            if (on) desired = 'on';\n            else if (off) desired = 'off';\n            else if (desired === null) desired = 'off';   // between the limits at start\n            if (desired !== st.state && st.state !== null && st.since) {\n                const held = now - Date.parse(st.since);\n                if (st.state === 'on' && held < num(c.min_on_minutes, DEFAULT_MIN_ON_MIN) * 60000) desired = 'on';\n                if (st.state === 'off' && held < num(c.min_off_minutes, DEFAULT_MIN_OFF_MIN) * 60000) desired = 'off';\n            }\n        }\n    }\n    if (desired === null) continue;               // never had data: do nothing\n\n    const changed = desired !== st.state;\n    if (changed) { st.state = desired; st.since = new Date(now).toISOString(); }\n    const due = !st.last_sent || now - Date.parse(st.last_sent) >= resendMs;\n    if (changed || due || st.last_call_ok === false) {\n        const url = desired === 'on' ? c.on_url : c.off_url;\n        if (url && /^https?:\\/\\//i.test(url)) {\n            st.last_sent = new Date(now).toISOString();\n            calls.push({ url, payload: '', requestTimeout: HTTP_TIMEOUT_MS,\n                         device: { id, state: desired, test: false } });\n        } else {\n            st.last_call_ok = false;\n            st.last_error = `no valid ${desired} URL`;\n            st.last_call_at = new Date(now).toISOString();\n        }\n    }\n}\nglobal.set('deviceOutputState', state);\n\nconst status = { topic: 'device_status', payload: {\n    generated_at: new Date(now).toISOString(), timezone: TIMEZONE, synced_on_thi: syncedOnThi,\n    signals: signalList, config: cfgAll, state } };\nreturn [calls, status];",
+    "outputs": 2,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 400,
+    "y": 600,
+    "wires": [
+      [
+        "911b187906bd7ce6"
+      ],
+      [
+        "68152180084db78c"
+      ]
+    ]
+  },
+  {
+    "id": "911b187906bd7ce6",
+    "type": "http request",
+    "z": "1050546068cbb984",
+    "g": "8125358aa950ba59",
+    "name": "Call device",
+    "method": "GET",
+    "ret": "txt",
+    "paytoqs": "ignore",
+    "url": "",
+    "tls": "",
+    "persist": false,
+    "proxy": "",
+    "insecureHTTPParser": false,
+    "authType": "",
+    "senderr": false,
+    "headers": [],
+    "x": 650,
+    "y": 600,
+    "wires": [
+      [
+        "463a78de9258853b"
+      ]
+    ]
+  },
+  {
+    "id": "463a78de9258853b",
+    "type": "function",
+    "z": "1050546068cbb984",
+    "g": "8125358aa950ba59",
+    "name": "Device call result",
+    "func": "// Result of a device call: record success or failure on the output's state.\n// Never fatal; the next sweep retries a failed call.\nconst d = msg.device || {};\nconst state = global.get('deviceOutputState') || {};\nconst st = state[d.id] || (state[d.id] = { state: null });\nconst ok = typeof msg.statusCode === 'number' && msg.statusCode >= 200 && msg.statusCode < 300;\nst.last_call_at = new Date().toISOString();\nst.last_call_ok = ok;\nst.last_call_state = d.state;\nst.last_call_test = !!d.test;\nst.last_error = ok ? null : `${msg.statusCode || 'error'}: ${String(msg.payload || '').slice(0, 80)}`;\nif (!ok) node.warn(`Device output ${d.id} ${d.state} failed: ${st.last_error}`);\nglobal.set('deviceOutputState', state);\nreturn { topic: 'device_status', payload: {\n    generated_at: new Date().toISOString(), timezone: 'Europe/Ljubljana',\n    signals: global.get('deviceOutputSignals') || [],\n    config: global.get('deviceOutputs') || {}, state,\n    message: d.test ? { id: d.id, ok, text: ok ? `Test ${String(d.state).toUpperCase()} sent` : `Test failed: ${st.last_error}` } : null } };",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 850,
+    "y": 600,
+    "wires": [
+      [
+        "68152180084db78c"
+      ]
+    ]
+  },
+  {
+    "id": "62f4be084b485f88",
+    "type": "link in",
+    "z": "1050546068cbb984",
+    "g": "8125358aa950ba59",
+    "name": "device settings from dashboard",
+    "links": [
+      "d7a234b12dff9b9f"
+    ],
+    "x": 175,
+    "y": 660,
+    "wires": [
+      [
+        "6c31b361dff1fb7f"
+      ]
+    ]
+  },
+  {
+    "id": "6c31b361dff1fb7f",
+    "type": "function",
+    "z": "1050546068cbb984",
+    "g": "8125358aa950ba59",
+    "name": "Device settings: save / test",
+    "func": "// Device output settings from the dashboard: get, save (validated, kept in global and\n// written to $SFS_DATA_DIR/device_outputs.json), delete, test on/off.\n// Outputs: 1 file write, 2 HTTP test call, 3 status for the dashboard.\nconst FILE_NAME = 'device_outputs.json';\nconst HTTP_TIMEOUT_MS = 5000;\nconst ALERT_KINDS = ['heat', 'severe_heat', 'low_feed', 'node_silent'];\nconst LIMITS = { thi: [30, 100], temperature: [-30, 60], humidity: [0, 100], feed: [0, 100] };\nconst a = msg.payload || {};\nconst cfgAll = global.get('deviceOutputs') || {};\nconst state = global.get('deviceOutputState') || {};\nconst synced = global.get('alertThresholds')?.data || {};\nconst thr = { ...(synced.thresholds || {}), ...(synced.overrides || {}) };\nconst status = () => ({ topic: 'device_status', payload: {\n    generated_at: new Date().toISOString(), timezone: 'Europe/Ljubljana',\n    synced_on_thi: thr.heat_stress_thi_threshold || 72,\n    signals: global.get('deviceOutputSignals') || [], config: global.get('deviceOutputs') || {},\n    state, message: msg._message || null } });\nconst fileMsg = () => {\n    const dir = env.get('SFS_DATA_DIR');\n    if (dir) return { filename: `${dir.replace(/\\/$/, '')}/${FILE_NAME}`, payload: JSON.stringify(cfgAll, null, 2) };\n    node.warn('SFS_DATA_DIR not set: device output settings not written to disk');\n    msg._message.text += ' (not on disk: SFS_DATA_DIR missing)';\n    return null;\n};\n\nconst okUrl = u => !u || /^https?:\\/\\/\\S+$/i.test(u);\nconst optNum = (v, lo, hi) => {\n    if (v === '' || v === null || v === undefined) return { ok: true, v: null };\n    const n = Number(v);\n    return (isNaN(n) || n < lo || n > hi) ? { ok: false } : { ok: true, v: n };\n};\nconst validId = id => typeof id === 'string' && /^[A-Za-z0-9_-]{1,40}$/.test(id);\n\nif (a.action === 'save' && validId(a.id)) {\n    const c = a.config || {};\n    const errors = [];\n    const clean = { name: String(c.name || '').trim().slice(0, 40), enabled: !!c.enabled,\n                    mode: c.mode === 'alert' ? 'alert' : 'threshold',\n                    on_url: (c.on_url || '').trim(), off_url: (c.off_url || '').trim() };\n    if (!clean.name) errors.push('Name is needed');\n    if (!okUrl(clean.on_url)) errors.push('ON URL must start with http:// or https://');\n    if (!okUrl(clean.off_url)) errors.push('OFF URL must start with http:// or https://');\n    const numField = (k, lo, hi, label) => {\n        const r = optNum(c[k], lo, hi);\n        if (!r.ok) errors.push(`${label} must be a number between ${lo} and ${hi}`); else clean[k] = r.v;\n    };\n    numField('resend_minutes', 1, 1440, 'Repeat state every');\n    if (clean.mode === 'threshold') {\n        clean.signal = String(c.signal || '');\n        clean.direction = c.direction === 'below' ? 'below' : 'above';\n        const kind = clean.signal.split('|').pop();\n        const [lo, hi] = LIMITS[kind] || [-1000, 1000];\n        if (!clean.signal || !LIMITS[kind]) errors.push('Choose a value');\n        numField('on_at', lo, hi, 'ON limit');\n        numField('off_at', lo, hi, 'OFF limit');\n        numField('min_on_minutes', 0, 1440, 'Minimum ON');\n        numField('min_off_minutes', 0, 1440, 'Minimum OFF');\n        if (clean.on_at == null && kind !== 'thi') errors.push('ON limit is needed');\n        if (clean.on_at != null && clean.off_at != null) {\n            if (clean.direction === 'above' && clean.off_at >= clean.on_at) errors.push('OFF limit must be lower than ON limit');\n            if (clean.direction === 'below' && clean.off_at <= clean.on_at) errors.push('OFF limit must be higher than ON limit');\n        }\n    } else {\n        clean.alerts = (Array.isArray(c.alerts) ? c.alerts : []).filter(k => ALERT_KINDS.includes(k));\n        clean.source = String(c.source || '');\n        numField('on_minutes', 1, 1440, 'Stay ON for');\n        if (!clean.alerts.length) errors.push('Choose at least one alert');\n    }\n    if (clean.enabled && (!clean.on_url || !clean.off_url)) errors.push('Both URLs are needed to enable');\n    if (errors.length) { msg._message = { id: a.id, ok: false, text: 'Not saved: ' + errors.join('; ') }; return [null, null, status()]; }\n    const modeChanged = cfgAll[a.id] && cfgAll[a.id].mode !== clean.mode;\n    cfgAll[a.id] = clean;\n    if (modeChanged) delete state[a.id];\n    global.set('deviceOutputs', cfgAll);\n    global.set('deviceOutputState', state);\n    msg._message = { id: a.id, ok: true, saved: true, text: `Saved ${clean.name}` };\n    return [fileMsg(), null, status()];\n}\n\nif (a.action === 'delete' && validId(a.id)) {\n    const name = cfgAll[a.id]?.name || a.id;\n    delete cfgAll[a.id]; delete state[a.id];\n    global.set('deviceOutputs', cfgAll);\n    global.set('deviceOutputState', state);\n    msg._message = { id: a.id, ok: true, deleted: true, text: `Deleted ${name}` };\n    return [fileMsg(), null, status()];\n}\n\nif (a.action === 'test' && validId(a.id) && (a.state === 'on' || a.state === 'off')) {\n    const c = cfgAll[a.id] || {};\n    const url = a.state === 'on' ? c.on_url : c.off_url;\n    if (!url) { msg._message = { id: a.id, ok: false, text: `Save the ${a.state.toUpperCase()} URL first` }; return [null, null, status()]; }\n    return [null, { url, payload: '', requestTimeout: HTTP_TIMEOUT_MS,\n                    device: { id: a.id, state: a.state, test: true } }, null];\n}\n\nreturn [null, null, status()];   // 'get' and anything else",
+    "outputs": 3,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 400,
+    "y": 660,
+    "wires": [
+      [
+        "d2e85c690fbbcc21"
+      ],
+      [
+        "911b187906bd7ce6"
+      ],
+      [
+        "68152180084db78c"
+      ]
+    ]
+  },
+  {
+    "id": "d2e85c690fbbcc21",
+    "type": "file",
+    "z": "1050546068cbb984",
+    "g": "8125358aa950ba59",
+    "name": "Write settings",
+    "filename": "filename",
+    "filenameType": "msg",
+    "appendNewline": false,
+    "createDir": true,
+    "overwriteFile": "true",
+    "encoding": "none",
+    "x": 660,
+    "y": 660,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "68152180084db78c",
+    "type": "link out",
+    "z": "1050546068cbb984",
+    "g": "8125358aa950ba59",
+    "name": "to device output tiles",
+    "mode": "link",
+    "links": [
+      "3108fbbeb15a26b9"
+    ],
+    "x": 1155,
+    "y": 600,
+    "wires": []
+  },
+  {
+    "id": "1566423cb0ac1b4f",
+    "type": "group",
+    "z": "1050546068cbb984",
+    "name": "Node silent (dashboard alert list)",
+    "style": {
+      "label": true
+    },
+    "nodes": [
+      "5e79929ae0219076",
+      "fc1a88c50a373338"
+    ],
+    "x": 54,
+    "y": 819,
+    "w": 632,
+    "h": 122
+  },
+  {
+    "id": "5e79929ae0219076",
+    "type": "comment",
+    "z": "1050546068cbb984",
+    "g": "1566423cb0ac1b4f",
+    "name": "Set SEND_SMS = true in the function to also send these by SMS",
+    "info": "Fed by Get state every 5 min. Output goes to the existing link to Alert transport (link out 1).\nSeverity 'low' is shown in the dashboard alert list only; 'high' also goes to the SMS queue.",
+    "x": 370,
+    "y": 900,
+    "wires": []
+  },
+  {
+    "id": "fc1a88c50a373338",
+    "type": "function",
+    "z": "1050546068cbb984",
+    "g": "1566423cb0ac1b4f",
+    "name": "Node silent check",
+    "func": "// Node silent: warn when a feeding location (feed level) or a barn (climate) has\n// sent no reading for NODE_SILENT_MINUTES, and once more when data come back.\n// Fed by \"Get state\" every 5 min. Goes to the dashboard alert list through the\n// existing alert path; with SEND_SMS = true the silent alert is marked \"high\" and\n// is also sent by SMS. If every source is silent at once, one combined alert is\n// sent instead (usually the concentrator or the serial link).\nconst NODE_SILENT_MINUTES = 60;\nconst SEND_SMS = false;\nconst TIMEZONE = 'Europe/Ljubljana';\n\nconst now = msg.nowMs || Date.now();\nconst rows = Array.isArray(msg.payload) ? msg.payload : [];\nconst prev = global.get('nodeSilentState') || {};\nconst clock = ms => new Date(ms).toLocaleTimeString('en-GB', { timeZone: TIMEZONE, hour: '2-digit', minute: '2-digit' });\n\nconst latest = {};   // key -> {t, label, source}\nfor (const r of rows) {\n    const t = Date.parse(r.timestamp);\n    if (isNaN(t)) continue;\n    let key, label, source;\n    if (r.reading_type === 'feed_level_percentage') {\n        const loc = r.feeding_location_id;\n        if (!loc || loc === 'N/A' || loc === 'none') continue;\n        key = `feed:${loc}`; label = `feeding location ${loc}`; source = loc;\n    } else if (r.reading_type === 'climate') {\n        if (!r.barn_id) continue;\n        key = `climate:${r.barn_id}`; label = `climate sensor in barn ${r.barn_id}`; source = r.barn_id;\n    } else continue;\n    if (!latest[key] || t > latest[key].t) latest[key] = { t, label, source };\n}\n\nconst keys = Object.keys(latest);\nconst next = {};\nconst goneSilent = [], back = [];\nfor (const k of keys) {\n    const { t, label, source } = latest[k];\n    const silent = now - t > NODE_SILENT_MINUTES * 60000;\n    const was = prev[k]?.silent;\n    next[k] = { silent, last_reading: new Date(t).toISOString() };\n    if (silent && was !== true) goneSilent.push({ k, t, label, source });\n    if (!silent && was === true) back.push({ k, t, label, source, since: prev[k].last_reading });\n}\nglobal.set('nodeSilentState', next);\n\nconst alerts = [];\nconst sev = SEND_SMS ? 'high' : 'low';\nconst allSilent = keys.length > 1 && keys.every(k => next[k].silent);\nif (allSilent && goneSilent.length > 1) {\n    const newest = Math.max(...keys.map(k => latest[k].t));\n    alerts.push({ severity: sev, type: 'NODE', source: 'gateway',\n        message: `NO DATA from any sensor since ${clock(newest)}: check the concentrator and its USB cable` });\n} else {\n    for (const g of goneSilent) alerts.push({ severity: sev, type: 'NODE', source: g.source,\n        message: `NO DATA: ${g.label}, last reading at ${clock(g.t)} (${Math.round((now - g.t) / 60000)} min ago)` });\n}\nif (back.length > 1 && back.length === keys.length) {\n    alerts.push({ severity: 'low', type: 'NODE', clear: true, source: 'gateway', message: 'DATA BACK: all sensors are sending again' });\n} else {\n    for (const b of back) alerts.push({ severity: 'low', type: 'NODE', clear: true, source: b.source,\n        message: `DATA BACK: ${b.label} is sending again` });\n}\n\nnode.status({ text: `${keys.filter(k => next[k].silent).length} of ${keys.length} silent` });\nreturn [alerts.map(a => ({ payload: a }))];\n",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 400,
+    "y": 860,
+    "wires": [
+      [
+        "0ad69fb521d52119",
+        "d3a1e7c0b5f24a01"
+      ]
+    ]
+  },
+  {
+    "id": "58b29bbec8e80173",
+    "type": "ui-group",
+    "name": "Device outputs",
+    "page": "f43ec92baab0dcbe",
+    "width": "12",
+    "height": 1,
+    "order": 4,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default"
+  },
+  {
+    "id": "3108fbbeb15a26b9",
+    "type": "link in",
+    "z": "f49bea20d6043a60",
+    "name": "device output tiles",
+    "links": [
+      "68152180084db78c"
+    ],
+    "x": 155,
+    "y": 1440,
+    "wires": [
+      [
+        "f7a545313abf024a",
+        "81fdfb4a6f1e9297"
+      ]
+    ]
+  },
+  {
+    "id": "f7a545313abf024a",
+    "type": "ui-template",
+    "z": "f49bea20d6043a60",
+    "group": "58b29bbec8e80173",
+    "page": "",
+    "ui": "",
+    "name": "Device output settings",
+    "order": 1,
+    "width": 0,
+    "height": 0,
+    "head": "",
+    "format": "<template>\n  <div class=\"dev-panel\">\n    <div class=\"hint\">\n      Switches a smart plug or relay through its ON and OFF address, for example Shelly\n      <code>http://192.168.1.50/relay/0?turn=on</code>. Runs on the gateway, also without internet.\n    </div>\n    <div v-if=\"!ids.length\" class=\"empty-state\">No device outputs yet</div>\n    <div v-for=\"id in ids\" :key=\"id\" class=\"out-card\">\n      <div class=\"out-head\">\n        <span class=\"out-name\">{{ (config[id] && config[id].name) || form[id].name || 'New output' }}</span>\n        <span :class=\"['status', statusClass(id)]\">{{ statusText(id) }}</span>\n      </div>\n      <table class=\"cfg\">\n        <tr><td>Name</td><td><input class=\"txt name\" v-model=\"form[id].name\" placeholder=\"e.g. Fan barn 1\" /></td></tr>\n        <tr><td>Enabled</td><td><input type=\"checkbox\" v-model=\"form[id].enabled\" /></td></tr>\n        <tr><td>Switch ON</td><td>\n          <select class=\"sel\" v-model=\"form[id].mode\">\n            <option value=\"threshold\">when a value passes a limit</option>\n            <option value=\"alert\">when an alert is raised</option>\n          </select></td></tr>\n        <template v-if=\"form[id].mode === 'threshold'\">\n          <tr><td>Value</td><td>\n            <select class=\"sel\" v-model=\"form[id].signal\">\n              <option value=\"\" disabled>choose</option>\n              <option v-for=\"s in signalOptions(id)\" :key=\"s.key\" :value=\"s.key\">{{ s.label }}</option>\n            </select></td></tr>\n          <tr><td>ON when value is</td><td>\n            <select class=\"sel short\" v-model=\"form[id].direction\">\n              <option value=\"above\">at or above</option>\n              <option value=\"below\">at or below</option>\n            </select>\n            <input class=\"nr\" v-model=\"form[id].on_at\" :placeholder=\"onPlaceholder(id)\" /></td></tr>\n          <tr><td>OFF when value is {{ form[id].direction === 'below' ? 'above' : 'below' }}</td><td>\n            <input class=\"nr\" v-model=\"form[id].off_at\" :placeholder=\"offPlaceholder(id)\" /></td></tr>\n          <tr><td>Minimum ON / OFF (min)</td><td>\n            <input class=\"nr\" v-model=\"form[id].min_on_minutes\" placeholder=\"15\" />\n            <input class=\"nr\" v-model=\"form[id].min_off_minutes\" placeholder=\"5\" /></td></tr>\n        </template>\n        <template v-else>\n          <tr><td>Alerts</td><td class=\"checks\">\n            <label v-for=\"k in alertKinds\" :key=\"k.key\"><input type=\"checkbox\" :value=\"k.key\" v-model=\"form[id].alerts\" /> {{ k.label }}</label>\n          </td></tr>\n          <tr><td>From</td><td>\n            <select class=\"sel\" v-model=\"form[id].source\">\n              <option value=\"\">any barn or feeding place</option>\n              <option v-for=\"s in sources\" :key=\"s\" :value=\"s\">{{ up(s) }}</option>\n            </select></td></tr>\n          <tr><td>Stay ON for (min)</td><td><input class=\"nr\" v-model=\"form[id].on_minutes\" placeholder=\"30\" /></td></tr>\n        </template>\n        <tr><td>ON URL</td><td><input class=\"txt\" v-model=\"form[id].on_url\" placeholder=\"http://...\" /></td></tr>\n        <tr><td>OFF URL</td><td><input class=\"txt\" v-model=\"form[id].off_url\" placeholder=\"http://...\" /></td></tr>\n        <tr><td>Repeat state every (min)</td><td><input class=\"nr\" v-model=\"form[id].resend_minutes\" placeholder=\"10\" /></td></tr>\n      </table>\n      <div class=\"btn-row\">\n        <button class=\"add-btn\" @click=\"save(id)\">Save</button>\n        <button class=\"sec-btn\" @click=\"test(id, 'on')\" :disabled=\"!config[id]\">Test ON</button>\n        <button class=\"sec-btn\" @click=\"test(id, 'off')\" :disabled=\"!config[id]\">Test OFF</button>\n        <button class=\"del-btn\" @click=\"remove(id)\">{{ confirmDelete === id ? 'Confirm delete' : 'Delete' }}</button>\n        <span v-if=\"notices[id]\" :class=\"['note', notices[id].ok ? 'ok' : 'bad']\">{{ notices[id].text }}</span>\n      </div>\n    </div>\n    <div class=\"btn-row\">\n      <button class=\"add-btn\" @click=\"add()\">Add device output</button>\n      <span v-if=\"lastNote\" class=\"note ok\">{{ lastNote }}</span>\n    </div>\n  </div>\n</template>\n\n<script>\nexport default {\n  data() {\n    return { form: {}, notices: {}, config: {}, state: {}, signals: [], drafts: [], confirmDelete: null, lastNote: '',\n             syncedOnThi: 72, tz: 'Europe/Ljubljana',\n             alertKinds: [{ key: 'heat', label: 'Heat stress' }, { key: 'severe_heat', label: 'Severe heat stress' },\n                          { key: 'low_feed', label: 'Low feed' }, { key: 'node_silent', label: 'Sensor silent' }] }\n  },\n  computed: {\n    ids() { return [...Object.keys(this.config).sort(), ...this.drafts.filter(d => !this.config[d])]; },\n    sources() {\n      const s = new Set();\n      for (const x of this.signals) { const p = x.key.split('|'); s.add(p.length === 3 ? p[1] : p[0]); }\n      return [...s].sort();\n    }\n  },\n  watch: {\n    msg: {\n      handler(val) {\n        const p = val?.payload;\n        if (!p || val.topic !== 'device_status') return;\n        this.config = p.config || {};\n        this.state = p.state || {};\n        this.signals = p.signals || [];\n        if (p.synced_on_thi) this.syncedOnThi = p.synced_on_thi;\n        if (p.timezone) this.tz = p.timezone;\n        const m = p.message;\n        for (const id of Object.keys(this.config)) {\n          if (!this.form[id] || (m && m.id === id && m.saved)) this.form[id] = this.toForm(this.config[id]);\n        }\n        if (m) {\n          this.notices[m.id] = m;\n          if (m.saved) this.drafts = this.drafts.filter(d => d !== m.id);\n          if (m.deleted) { delete this.form[m.id]; this.notices[m.id] = null; this.lastNote = m.text; }\n        }\n      },\n      deep: true,\n      immediate: true\n    }\n  },\n  mounted() { this.send({ payload: { action: 'get' } }); },\n  methods: {\n    up(s) { return String(s || '').replace(/_/g, ' ').toUpperCase(); },\n    toForm(c) {\n      c = c || {};\n      const v = x => (x === null || x === undefined) ? '' : String(x);\n      return { name: c.name || '', enabled: !!c.enabled, mode: c.mode || 'threshold',\n               signal: c.signal || '', direction: c.direction || 'above', on_at: v(c.on_at), off_at: v(c.off_at),\n               min_on_minutes: v(c.min_on_minutes), min_off_minutes: v(c.min_off_minutes),\n               alerts: Array.isArray(c.alerts) ? [...c.alerts] : [], source: c.source || '', on_minutes: v(c.on_minutes),\n               on_url: c.on_url || '', off_url: c.off_url || '', resend_minutes: v(c.resend_minutes) };\n    },\n    signalOptions(id) {\n      const cur = this.form[id].signal;\n      const list = [...this.signals];\n      if (cur && !list.some(s => s.key === cur)) list.push({ key: cur, label: cur.replace(/\\|/g, ' \u00b7 ') + ' (no data)' });\n      return list;\n    },\n    kind(id) { return String(this.form[id].signal || '').split('|').pop(); },\n    onPlaceholder(id) { return this.kind(id) === 'thi' ? String(this.syncedOnThi) : 'limit'; },\n    offPlaceholder(id) {\n      const h = { thi: 2, temperature: 1, humidity: 5, feed: 5 }[this.kind(id)] ?? 1;\n      const on = Number(this.form[id].on_at || (this.kind(id) === 'thi' ? this.syncedOnThi : NaN));\n      if (isNaN(on)) return 'auto';\n      return String(this.form[id].direction === 'below' ? on + h : on - h);\n    },\n    clock(iso) { return iso ? new Date(iso).toLocaleTimeString('en-GB', { timeZone: this.tz, hour: '2-digit', minute: '2-digit' }) : ''; },\n    statusText(id) {\n      const c = this.config[id], s = this.state[id] || {};\n      if (!c) return 'Not saved';\n      if (!c.enabled) return 'Off (not enabled)';\n      if (s.last_call_ok === false) return `Last call failed ${this.clock(s.last_call_at)}`;\n      if (!s.state) return 'Waiting for data';\n      let t = `${s.state.toUpperCase()} since ${this.clock(s.since)}`;\n      if (c.mode === 'alert' && s.state === 'on' && s.on_until) t += ` until ${this.clock(s.on_until)}`;\n      if (c.mode !== 'alert' && s.value != null) t += ` (${s.value_label} ${Number(s.value).toFixed(1)}${s.value_unit || ''})`;\n      if (s.no_data) t += ', no recent data';\n      return t;\n    },\n    statusClass(id) {\n      const c = this.config[id], s = this.state[id] || {};\n      if (!c || !c.enabled) return 'idle';\n      if (s.last_call_ok === false || s.no_data) return 'bad';\n      return s.state === 'on' ? 'on' : 'idle';\n    },\n    add() {\n      this.lastNote = '';\n      const id = 'out_' + Date.now().toString(36);\n      this.form[id] = this.toForm({ mode: 'threshold' });\n      this.drafts.push(id);\n    },\n    save(id) { this.notices[id] = null; this.confirmDelete = null; this.send({ payload: { action: 'save', id, config: { ...this.form[id], alerts: [...this.form[id].alerts] } } }); },\n    remove(id) {\n      if (!this.config[id]) { this.drafts = this.drafts.filter(d => d !== id); delete this.form[id]; return; }\n      if (this.confirmDelete !== id) { this.confirmDelete = id; this.notices[id] = { ok: false, text: `Click again to delete ${this.config[id].name || id}` }; return; }\n      this.confirmDelete = null;\n      this.send({ payload: { action: 'delete', id } });\n    },\n    test(id, state) { this.notices[id] = { ok: true, text: `Sending ${state.toUpperCase()}...` }; this.send({ payload: { action: 'test', id, state } }); }\n  }\n}\n</script>\n\n<style scoped>\n.dev-panel { padding: 4px; }\n.hint { color: #616161; font-size: 13px; margin-bottom: 12px; line-height: 1.5; }\n.hint code { background: #f4f7f5; padding: 1px 4px; border-radius: 4px; font-size: 12px; }\n.empty-state { color: #9e9e9e; padding: 16px 8px; font-size: 14px; text-align: center; }\n.out-card { background: #f4f7f5; border-radius: 6px; padding: 10px 12px; margin-bottom: 12px; }\n.out-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }\n.out-name { font-size: 15px; font-weight: 600; color: #212121; }\n.status { font-size: 13px; font-weight: 600; }\n.status.on { color: #276c47; }\n.status.idle { color: #616161; }\n.status.bad { color: #c62828; }\n.cfg { border-collapse: collapse; width: 100%; }\n.cfg td { padding: 3px 6px; font-size: 14px; color: #212121; vertical-align: middle; }\n.cfg td:first-child { width: 190px; color: #616161; }\n.checks label { margin-right: 14px; white-space: nowrap; }\n.txt, .nr, .sel { padding: 6px 10px; border: 1px solid #e0e0e0; border-radius: 6px; font-size: 14px; outline: none; color: #212121; background: #fff; }\n.txt { width: 100%; font-family: monospace; }\n.txt.name { font-family: inherit; max-width: 320px; }\n.sel { min-width: 260px; }\n.sel.short { min-width: 130px; margin-right: 6px; }\n.nr { width: 90px; margin-right: 6px; }\n.txt:focus, .nr:focus, .sel:focus { border-color: #276c47; }\n.btn-row { display: flex; gap: 8px; align-items: center; margin-top: 10px; flex-wrap: wrap; }\n.add-btn { background: #276c47; color: #fff; border: none; border-radius: 6px; padding: 8px 16px; cursor: pointer; font-size: 14px; font-weight: 600; }\n.add-btn:hover { background: #1e5235; }\n.sec-btn { background: #fff; color: #276c47; border: 1px solid #276c47; border-radius: 6px; padding: 7px 14px; cursor: pointer; font-size: 14px; }\n.sec-btn:disabled { opacity: 0.4; cursor: default; }\n.del-btn { background: #fff; color: #c62828; border: 1px solid #c62828; border-radius: 6px; padding: 7px 14px; cursor: pointer; font-size: 14px; }\n.note { font-size: 13px; }\n.note.ok { color: #276c47; }\n.note.bad { color: #c62828; }\n</style>",
+    "storeOutMessages": false,
+    "passthru": false,
+    "resendOnRefresh": true,
+    "templateScope": "local",
+    "className": "",
+    "x": 380,
+    "y": 1440,
+    "wires": [
+      [
+        "d7a234b12dff9b9f"
+      ]
+    ]
+  },
+  {
+    "id": "d7a234b12dff9b9f",
+    "type": "link out",
+    "z": "f49bea20d6043a60",
+    "name": "device settings to gateway",
+    "mode": "link",
+    "links": [
+      "62f4be084b485f88"
+    ],
+    "x": 615,
+    "y": 1440,
+    "wires": []
+  },
+  {
+    "id": "81fdfb4a6f1e9297",
+    "type": "ui-template",
+    "z": "f49bea20d6043a60",
+    "group": "f60d9b43012186f5",
+    "page": "",
+    "ui": "",
+    "name": "Device output status",
+    "order": 3,
+    "width": 0,
+    "height": 0,
+    "head": "",
+    "format": "<template>\n  <div v-if=\"rows.length\" class=\"dev-list\">\n    <div v-for=\"r in rows\" :key=\"r.id\" class=\"dev-row\">\n      <span class=\"dev-name\">{{ r.name }}</span>\n      <span :class=\"['dev-state', r.cls]\">{{ r.text }}</span>\n    </div>\n  </div>\n</template>\n\n<script>\nexport default {\n  computed: {\n    tz() { return this.msg?.payload?.timezone || 'Europe/Ljubljana'; },\n    rows() {\n      const p = this.msg?.topic === 'device_status' ? this.msg.payload : null;\n      if (!p) return [];\n      const cfg = p.config || {}, st = p.state || {};\n      return Object.keys(cfg).filter(id => cfg[id]?.enabled)\n        .sort((a, b) => String(cfg[a].name || a).localeCompare(String(cfg[b].name || b))).map(id => {\n        const c = cfg[id], s = st[id] || {};\n        const name = c.name || id;\n        if (s.last_call_ok === false) return { id, name, cls: 'bad', text: `last call failed ${this.clock(s.last_call_at)}` };\n        if (!s.state) return { id, name, cls: 'idle', text: 'waiting for data' };\n        let text = `${s.state.toUpperCase()} since ${this.clock(s.since)}`;\n        if (c.mode === 'alert' && s.state === 'on' && s.on_until) text += ` until ${this.clock(s.on_until)}`;\n        if (c.mode !== 'alert' && s.value != null) text += ` (${s.value_label} ${Number(s.value).toFixed(1)}${s.value_unit || ''})`;\n        if (s.no_data) text += ', no data';\n        return { id, name, cls: s.state === 'on' ? 'on' : 'idle', text };\n      });\n    }\n  },\n  methods: {\n    clock(iso) { return iso ? new Date(iso).toLocaleTimeString('en-GB', { timeZone: this.tz, hour: '2-digit', minute: '2-digit' }) : ''; }\n  }\n}\n</script>\n\n<style scoped>\n.dev-list { display: flex; flex-direction: column; gap: 4px; padding: 4px; }\n.dev-row { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; background: #f4f7f5; border-radius: 6px; padding: 6px 12px; }\n.dev-name { font-weight: 600; color: #212121; font-size: 14px; }\n.dev-state { font-size: 14px; }\n.dev-state.on { color: #276c47; font-weight: 600; }\n.dev-state.idle { color: #616161; }\n.dev-state.bad { color: #c62828; font-weight: 600; }\n</style>",
+    "storeOutMessages": true,
+    "passthru": false,
+    "resendOnRefresh": true,
+    "templateScope": "local",
+    "className": "",
+    "x": 370,
+    "y": 1500,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "d3a1e7c0b5f24a01",
+    "type": "function",
+    "z": "1050546068cbb984",
+    "g": "8125358aa950ba59",
+    "name": "Device output: on alert",
+    "func": "// Device outputs of kind \"alert\": a raised alert switches the device ON for on_minutes.\n// A repeat of the alert while ON extends the period. \"Device output decision\" switches\n// it OFF once the period has run out (checked every 5 min). Alerts that clear something\n// (DATA BACK) and test alerts are ignored.\n// Output 1: HTTP calls. Output 2: status for the dashboard.\nconst DEFAULT_ON_MINUTES = 30;\nconst HTTP_TIMEOUT_MS = 5000;\nconst a = msg.payload || {};\nif (a.clear) return null;\nlet kind = null;\nif (a.type === 'CLIMATE') kind = a.severity === 'high' ? 'severe_heat' : 'heat';\nelse if (a.type === 'FEED') kind = 'low_feed';\nelse if (a.type === 'NODE') kind = 'node_silent';\nif (!kind) return null;\n\nconst cfgAll = global.get('deviceOutputs') || {};\nconst state = global.get('deviceOutputState') || {};\nconst now = Date.now();\nconst calls = [];\nfor (const [id, c] of Object.entries(cfgAll)) {\n    if (!c || !c.enabled || c.mode !== 'alert') continue;\n    if (!Array.isArray(c.alerts) || !c.alerts.includes(kind)) continue;\n    if (c.source && c.source !== a.source) continue;\n    const st = state[id] || (state[id] = { state: null });\n    const mins = Number(c.on_minutes) > 0 ? Number(c.on_minutes) : DEFAULT_ON_MINUTES;\n    const until = now + mins * 60000;\n    if (!st.on_until || Date.parse(st.on_until) < until) st.on_until = new Date(until).toISOString();\n    st.trigger = String(a.message || kind).slice(0, 120);\n    st.trigger_at = new Date(now).toISOString();\n    if (st.state !== 'on') {\n        st.state = 'on'; st.since = new Date(now).toISOString();\n        if (c.on_url && /^https?:\\/\\//i.test(c.on_url)) {\n            st.last_sent = st.since;\n            calls.push({ url: c.on_url, payload: '', requestTimeout: HTTP_TIMEOUT_MS, device: { id, state: 'on', test: false } });\n        }\n    }\n}\nglobal.set('deviceOutputState', state);\nif (!calls.length) return null;\nreturn [calls, { topic: 'device_status', payload: {\n    generated_at: new Date().toISOString(), timezone: 'Europe/Ljubljana',\n    signals: global.get('deviceOutputSignals') || [], config: cfgAll, state } }];",
+    "outputs": 2,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 1020,
+    "y": 780,
+    "wires": [
+      [
+        "911b187906bd7ce6"
+      ],
+      [
+        "68152180084db78c"
+      ]
     ]
   }
 ]
